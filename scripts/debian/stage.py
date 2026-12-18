@@ -75,6 +75,9 @@ AUTOSTART_OFF = {
 
 add('etc/init.d/n4-boot', os.path.join(DEB, 'init.d', 'n4-boot'), 0o755)
 add('etc/init.d/udev', os.path.join(DEB, 'root', 'etc', 'init.d', 'udev'), 0o755)
+add('etc/init.d/n4-sdcard', os.path.join(DEB, 'root', 'etc', 'init.d', 'n4-sdcard'), 0o755)
+add('usr/local/sbin/n4-sdcard.sh', os.path.join(DEB, 'root', 'usr', 'local', 'sbin', 'n4-sdcard.sh'), 0o755)
+add('etc/mdev.conf', os.path.join(DEB, 'root', 'etc', 'mdev.conf'))
 add('usr/local/sbin/n4-apm-setup', os.path.join(DEB, 'apm-setup.sh'), 0o755)
 add('etc/fstab', os.path.join(DEB, 'root', 'etc', 'fstab'))
 # Public image: no private credentials/identity.  Placeholder Wi-Fi config,

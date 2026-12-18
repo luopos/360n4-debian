@@ -5,7 +5,8 @@
 - 保留原厂 **Linux 3.18.22+ aarch64 内核**，不重编内核；
 - 用户空间为 **Debian 12（bookworm）arm64**，位于 userdata 分区 `/debian`，使用 SysV init（无 systemd）；
 - 保留原厂 MTK WLAN 驱动，由用户态 `wmt_resp` + `wpa_supplicant` 拉起原生 Wi-Fi；
-- 开机显示 framebuffer 状态屏（IP / SSH / 负载 / 温度 / 电量），支持触摸 Wi-Fi 设置；
+- 开机显示 framebuffer 状态屏（IP / SSH / 负载 / 温度 / 电量百分比、电压与充电状态），支持触摸 Wi-Fi 设置；
+- 可识别并自动挂载 exFAT/FAT32 TF 卡（`/media/<卷标>`），支持热插拔；
 - 连按电源键 3 次进入 1920×1080 横屏中文 LXQt 桌面，桌面内再连按 3 次退出；空闲 30 秒自动息屏；
 - 桌面包含文件管理器、终端、软键盘和 **星火应用商店 5.3.9**。
 
@@ -150,6 +151,8 @@ Icon=/root/desktop/icons/n4-spark.png
 | 桌面横竖屏、触摸或息屏异常 | 原始 framebuffer 颜色顺序、触摸坐标顺序与逻辑旋转不同；`fbscreen` 在按下/移动瞬间提交坐标会误判滑动；各界面缺少一致的空闲管理 | 使用 Xorg CW 旋转、`fbrbswap`、触摸坐标矩阵；`fbscreen` 改为在 `EV_SYN` 时结算触摸；状态屏/桌面/Wi-Fi 界面 30 秒息屏并可唤醒，事件注入回归通过。物理电源键三连按仍待人工复核。 |
 | 星火商店或 Electron 启动异常；APM 依赖冲突 | fbdev 没有 GLX/EGL；APM 上游包声明 `systemd`/polkit，与本机 SysV/elogind 不兼容；Spark maintainer scripts 会调用 `systemctl` | Electron 使用 `--disable-gpu`；`prune-device.sh` 中和 Spark postinst/prerm 的 `systemctl` 调用；提供 `n4-apm-setup` 重打包 APM 并移除不适用依赖。APM CLI 安装路径已真机验证，完整 GUI 安装流程尚未回归；首次安装 Amber base 需要额外存储空间。 |
 | 发布镜像带入设备身份 | SSH host keys、machine-id、Wi-Fi 网络块、用户密钥属于设备私有状态 | `prune-device.sh` 清理镜像身份与缓存；首次启动生成设备自己的 host keys/machine-id。 |
+| 状态屏只有电池电压和充放电状态，没有电量百分比 | `fbscreen` 原来只读 `batt_vol` 和 `status`；本内核 `power_supply/battery/capacity` 恒为 `-1`，而 MTK 电量实际在 `BatteryPercent`（`battery_meter`） | `fbscreen` 新增 `battery_pct()`，依次尝试 `BatteryPercent` → `capacity_smb` → 电量表电压模式估算 `FG_g_fg_dbg_percentage_voltmode` → `capacity`，取值 0–100 才采用，否则显示 `--%`；电池行变为 `电池 50%  4.35 V  未充电`（<20% 变警告色）。已编译替换 `/root/fbscreen` 并抓帧确认。 |
+| TF 卡插着但系统里看不到 | 内核 3.18 没有 exfat 驱动（`/proc/filesystems` 只有 vfat/fuse），没有 mount 规则，也没有 udev；卡其实已被识别为 `/dev/mmcblk1p1`（exFAT，卷标 `SD_GWIPC`） | 装 `exfat-fuse`；`n4-sdcard.sh` 用 `mount.exfat` 挂到 `/media/<卷标>`（不存在/未插卡时静默退出，已挂载则跳过）；`/etc/init.d/n4-sdcard` + `rc2.d/S13n4-sdcard` 开机后台挂载，`/etc/mdev.conf` + `/proc/sys/kernel/hotplug=/sbin/mdev` 处理热插拔。 |
 | 仓库及升级残留旧机型命名（非 N4 标识） | 早期开发沿用另一机型的项目标识，服务名、SSH 配置名、hostname、账号示例和 DHCP client-id 均受影响；已有根树/设备可能同时保留旧启动脚本、旧 sshd drop-in 和旧 `/etc/hosts` 主机名行 | 统一改为 N4：`n4-boot`、`10-n4.conf`、hostname/账号 `n4`、`n4-apm-setup`；DHCP client-id 用 ASCII `360N4`（option 61 `01:33:36:30:4e:34`）；按新 `scripts/init` 重建 ramdisk 与 boot 镜像并更新 SHA-256；`prune-device.sh` 按路径形态清理旧的 `*-boot`、`10-*.conf`、`*-apm-setup` 残留并归一化 `127.0.1.1`；`n4-boot` 启动时同样归一化 `/etc/hosts`。工作树与产物扫描零残留；改名后的服务、账号和 DHCP 尚未真机复测，路由器旧静态租约需按新 client-id 重配。 |
 
 ## 快速开始
@@ -234,7 +237,7 @@ scripts/debian/prune-device.sh
 **新建 Debian 12 arm64 根树：**
 
 1. 用 `debootstrap` 在 userdata 上创建 bookworm arm64 根树（放到 `debian/`）；
-2. 安装 `sysvinit-core`、`sysv-rc`、`busybox`、`openssh-server`、`xserver-xorg`、`xserver-xorg-video-fbdev`、`xserver-xorg-input-evdev`、`openbox`、`lxqt-session`、`qterminal`、`pcmanfm-qt`、`matchbox-keyboard`、`fonts-wqy-zenhei`、`dbus`、`dbus-x11`、`haveged`、`sudo`、`wpa_supplicant`、`udhcpc` 等；
+2. 安装 `sysvinit-core`、`sysv-rc`、`busybox`、`openssh-server`、`xserver-xorg`、`xserver-xorg-video-fbdev`、`xserver-xorg-input-evdev`、`openbox`、`lxqt-session`、`qterminal`、`pcmanfm-qt`、`matchbox-keyboard`、`fonts-wqy-zenhei`、`dbus`、`dbus-x11`、`haveged`、`sudo`、`wpa_supplicant`、`udhcpc`、`exfat-fuse` 等；
 3. 安装星火应用商店 5.3.9 arm64 `.deb`；
 4. 执行上面的 overlay / helper / prune 步骤；
 5. APM 不是干净发布镜像的默认内容。如需预装，先在目标 Debian 根内执行 `scripts/debian/apm-setup.sh`；或者首次开机后联网执行 `n4-apm-setup`。
@@ -289,7 +292,7 @@ cat /etc/machine-id
 │  │  ├─ prune-device.sh          ← 清理发布镜像私有数据 + SysV 链接
 │  │  ├─ apm-setup.sh             ← Spark Store APM 兼容安装脚本
 │  │  ├─ init.d/n4-boot        ← Debian 板级启动脚本
-│  │  └─ root/etc/                ← inittab / fstab / sshd / wpa_supplicant / udev
+│  │  └─ root/etc/                ← inittab / fstab / mdev.conf / n4-sdcard(+.sh) / sshd / wpa_supplicant / udev
 │  └─ desktop/                    ← LXQt/Openbox 配置、desktop_start/stop、图标与 helper
 ├─ logs/                          ← 真机原始日志（无私有网络信息）
 └─ screenshots/                   ← 桌面与星火商店截图

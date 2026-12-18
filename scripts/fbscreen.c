@@ -6,7 +6,8 @@
 // fb blank sysfs attribute.
 //
 //   - content : wlan0 IPv4, SSH port, uptime/loadavg/CPU%, memory, disk,
-//               SoC/battery temperature, battery voltage/status, time
+//               SoC/battery temperature, battery charge %, battery voltage/status,
+//               time
 //   - wake    : power key (mtk-kpd -> /dev/input/event2, EV_KEY press)
 //   - power   : single press (after the 900 ms triple-click window) blanks or
 //               wakes the screen; three presses inside 900 ms launch the
@@ -189,6 +190,27 @@ static int read_int(const char *path, long *out)
     if (read_line(path, b, sizeof b) < 0 || !b[0]) return -1;
     *out = strtol(b, NULL, 10);
     return 0;
+}
+
+/* Battery state of charge in percent (0..100), or -1 when no source is
+ * usable.  The MTK battery driver exposes BatteryPercent but reports -1 while
+ * the fuel gauge has no valid SOC; capacity_smb and the battery_meter
+ * voltage-mode estimate are the fallbacks (power_supply "capacity" itself is
+ * -1 on this kernel). */
+static int battery_pct(void)
+{
+    static const char *paths[] = {
+        "/sys/devices/platform/battery/BatteryPercent",
+        "/sys/class/power_supply/battery/capacity_smb",
+        "/sys/devices/platform/battery_meter/FG_g_fg_dbg_percentage_voltmode",
+        "/sys/class/power_supply/battery/capacity",
+        NULL
+    };
+    for (int i = 0; paths[i]; i++) {
+        long v = -1;
+        if (read_int(paths[i], &v) == 0 && v >= 0 && v <= 100) return (int)v;
+    }
+    return -1;
 }
 
 static int set_brightness(int v)
@@ -511,6 +533,7 @@ static void draw_status(void)
     {
         long mv = 0;
         char status[64] = "";
+        int pct = battery_pct();
         read_int("/sys/class/power_supply/battery/batt_vol", &mv);
         read_line("/sys/class/power_supply/battery/status", status, sizeof status);
         /* sysfs gives English ("Charging"/"Discharging"/"Full"/"Not charging") */
@@ -519,8 +542,14 @@ static void draw_status(void)
         else if (strstr(status, "Discharging")) st_cn = "放电中";
         else if (strstr(status, "Full"))        st_cn = "已充满";
         else if (strstr(status, "Not charging")) st_cn = "未充电";
-        snprintf(line, sizeof line, "电池 %ld.%02ld V  %s", mv / 1000, (mv % 1000) / 10, st_cn);
-        draw_text(x0, y, line, C_FG, 1); y += FONT_H;
+        if (pct >= 0)
+            snprintf(line, sizeof line, "电池 %d%%  %ld.%02ld V  %s",
+                     pct, mv / 1000, (mv % 1000) / 10, st_cn);
+        else
+            snprintf(line, sizeof line, "电池 --%%  %ld.%02ld V  %s",
+                     mv / 1000, (mv % 1000) / 10, st_cn);
+        draw_text(x0, y, line, (pct >= 0 && pct < 20) ? C_WARN : C_FG, 1);
+        y += FONT_H;
     }
 
     y += 16;

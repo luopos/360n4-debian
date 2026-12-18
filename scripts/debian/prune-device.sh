@@ -82,6 +82,16 @@ for d in 0 1 6; do
     rm -f "$R/etc/rc$d.d/"*n4-boot
     ln -sf ../init.d/n4-boot "$R/etc/rc$d.d/K00n4-boot"
 done
+# Removable TF card (exFAT via exfat-fuse). The 3.18 kernel has no exfat
+# driver and this image has no udev; n4-sdcard mounts /dev/mmcblk1p1 under
+# /media/<LABEL> at boot and wires busybox mdev as the hotplug helper.
+for d in 2 3 4 5; do
+    rm -f "$R/etc/rc$d.d/"*n4-sdcard
+    ln -sf ../init.d/n4-sdcard "$R/etc/rc$d.d/S13n4-sdcard"
+done
+ln -sfn /bin/busybox "$R/sbin/mdev" 2>/dev/null || true
+echo "--- n4-sdcard links:"
+ls -la "$R/etc/rc2.d/" | grep n4-sdcard
 echo "--- n4-boot links:"
 ls -la "$R/etc/rcS.d/" | grep n4
 ls -la "$R/etc/rc2.d/" | grep n4
