@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Chinese right-click menu for the on-demand LXQt desktop. -->
+<openbox_menu xmlns="http://openbox.org/3.4/menu">
+<menu id="root-menu" label="桌面菜单">
+  <item label="终端 QTerminal">
+    <action name="Execute">
+      <command>qterminal</command>
+    </action>
+  </item>
+  <item label="文件管理器 PCManFM-Qt">
+    <action name="Execute">
+      <command>pcmanfm-qt</command>
+    </action>
+  </item>
+  <item label="显示/隐藏软键盘">
+    <action name="Execute">
+      <command>/root/desktop/softkbd</command>
+    </action>
+  </item>
+  <separator />
+  <item label="重新加载 Openbox 配置">
+    <action name="Reconfigure" />
+  </item>
+  <item label="退出桌面，回到状态屏">
+    <action name="Execute">
+      <command>/root/desktop/desktop_stop.sh</command>
+    </action>
+  </item>
+</menu>
+</openbox_menu>

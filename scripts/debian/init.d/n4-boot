@@ -1,0 +1,324 @@
+#!/bin/sh
+### BEGIN INIT INFO
+# Provides:          n4-boot
+# Required-Start:    $local_fs
+# Required-Stop:     $local_fs
+# Should-Start:      udev mountall
+# Default-Start:     S 2 3 4 5
+# Default-Stop:      0 1 6
+# Short-Description: 360 N4 board services (mdev, USB ACM, WMT/WLAN, status screen)
+# Description:       Debian 12 board bring-up for the 360 N4 (MT6797M):
+#                    creates per-device identity (SSH host keys, machine-id),
+#                    mounts /system, switches the USB gadget to ACM, paints the
+#                    framebuffer status screen, then powers the MTK WMT/WLAN
+#                    subsystem and runs wpa_supplicant + udhcpc in the
+#                    background.
+### END INIT INFO
+
+# 360 N4 / QK1503_A01 / MT6797M: board services for the Debian 12 root.
+#
+# Runs from rcS (S01, before S02udev) and again at the start of runlevels
+# 2-5 (S00, before S01ssh and dbus).  It repairs essential /dev nodes before
+# any redirection, and the script is idempotent.
+#  * generates SSH host keys / machine-id once per device (image ships none)
+#  * mounts the stock /system partition read-only (firmware for wmt_resp)
+#  * feeds the USB gadget into ACM console mode (n4's rescue console)
+#  * paints the framebuffer status screen immediately (never waits for Wi-Fi)
+#  * links /etc/firmware to the stock /system firmware directory so wlanProbe
+#    can load WIFI_RAM_CODE_6797, then brings up WMT/WLAN and wpa_supplicant
+#  * runs udhcpc after Wi-Fi association when a network is configured
+#  * configures the RNDIS gadget address when the gadget exposes rndis0/usb0
+#
+# Hardware bring-up runs in background subshells after the essential /dev
+# nodes have been repaired, so a slow or missing peripheral cannot block the
+# boot runlevel or SSH.
+#
+# The Wi-Fi config is a placeholder in the published image; wpa_supplicant
+# still starts with its control interface so wifigui can add a network, and
+# boot-time association/DHCP is skipped until a `network={}` block exists.
+#
+# Usage: /etc/init.d/n4-boot {start|stop|restart}
+
+PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
+export PATH
+
+SYSTEM_DEV=/dev/mmcblk0p30
+CONF=/etc/wpa_supplicant/wpa_supplicant.conf
+
+# Debian's mountkernfs.sh puts a *fresh* tmpfs on /dev, hiding the nodes the
+# initramfs created.  This script runs at rcS S01, one slot before udev, so the
+# very first `2>/dev/null` in here would create /dev/null as a regular file --
+# after which mdev's mknod fails with EEXIST and /dev/null stays broken for the
+# whole boot (sshd refuses to start, every redirect errors out).
+# Repair the essential character devices before anything else redirects, and
+# without using any redirection in this function.
+# devtmpfs/mdev create the nodes 0660 root:root, which locks ordinary accounts
+# (e.g. the n4 SSH user, apt's _apt) out of /dev/null.  mdev -s resets the
+# modes every time it scans, so this runs again after every mdev -s below.
+fix_dev_modes() {
+    chmod 666 /dev/null /dev/zero /dev/full /dev/random /dev/urandom \
+              /dev/tty /dev/ptmx 2>/dev/null
+    chmod 600 /dev/console 2>/dev/null
+}
+
+ensure_nodes() {
+    [ -d /dev ] || mkdir /dev
+    for spec in null:1:3 zero:1:5 full:1:7 random:1:8 urandom:1:9 \
+                tty:5:0 console:5:1 ptmx:5:2; do
+        name=${spec%%:*}
+        rest=${spec#*:}
+        maj=${rest%%:*}
+        min=${rest#*:}
+        if [ ! -c "/dev/$name" ]; then
+            rm -f "/dev/$name"
+            mknod -m 666 "/dev/$name" c "$maj" "$min"
+        fi
+    done
+    fix_dev_modes
+    mkdir -p /dev/pts /dev/shm
+    mountpoint -q /dev/pts || mount -t devpts devpts /dev/pts -o gid=5,mode=620
+    # Unprivileged ping(8) needs ping_group_range to include all groups; the
+    # MTK 3.18 kernel defaults it to "1 0" (disabled).
+    [ -w /proc/sys/net/ipv4/ping_group_range ] && \
+        echo "0 2147483647" > /proc/sys/net/ipv4/ping_group_range 2>/dev/null
+}
+
+log() {
+    mkdir -p /root/logs 2>/dev/null
+    printf '%s %s\n' "$(date '+%Y-%m-%d %H:%M:%S')" "$*" >>/root/logs/boot.log 2>/dev/null
+}
+
+ensure_system() {
+    [ -b "$SYSTEM_DEV" ] || return 0
+    mkdir -p /system 2>/dev/null
+    if ! mountpoint -q /system; then
+        mount -t ext4 -o ro,noatime "$SYSTEM_DEV" /system 2>/dev/null || \
+            mount -o ro "$SYSTEM_DEV" /system 2>/dev/null
+    fi
+    # MTK's WLAN gen3 driver probes through request_firmware(), which looks in
+    # /etc/firmware (not /system/etc/firmware).  Without this link wlanProbe
+    # returns -1 and the whole WMT Wi-Fi power-on fails with
+    #   wmt call wlan probe fail(-1)
+    # The stock firmware only lives on the read-only /system partition.
+    if [ -d /system/etc/firmware ]; then
+        [ -L /etc/firmware ] || ln -sfn /system/etc/firmware /etc/firmware
+        [ -e /etc/firmware/WIFI_RAM_CODE_6797 ] || \
+            log "WARN: /etc/firmware/WIFI_RAM_CODE_6797 missing"
+    fi
+}
+
+# The published image carries no SSH host keys and an empty /etc/machine-id.
+# sshd is started in S01 after this script, so keys exist before it runs.
+setup_identity() {
+    mkdir -p /etc/ssh /var/lib/dbus /root/.ssh 2>/dev/null
+    if ! ls /etc/ssh/ssh_host_*_key >/dev/null 2>&1; then
+        ssh-keygen -A >/dev/null 2>&1 || true
+        log "ssh host keys generated"
+    fi
+    if [ ! -s /etc/machine-id ]; then
+        chmod 644 /etc/machine-id 2>/dev/null || true
+        dbus-uuidgen --ensure=/etc/machine-id >/dev/null 2>&1 || \
+            od -An -N16 -tx1 /dev/urandom | tr -d ' \n' > /etc/machine-id
+        chmod 444 /etc/machine-id 2>/dev/null || true
+    fi
+    [ -e /var/lib/dbus/machine-id ] || ln -sf /etc/machine-id /var/lib/dbus/machine-id
+    hostname n4 2>/dev/null || true
+    if grep -q '^127\.0\.1\.1' /etc/hosts 2>/dev/null; then
+        # Earlier revisions wrote another hostname on this line; normalize it
+        # instead of only appending, so hostname -f and sudo resolve n4.
+        sed -i 's/^127\.0\.1\.1.*/127.0.1.1\tn4/' /etc/hosts 2>/dev/null || true
+    else
+        printf '127.0.1.1\tn4\n' >> /etc/hosts
+    fi
+    chmod 700 /root/.ssh 2>/dev/null || true
+    chmod 600 /etc/wpa_supplicant/wpa_supplicant.conf 2>/dev/null || true
+}
+
+# Debian's networking init scripts are not installed in this root; without an
+# explicit `ip link set lo up` the loopback interface stays DOWN from boot.
+# Local TCP then fails: X11 TCP, aria2c's 127.0.0.1 RPC (APM downloads hang in
+# SYN_SENT), dbus TCP, anything that resolves to 127.0.0.1.
+ensure_loopback() {
+    ip link set lo up 2>/dev/null || true
+}
+
+# MTK's 3.18 kernel is built with Android "paranoid networking": a process
+# may create a socket only if it is root or belongs to GID 3003 (inet).
+# Debian has no such group, so ordinary SSH accounts (and apt's _apt sandbox
+# user) get EACCES on every socket() -- ping, curl, wget, DNS and `apt-get
+# update` all fail with "Permission denied".  The group is created here and
+# every regular login account is added to it on each boot, so accounts the
+# owner creates later work without extra steps.
+ensure_network_group() {
+    if ! getent group inet >/dev/null 2>&1; then
+        groupadd -g 3003 inet >/dev/null 2>&1 || \
+            log "WARN: groupadd inet (gid 3003) failed"
+    fi
+    getent group inet >/dev/null 2>&1 || return 0
+    # apt drops supplementary groups in its sandbox, so _apt needs inet as its
+    # primary group (otherwise apt-get update cannot resolve DNS).
+    if id _apt >/dev/null 2>&1 && [ "$(id -gn _apt 2>/dev/null)" != "inet" ]; then
+        usermod -g inet _apt >/dev/null 2>&1 || \
+            log "WARN: usermod -g inet _apt failed"
+    fi
+    for u in $(awk -F: '$3 >= 1000 && $3 < 65000 && $7 !~ /(nologin|false)$/ {print $1}' \
+               /etc/passwd 2>/dev/null); do
+        id -nG "$u" 2>/dev/null | tr ' ' '\n' | grep -qx inet && continue
+        usermod -aG inet "$u" >/dev/null 2>&1 || \
+            log "WARN: usermod -aG inet $u failed"
+    done
+}
+
+usb_acm_stage() {
+    A=/sys/class/android_usb/android0
+    [ -d "$A" ] || return 0
+    # Leave an already enabled RNDIS+ACM gadget alone.
+    [ "$(cat "$A/functions" 2>/dev/null)" = "rndis,acm" ] && return 0
+    echo 0 > "$A/enable" 2>/dev/null
+    sleep 1
+    echo 0E8D > "$A/idVendor" 2>/dev/null
+    echo 2007 > "$A/idProduct" 2>/dev/null
+    echo 1 > "$A/f_acm/instances" 2>/dev/null
+    echo acm > "$A/functions" 2>/dev/null
+    echo 02 > "$A/bDeviceClass" 2>/dev/null
+    echo 1 > "$A/enable" 2>/dev/null
+}
+
+rndis_stage() {
+    n=""
+    i=0
+    while [ $i -lt 20 ]; do
+        if [ -d /sys/class/net/rndis0 ]; then n=rndis0; break; fi
+        if [ -d /sys/class/net/usb0 ]; then n=usb0; break; fi
+        sleep 1; i=$((i+1))
+    done
+    [ -n "$n" ] || return 0
+    ip link set "$n" up 2>/dev/null
+    ip -4 addr show "$n" 2>/dev/null | grep -q '192.168.42.1/' || \
+        ip addr add 192.168.42.1/24 dev "$n" 2>/dev/null
+}
+
+wifi_stage() {
+    [ -x /root/wmtsafe ] && [ -x /root/wmt_resp ] || return 0
+    exec >>/root/logs/wifi.log 2>&1
+    echo "=== wifi boot $(date) ==="
+    # wmt_resp reads the ROM patch from /system/etc/firmware; the kernel's
+    # wlanProbe reads WIFI_RAM_CODE_6797 through /etc/firmware.  Wait for both.
+    i=0
+    while [ ! -e /etc/firmware/WIFI_RAM_CODE_6797 ] && [ $i -lt 30 ]; do
+        sleep 1; i=$((i+1))
+    done
+    [ -e /etc/firmware/WIFI_RAM_CODE_6797 ] || \
+        echo "WARN: /etc/firmware/WIFI_RAM_CODE_6797 missing; wlanProbe will fail"
+    sleep 3
+    if [ ! -c /dev/stpwmt ]; then
+        /root/wmtsafe 80047704 int:6797
+        /bin/busybox mdev -s
+        fix_dev_modes
+    fi
+    if ! pidof wmt_resp >/dev/null 2>&1; then
+        setsid /root/wmt_resp > /root/logs/wmt_resp.log 2>&1 < /dev/null &
+        # wmt_resp forks its power-on helper right after opening /dev/stpwmt;
+        # give it a moment to reach the ioctl loop before the Wi-Fi request.
+        sleep 4
+    fi
+    if [ ! -c /dev/wmtWifi ]; then
+        echo "wmtWifi node missing after wmtsafe/mdev"
+        return 1
+    fi
+    # Writing 1 powers the WLAN function on.  It only succeeds once the
+    # CONNSYS power-on ioctl has completed, so retry instead of giving up.
+    ok=0
+    i=0
+    while [ $i -lt 10 ]; do
+        if printf 1 > /dev/wmtWifi; then
+            ok=1
+            break
+        fi
+        echo "WIFI_write 1 failed (attempt $((i+1))); retrying"
+        sleep 3
+        i=$((i+1))
+    done
+    [ "$ok" = 1 ] || { echo "WLAN power-on failed after 10 attempts"; return 1; }
+    echo "WLAN power-on accepted"
+    i=0
+    while [ $i -lt 20 ] && [ ! -d /sys/class/net/wlan0 ]; do
+        sleep 1; i=$((i+1))
+    done
+    if [ ! -d /sys/class/net/wlan0 ]; then
+        echo "wlan0 did not appear; see dmesg for wlan probe result"
+        return 1
+    fi
+    ip link set wlan0 up 2>/dev/null
+    i=0
+    while [ $i -lt 20 ]; do
+        ip link show wlan0 2>/dev/null | grep -q "state UP" && break
+        sleep 1; i=$((i+1))
+    done
+    if [ ! -f "$CONF" ]; then
+        echo "missing $CONF; cannot start wpa_supplicant"
+        return 0
+    fi
+    if ! pidof wpa_supplicant >/dev/null 2>&1; then
+        mkdir -p /run/wpa_supplicant
+        wpa_supplicant -B -i wlan0 -D nl80211 -c "$CONF"
+    fi
+    # The public image intentionally has no `network=` block.  Keep the
+    # control interface alive so framebuffer wifigui can add a network and
+    # persist the owner's credentials on-device; it will perform DHCP itself.
+    if ! grep -q '^[[:space:]]*network=' "$CONF" 2>/dev/null; then
+        echo "no saved network; waiting for wifigui"
+        return 0
+    fi
+    st=""
+    i=0
+    while [ $i -lt 30 ]; do
+        st=$(wpa_cli -i wlan0 status 2>/dev/null | grep '^wpa_state=' | cut -d= -f2)
+        [ "$st" = "COMPLETED" ] && break
+        sleep 1; i=$((i+1))
+    done
+    if [ "$st" != "COMPLETED" ]; then
+        echo "wpa_supplicant did not complete (state=$st)"
+        return 1
+    fi
+    # Generic device client-id: option 61 = 0x01 + ASCII "360N4".
+    # Routers can match this stable ID instead of the driver's random MAC.
+    udhcpc -i wlan0 -q -n -t 10 -T 3 -x 0x3d:01:33:36:30:4e:34 -x lease:604800
+    echo "=== wifi boot done: $(ip -4 addr show wlan0 2>/dev/null | grep inet) ==="
+}
+
+start() {
+    ensure_nodes
+    ensure_system
+    setup_identity
+    ensure_loopback
+    ensure_network_group
+    # Populate everything else (fb0, input events, ttyGS0, block nodes).  The
+    # udev service in S02 runs the same mdev scan and is idempotent.
+    /bin/busybox mdev -s 2>/dev/null || true
+    fix_dev_modes
+    log "n4-boot start"
+    ( usb_acm_stage ) >/dev/null 2>&1 &
+    ( rndis_stage ) >/dev/null 2>&1 &
+    if [ -x /root/fbscreen ]; then
+        pidof fbscreen >/dev/null 2>&1 || \
+            setsid /root/fbscreen --idle 30 --bright 180 >>/root/logs/fbscreen.log 2>&1 </dev/null &
+    fi
+    ( wifi_stage ) >/dev/null 2>&1 &
+}
+
+stop() {
+    [ -x /root/desktop/desktop_stop.sh ] && /root/desktop/desktop_stop.sh --force 2>/dev/null
+    for p in fbscreen wmt_resp wpa_supplicant udhcpc; do
+        pid=$(pidof "$p" 2>/dev/null) || continue
+        kill "$pid" 2>/dev/null
+    done
+}
+
+case "$1" in
+    start)   start ;;
+    stop)    stop ;;
+    restart|reload|force-reload) stop; sleep 1; start ;;
+    *) echo "Usage: $0 {start|stop|restart}" >&2; exit 3 ;;
+esac
+exit 0

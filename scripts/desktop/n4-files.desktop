@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Name=文件
+Name[en]=Files
+Comment=打开 PCManFM-Qt 文件管理器
+Exec=pcmanfm-qt
+Icon=/root/desktop/icons/n4-files.svg
+Terminal=false
+Categories=System;FileManager;

@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Name=退出
+Name[en]=Exit
+Comment=退出桌面并返回状态屏
+Exec=/root/desktop/desktop_stop.sh
+Icon=/root/desktop/icons/n4-exit.svg
+Terminal=false
+Categories=System;

@@ -1,0 +1,4 @@
+
+[Default Applications]
+x-scheme-handler/spk=spark-store.desktop
+x-scheme-handler/apt=spark-store.desktop

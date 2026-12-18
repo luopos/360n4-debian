@@ -1,0 +1,1293 @@
+[  223.418027] -(0)[0:swapper/0]android_usb gadget: [COM][ratelimit]USB_REQ_CLEAR_FEATURE w_value=0
+[  223.418078] -(0)[0:swapper/0]android_usb gadget: [ratelimit]non-core control reqa1.01 v0000 i0000 l4096
+[  224.651117] -(0)[198:kworker/u20:3]eth_start_xmit: 21 callbacks suppressed
+[  224.651184]  (0)[198:kworker/u20:3][g_android][NDIS]spd 3,ms 16384,rin 1215,rout 1215,rxmem 0,rxerr 0,tin 115,tout 115,tb 0,ts 0,tx_com 115,lmsg: 0x50b,lrsp:0x50b,rst:0
+[  225.924830] -(0)[0:swapper/0]android_usb gadget: [COM]USB_REQ_GET_STATUS
+[  225.924884] -(0)[0:swapper/0]android_usb gadget: [ratelimit]non-core control req21.00 v0000 i0000 l12
+[  225.925963] -(0)[0:swapper/0]android_usb gadget: [COM][ratelimit]USB_REQ_CLEAR_FEATURE w_value=0
+[  225.926011] -(0)[0:swapper/0]android_usb gadget: [ratelimit]non-core control reqa1.01 v0000 i0000 l4096
+[  226.364547]  (0)[204:hps_main][HPS] (0xF000)<1>(0)(0) action end (2)(100)(0) (0)(0)(0) (4)(0)(0)(1)(0)(0) (0)(0)(0)(0) <1>(0)(0)
+[  226.364610]  (0)[204:hps_main][HPS] (0xF000)<1>(0)(0) HRT_BT_DBG (2)(100)(0) (0)(0)(0) (4)(0)(0)(1)(0)(0) (0)(0)(0)(0) <1>(0)(0)
+[  228.436299] -(0)[0:swapper/0]android_usb gadget: [COM]USB_REQ_GET_STATUS
+[  228.436354] -(0)[0:swapper/0]android_usb gadget: [ratelimit]non-core control req21.00 v0000 i0000 l12
+[  228.437890] -(0)[0:swapper/0]android_usb gadget: [COM][ratelimit]USB_REQ_CLEAR_FEATURE w_value=0
+[  228.437939] -(0)[0:swapper/0]android_usb gadget: [ratelimit]non-core control reqa1.01 v0000 i0000 l4096
+[  230.370140]  (0)[239:bat_routine_thr][BAT_thread]Cable in, CHR_Type_num=1
+[  230.377367]  (0)[239:bat_routine_thr][BattThermistorConverTemp] g_fg_battery_id=1.
+[  230.377413]  (0)[239:bat_routine_thr]tbat_temp_for_charger tbat_adc=30 , tbat_temp=30.
+[  230.379170]  (0)[239:bat_routine_thr][kernel]AvgVbat 4335,bat_vol 4336, AvgI 33, I 0, VChr 5061, AvgT 29, T 30, ZCV 0, CHR_Type 1, SOC  -1:-100: -1
+[  230.379331]  (0)[239:bat_routine_thr][BAT_thread] bat_chr_prt_dis is 0.
+[  230.379369]  (0)[239:bat_routine_thr][BATTERY]Charger voltage ok !!
+[  230.379807]  (0)[239:bat_routine_thr][PE+]Stop battery_pump_express_charger_check, SOC=-1, ta_check_chr_type = 1, charger_type = 1
+[  230.379840]  (0)[239:bat_routine_thr][BATTERY] Battery full !!
+[  230.379840] 
+[  230.380295]  (0)[239:bat_routine_thr][bq25890 reg@][0x0]=0x8  (0)[239:bat_routine_thr][bq25890 reg@][0x1]=0x5 
+[  230.380778]  (0)[239:bat_routine_thr][bq25890 reg@][0x2]=0x1  (0)[239:bat_routine_thr][bq25890 reg@][0x3]=0x1a 
+[  230.381262]  (0)[239:bat_routine_thr][bq25890 reg@][0x4]=0x7  (0)[239:bat_routine_thr][bq25890 reg@][0x5]=0x11 
+[  230.381744]  (0)[239:bat_routine_thr][bq25890 reg@][0x6]=0x8e  (0)[239:bat_routine_thr][bq25890 reg@][0x7]=0x9d 
+[  230.382224]  (0)[239:bat_routine_thr][bq25890 reg@][0x8]=0x77  (0)[239:bat_routine_thr][bq25890 reg@][0x9]=0x44 
+[  230.382705]  (0)[239:bat_routine_thr][bq25890 reg@][0xa]=0x73  (0)[239:bat_routine_thr][bq25890 reg@][0xb]=0x5e 
+[  230.383187]  (0)[239:bat_routine_thr][bq25890 reg@][0xc]=0x0  (0)[239:bat_routine_thr][bq25890 reg@][0xd]=0x15 
+[  230.383666]  (0)[239:bat_routine_thr][bq25890 reg@][0xe]=0x66  (0)[239:bat_routine_thr][bq25890 reg@][0xf]=0x68 
+[  230.384186]  (0)[239:bat_routine_thr][bq25890 reg@][0x10]=0x3e  (0)[239:bat_routine_thr][bq25890 reg@][0x11]=0x99 
+[  230.384669]  (0)[239:bat_routine_thr][bq25890 reg@][0x12]=0x0  (0)[239:bat_routine_thr][bq25890 reg@][0x13]=0x8 
+[  230.385149]  (0)[239:bat_routine_thr][bq25890 reg@][0x14]=0x6 <3>[  230.387387]  (0)[239:bat_routine_thr][PE+]Ibat=448, Ilim=500, Vbus=5100, err=0, Ichg=0, Vbat=4344, ChrStat=3, CHGEN=1, VDPM=0
+[  230.393762]  (0)[61:dlpt_notify_thr][PBM] [ma_to_mw] 4379(mV) * 4899(mA) = 21452(mW)
+[  230.393851]  (0)[61:dlpt_notify_thr][DLPT_final] 4899,0,-1,-1,1,7000
+[  230.950890] -(0)[0:swapper/0]android_usb gadget: [COM]USB_REQ_GET_STATUS
+[  230.950942] -(0)[0:swapper/0]android_usb gadget: [ratelimit]non-core control req21.00 v0000 i0000 l12
+[  230.953838] -(0)[204:hps_main]android_usb gadget: [COM][ratelimit]USB_REQ_CLEAR_FEATURE w_value=0
+[  230.953889] -(0)[204:hps_main]android_usb gadget: [ratelimit]non-core control reqa1.01 v0000 i0000 l4096
+[  231.098065]  (0)[198:kworker/u20:3][g_android][NDIS]spd 3,ms 16384,rin 1218,rout 1218,rxmem 0,rxerr 0,tin 116,tout 116,tb 0,ts 0,tx_com 116,lmsg: 0x511,lrsp:0x511,rst:0
+[  231.116470]  (0)[447:dropbear]dropbear[447]: syscall 281
+[  231.116542]  (0)[447:dropbear]Code: f00002a1 d2820004 913b2021 d4000001 (3100981f) 
+[  231.116596]  (0)[447:dropbear]CPU: 0 PID: 447 Comm: dropbear Tainted: G        W      3.18.22+ #1
+[  231.116631]  (0)[447:dropbear]Hardware name: MT6797M (DT)
+[  231.116673]  (0)[447:dropbear]task: ffffffc0bc9c1000 ti: ffffffc0bca24000 task.ti: ffffffc0bca24000
+[  231.116713]  (0)[447:dropbear]PC is at 0x7fb2a94a68
+[  231.116748]  (0)[447:dropbear]LR is at 0x7fb2b2f3a0
+[  231.116787]  (0)[447:dropbear]pc : [<0000007fb2a94a68>] lr : [<0000007fb2b2f3a0>] pstate: 00000000
+[  231.116820]  (0)[447:dropbear]sp : 0000007ff50fd3c0
+[  231.116847]  (0)[447:dropbear]x29: 0000007ff50fd3c0 x28: 0000000000000000 
+[  231.116907]  (0)[447:dropbear]x27: 0000007ff50fd498 x26: 0000007ff50fd688 
+[  231.116961]  (0)[447:dropbear]x25: 0000000000000007 x24: 0000007ff50fd848 
+[  231.117015]  (0)[447:dropbear]x23: 0000007ff50fd510 x22: 0000000000000007 
+[  231.117068]  (0)[447:dropbear]x21: 0000007ff50fd498 x20: 0000007ff50fd778 
+[  231.117122]  (0)[447:dropbear]x19: 0000007fb2a4bb30 x18: 0000000000000005 
+[  231.117174]  (0)[447:dropbear]x17: 0000007fb2a94a38 x16: 0000007fb2b6ec40 
+[  231.117228]  (0)[447:dropbear]x15: 001e47216aa1f36f x14: 0000000000000000 
+[  231.117280]  (0)[447:dropbear]x13: 0000000000000009 x12: 0000000000000000 
+[  231.117333]  (0)[447:dropbear]x11: 0000007fb2aebfd0 x10: 0000000000000039 
+[  231.117386]  (0)[447:dropbear]x9 : 0000000000000000 x8 : 0000000000000119 
+[  231.117438]  (0)[447:dropbear]x7 : 0000000000000007 x6 : 0000000000000006 
+[  231.117490]  (0)[447:dropbear]x5 : 0000007fb2a4bb30 x4 : 0000000000001000 
+[  231.117543]  (0)[447:dropbear]x3 : 0000007ff50fd878 x2 : 0000007fb2a4bb30 
+[  231.117595]  (0)[447:dropbear]x1 : 0000007fb2aebec8 x0 : 0000000000000006 
+[  231.117651]  (0)[447:dropbear]
+[  231.118980]  (0)[62:cfinteractive][name:mt_cpufreq&][Power/cpufreq] @_cpufreq_set_locked(), MT_CPU_DVFS_LL:(15,0): freq=897000(897000), volt =92000(92000), on=1, cur=221000, cci(169000,533000)
+[  231.236056]  (0)[451:wmtsafe][WMT-DETECT][I]wmt_detect_open:open major 154 minor 0 (pid 451)
+[  231.236084]  (0)[451:wmtsafe][WMT-DETECT][I]wmt_detect_unlocked_ioctl:cmd (-2147191036),arg(26519)
+[  231.236093]  (0)[451:wmtsafe][WMT-MOD-INIT][I]do_common_drv_init:start to do common driver init, chipid:0x00006797
+[  231.258759]  (0)[62:cfinteractive][name:mt_cpufreq&][Power/cpufreq] @_cpufreq_set_locked(), MT_CPU_DVFS_LL:(15,0): freq=1391000(1391000), volt =106000(106000), on=1, cur=1339000, cci(923000,923000)
+[  231.270164]  (0)[451:wmtsafe][CONN-MD-DFT][W]conn_md_add_user:uid (0x80000003) is added to user list successfully
+[  231.270256]  (0)[451:wmtsafe][WMT-MOD-INIT][I]do_common_drv_init:finish common driver init
+[  231.270264]  (0)[451:wmtsafe][BT-MOD-INIT][I]do_bluetooth_drv_init:start to do bluetooth driver init
+[  231.270368]  (0)[451:wmtsafe][MTK-BT] BT_init: mtk_stp_BT_chrdev driver(major 192) installed
+[  231.270376]  (0)[451:wmtsafe][BT-MOD-INIT][I]do_bluetooth_drv_init:finish bluetooth driver init, i_ret:0
+[  231.270382]  (0)[451:wmtsafe][GPS-MOD-INIT][I]do_gps_drv_init:start to do gps driver init
+[  231.270447]  (0)[451:wmtsafe]mtk_stp_GPS_chrdev driver(major 191) installed.
+[  231.270456]  (0)[451:wmtsafe][GPS-MOD-INIT][I]do_gps_drv_init:finish gps driver init, i_ret:0
+[  231.270462]  (0)[451:wmtsafe][FM-MOD-INIT][I]do_fm_drv_init:start to do fm module init
+[  231.270470]  (0)[451:wmtsafe][FM_NTC | MAIN]fm_env_setup
+[  231.270475]  (0)[451:wmtsafe][FM_NTC | MAIN]1. fm callback registered
+[  231.270487]  (0)[451:wmtsafe][FM_NTC | MAIN]2. fm low ops registered
+[  231.270493]  (0)[451:wmtsafe][FM_NTC | MAIN]3. fm rds ops registered
+[  231.270504]  (0)[451:wmtsafe][FM_NTC | MAIN]4. fm locks created
+[  231.270511]  (0)[451:wmtsafe][FM_NTC | MAIN]5. fm timer created
+[  231.270520]  (0)[451:wmtsafe][FM_NTC | LINK]fm link setup
+[  231.270538]  (0)[451:wmtsafe][FM_NTC | LINK]cmd_fifo created
+[  231.270552]  (0)[451:wmtsafe][FM_NTC | LINK]evt_fifo created
+[  231.271342]  (0)[451:wmtsafe][FM_NTC | MAIN]mt_fm_probe
+[  231.271571]  (0)[451:wmtsafe][FM_NTC | MAIN]MT6631 FM default config
+[  231.271579]  (0)[451:wmtsafe][FM_NTC | MAIN]MT6631 rssi_l:	-296
+[  231.271586]  (0)[451:wmtsafe][FM_NTC | MAIN]MT6631 rssi_s:	-296
+[  231.271592]  (0)[451:wmtsafe][FM_NTC | MAIN]MT6631 pamd_th:	-12
+[  231.271598]  (0)[451:wmtsafe][FM_NTC | MAIN]MT6631 mr_th:	-67
+[  231.271604]  (0)[451:wmtsafe][FM_NTC | MAIN]MT6631 atdc_th:	3496
+[  231.271610]  (0)[451:wmtsafe][FM_NTC | MAIN]MT6631 prx_th:	64
+[  231.271616]  (0)[451:wmtsafe][FM_NTC | MAIN]MT6631 atdev_th:	0
+[  231.271621]  (0)[451:wmtsafe][FM_NTC | MAIN]MT6631 smg_th:	16421
+[  231.271627]  (0)[451:wmtsafe][FM_NTC | MAIN]de_emphasis:	0
+[  231.271633]  (0)[451:wmtsafe][FM_NTC | MAIN]osc_freq:	0
+[  231.271640]  (0)[451:wmtsafe][FM_NTC | MAIN]aud path[1]I2S state[1]mode[0]rate[0]
+[  231.271706]  (0)[451:wmtsafe][FM_ERR | CHIP]open "etc/fmr/mt6631_fm_cust.cfg" failed
+[  231.271713]  (0)[451:wmtsafe][FM_NTC | MAIN]MT6631 FM cust config
+[  231.271719]  (0)[451:wmtsafe][FM_NTC | MAIN]MT6631 rssi_l:	-296
+[  231.271724]  (0)[451:wmtsafe][FM_NTC | MAIN]MT6631 rssi_s:	-296
+[  231.271730]  (0)[451:wmtsafe][FM_NTC | MAIN]MT6631 pamd_th:	-12
+[  231.271736]  (0)[451:wmtsafe][FM_NTC | MAIN]MT6631 mr_th:	-67
+[  231.271741]  (0)[451:wmtsafe][FM_NTC | MAIN]MT6631 atdc_th:	3496
+[  231.271747]  (0)[451:wmtsafe][FM_NTC | MAIN]MT6631 prx_th:	64
+[  231.271753]  (0)[451:wmtsafe][FM_NTC | MAIN]MT6631 atdev_th:	0
+[  231.271759]  (0)[451:wmtsafe][FM_NTC | MAIN]MT6631 smg_th:	16421
+[  231.271764]  (0)[451:wmtsafe][FM_NTC | MAIN]de_emphasis:	0
+[  231.271770]  (0)[451:wmtsafe][FM_NTC | MAIN]osc_freq:	0
+[  231.271777]  (0)[451:wmtsafe][FM_NTC | MAIN]aud path[1]I2S state[1]mode[0]rate[0]
+[  231.271783]  (0)[451:wmtsafe][FM_ERR | MAIN]MT6631fm_cust_config_setup failed
+[  231.271792]  (0)[451:wmtsafe][FM_NTC | MAIN]alloc fm:221:0
+[  231.271891]  (0)[451:wmtsafe][FM_NTC | MAIN]create_proc_entry success
+[  231.271929]  (0)[451:wmtsafe][FM_NTC | MAIN]6. fm platform driver registered
+[  231.271936]  (0)[451:wmtsafe][FM-MOD-INIT][I]do_fm_drv_init:finish fm module init
+[  231.271943]  (0)[451:wmtsafe][WLAN-MOD-INIT][I]do_wlan_drv_init:start to do wlan module init 0x6797
+[  231.272006]  (0)[451:wmtsafe][MTK-WIFI] WIFI_init: mtk_wmt_WIFI_chrdev driver(major 153) installed.
+[  231.272013]  (0)[451:wmtsafe][WLAN-MOD-INIT][I]do_wlan_drv_init:WMT-WIFI char dev init, ret:0
+[  231.273348]  (0)[451:wmtsafe][WLAN-MOD-INIT][I]do_wlan_drv_init:WLAN-GEN3 driver init, ret:0
+[  231.273356]  (0)[451:wmtsafe][WLAN-MOD-INIT][I]do_wlan_drv_init:finish wlan module init
+[  231.273483]  (0)[451:wmtsafe][WMT-DETECT][I]wmt_detect_close:close major 154 minor 0 (pid 451)
+[  231.276267] -(1)[0:swapper/1]CPU1: Booted secondary processor
+[  231.276288] -(1)[0:swapper/1]Detected VIPT I-cache on CPU1
+[  231.276305] -(1)[0:swapper/1]CPU1: found redistributor 1 @ffffff80000a0000
+[  231.276418] -(1)[0:swapper/1]CPU1: update cpu_capacity 316
+[  231.277812] -(2)[0:swapper/2]CPU2: Booted secondary processor
+[  231.277835] -(2)[0:swapper/2]Detected VIPT I-cache on CPU2
+[  231.277852] -(2)[0:swapper/2]CPU2: found redistributor 2 @ffffff80000c0000
+[  231.277965] -(2)[0:swapper/2]CPU2: update cpu_capacity 316
+[  231.278093] -(0)[0:swapper/0]Power/swap DP: No enter --- SODI3: No enter --- SODI: No enter --- 
+[  231.278906]  (2)[204:hps_main][HPS] (0xFF00)<1>(0)(0) action end (100)(300)(0) (0)(0)(0) (4)(0)(0)(1)(0)(0) (0)(0)(300)(1) <3>(0)(0)
+[  231.319892]  (0)[204:hps_main]CPU2: shutdown
+[  231.320781]  (0)[204:hps_main]psci: CPU2 killed.
+[  231.322325]  (0)[204:hps_main]CPU1: shutdown
+[  231.323209]  (0)[204:hps_main]psci: CPU1 killed.
+[  231.323980]  (0)[204:hps_main][HPS] (0xFF03)<3>(0)(0) action end (34)(100)(0) (0)(0)(0) (4)(0)(0)(1)(0)(0) (0)(34)(0)(0) <1>(0)(0)
+[  231.404126]  (0)[204:hps_main][HPS] (0xF000)<1>(0)(0) action end (0)(100)(0) (0)(0)(0) (4)(0)(0)(1)(0)(0) (0)(0)(0)(0) <1>(0)(0)
+[  231.404138]  (0)[204:hps_main][HPS] (0xF000)<1>(0)(0) HRT_BT_DBG (0)(100)(0) (0)(0)(0) (4)(0)(0)(1)(0)(0) (0)(0)(0)(0) <1>(0)(0)
+[  231.408707]  (0)[62:cfinteractive][name:mt_cpufreq&][Power/cpufreq] @_cpufreq_set_locked(), MT_CPU_DVFS_LL:(15,0): freq=221000(221000), volt =78000(78000), on=1, cur=1391000, cci(923000,169000)
+[  233.453959] -(0)[0:swapper/0]android_usb gadget: [COM]USB_REQ_GET_STATUS
+[  233.454016] -(0)[0:swapper/0]android_usb gadget: [ratelimit]non-core control req21.00 v0000 i0000 l12
+[  233.457804] -(0)[0:swapper/0]android_usb gadget: [COM][ratelimit]USB_REQ_CLEAR_FEATURE w_value=0
+[  233.457855] -(0)[0:swapper/0]android_usb gadget: [ratelimit]non-core control reqa1.01 v0000 i0000 l4096
+[  235.959932] -(0)[0:swapper/0]android_usb gadget: [COM]USB_REQ_GET_STATUS
+[  235.959987] -(0)[0:swapper/0]android_usb gadget: [ratelimit]non-core control req21.00 v0000 i0000 l12
+[  235.961714] -(0)[0:swapper/0]android_usb gadget: [COM][ratelimit]USB_REQ_CLEAR_FEATURE w_value=0
+[  235.961764] -(0)[0:swapper/0]android_usb gadget: [ratelimit]non-core control reqa1.01 v0000 i0000 l4096
+[  236.436068]  (0)[204:hps_main][HPS] (0xF000)<1>(0)(0) action end (1)(100)(0) (0)(0)(0) (4)(0)(0)(1)(0)(0) (0)(0)(0)(0) <1>(0)(0)
+[  236.436132]  (0)[204:hps_main][HPS] (0xF000)<1>(0)(0) HRT_BT_DBG (1)(100)(0) (0)(0)(0) (4)(0)(0)(1)(0)(0) (0)(0)(0)(0) <1>(0)(0)
+[  236.561462] -(0)[198:kworker/u20:3]eth_start_xmit: 26 callbacks suppressed
+[  236.561528]  (0)[198:kworker/u20:3][g_android][NDIS]spd 3,ms 16384,rin 1243,rout 1243,rxmem 0,rxerr 0,tin 143,tout 143,tb 0,ts 0,tx_com 143,lmsg: 0x52c,lrsp:0x52c,rst:0
+[  236.569204]  (0)[6:kworker/u20:0][g_android][NDIS]spd 3,ms 16384,rin 1245,rout 1245,rxmem 0,rxerr 0,tin 144,tout 144,tb 0,ts 0,tx_com 144,lmsg: 0x52c,lrsp:0x52c,rst:0
+[  236.579580]  (0)[462:dropbear]dropbear[462]: syscall 281
+[  236.579650]  (0)[462:dropbear]Code: f00002a1 d2820004 913b2021 d4000001 (3100981f) 
+[  236.579703]  (0)[462:dropbear]CPU: 0 PID: 462 Comm: dropbear Tainted: G        W      3.18.22+ #1
+[  236.579739]  (0)[462:dropbear]Hardware name: MT6797M (DT)
+[  236.579782]  (0)[462:dropbear]task: ffffffc0f9add000 ti: ffffffc0fa354000 task.ti: ffffffc0fa354000
+[  236.579822]  (0)[462:dropbear]PC is at 0x7fb2a94a68
+[  236.579857]  (0)[462:dropbear]LR is at 0x7fb2b2f3a0
+[  236.579895]  (0)[462:dropbear]pc : [<0000007fb2a94a68>] lr : [<0000007fb2b2f3a0>] pstate: 00000000
+[  236.579929]  (0)[462:dropbear]sp : 0000007ff50fd3c0
+[  236.579957]  (0)[462:dropbear]x29: 0000007ff50fd3c0 x28: 0000000000000000 
+[  236.580016]  (0)[462:dropbear]x27: 0000007ff50fd498 x26: 0000007ff50fd688 
+[  236.580072]  (0)[462:dropbear]x25: 0000000000000007 x24: 0000007ff50fd848 
+[  236.580126]  (0)[462:dropbear]x23: 0000007ff50fd510 x22: 0000000000000007 
+[  236.580180]  (0)[462:dropbear]x21: 0000007ff50fd498 x20: 0000007ff50fd778 
+[  236.580235]  (0)[462:dropbear]x19: 0000007fb2a4bb30 x18: 0000000000000005 
+[  236.580288]  (0)[462:dropbear]x17: 0000007fb2a94a38 x16: 0000007fb2b6ec40 
+[  236.580343]  (0)[462:dropbear]x15: 0039e18f207f284e x14: 0000000000000000 
+[  236.580396]  (0)[462:dropbear]x13: 0000000000000009 x12: 0000000000000000 
+[  236.580449]  (0)[462:dropbear]x11: 0000007fb2aebfd0 x10: 0000000000000039 
+[  236.580502]  (0)[462:dropbear]x9 : 0000000000000000 x8 : 0000000000000119 
+[  236.580554]  (0)[462:dropbear]x7 : 0000000000000007 x6 : 0000000000000006 
+[  236.580608]  (0)[462:dropbear]x5 : 0000007fb2a4bb30 x4 : 0000000000001000 
+[  236.580661]  (0)[462:dropbear]x3 : 0000007ff50fd878 x2 : 0000007fb2a4bb30 
+[  236.580714]  (0)[462:dropbear]x1 : 0000007fb2aebec8 x0 : 0000000000000006 
+[  236.580770]  (0)[462:dropbear]
+[  236.589081]  (0)[62:cfinteractive][name:mt_cpufreq&][Power/cpufreq] @_cpufreq_set_locked(), MT_CPU_DVFS_LL:(15,0): freq=897000(897000), volt =92000(92000), on=1, cur=221000, cci(169000,533000)
+[  236.728789]  (0)[62:cfinteractive][name:mt_cpufreq&][Power/cpufreq] @_cpufreq_set_locked(), MT_CPU_DVFS_LL:(15,0): freq=1391000(1391000), volt =106000(106000), on=1, cur=1287000, cci(858000,923000)
+[  236.757478]  (0)[204:hps_main][Power/PPM] (0x210)(15478)(1)[LL_ONLY]->[L_ONLY]: (15)(0)(0)(0) (8)(0)(1)(4) (15)(0)(0)(0) 
+[  236.757499]  (0)[204:hps_main][hps_task_wakeup_nolock]hps task wake up fail 0
+[  236.759601] -(4)[0:swapper/4]CPU4: Booted secondary processor
+[  236.759646] -(4)[0:swapper/4]Detected VIPT I-cache on CPU4
+[  236.759692] -(4)[0:swapper/4]CPU4: found redistributor 100 @ffffff8000100000
+[  236.759892] -(4)[0:swapper/4]CPU4: update cpu_capacity 432
+[  236.761704]  (4)[204:hps_main][Power/cpufreq] MT_CPU_DVFS_L freq = 325000
+[  236.761748]  (4)[204:hps_main][CPUHVFS] (0) [0075d770] cluster1 on, pause = 0x0, swctrl = 0x27f0 (0xecc00)
+[  236.762861] -(5)[0:swapper/5]CPU5: Booted secondary processor
+[  236.762871] -(5)[0:swapper/5]Detected VIPT I-cache on CPU5
+[  236.762881] -(5)[0:swapper/5]CPU5: found redistributor 101 @ffffff8000120000
+[  236.762969] -(5)[0:swapper/5]CPU5: update cpu_capacity 432
+[  236.763710]  (0)[204:hps_main][;34m[TEEI][TZDriver]current on line cpu [0]
+[  236.763710] [0m[;34m[TEEI][TZDriver]current on line cpu [4]
+[  236.763710] [0m[;34m[TEEI][TZDriver]current on line cpu [5]
+[  236.763710] [0m[;34m[TEEI][TZDriver][tz_driver_cpu_callback][408]after cpumask set cpu
+[  236.763710] [0m
+[  236.763759]  (0)[204:hps_main][CPUHVFS] (0) [0075d7b2] cluster0 off, pause = 0x0, swctrl = 0x5ff0 (0xeccff)
+[  236.766396]  (5)[204:hps_main]CPU0: shutdown
+[  236.768338]  (5)[204:hps_main]psci: CPU0 killed.
+[  236.769467]  (5)[204:hps_main][HPS] (0xF0E1)<1>(0)(0) action end (100)(200)(0) (1)(0)(0) (0)(4)(0)(0)(1)(0) (0)(0)(200)(1) (0)<2>(0)
+[  236.778755]  (4)[62:cfinteractive][name:mt_cpufreq&][Power/cpufreq] @_cpufreq_set_locked(), MT_CPU_DVFS_L:(8,0): freq=1846000(1846000), volt =108000(108000), on=2, cur=1703000, cci(884000,923000)
+[  236.849756]  (4)[204:hps_main][;34m[TEEI][TZDriver]current on line cpu [4]
+[  236.849756] [0m[;34m[TEEI][TZDriver]current on line cpu [5]
+[  236.849756] [0m[;34m[TEEI][TZDriver][tz_driver_cpu_callback][408]after cpumask set cpu
+[  236.849756] [0m
+[  236.850450]  (4)[204:hps_main]CPU5: shutdown
+[  236.851315]  (4)[204:hps_main]psci: CPU5 killed.
+[  236.852190]  (4)[204:hps_main][HPS] (0xFF03)(0)<2>(0) action end (56)(100)(0) (0)(0)(0) (0)(4)(0)(0)(1)(0) (0)(56)(0)(0) (0)<1>(0)
+[  236.938701]  (4)[62:cfinteractive][name:mt_cpufreq&][Power/cpufreq] @_cpufreq_set_locked(), MT_CPU_DVFS_L:(8,0): freq=1092000(1092000), volt =94000(94000), on=1, cur=1846000, cci(923000,637000)
+[  237.092545]  (4)[204:hps_main][Power/PPM] (0x210)(14926)(0)[L_ONLY]->[LL_ONLY]: (5)(0)(1)(4) (8)(0)(0)(0) (15)(0)(0)(0) 
+[  237.092563]  (4)[204:hps_main][hps_task_wakeup_nolock]hps task wake up fail 0
+[  237.094796] -(0)[0:swapper/0]CPU0: Booted secondary processor
+[  237.094861] -(0)[0:swapper/0]Detected VIPT I-cache on CPU0
+[  237.094926] -(0)[0:swapper/0]CPU0: found redistributor 0 @ffffff8000080000
+[  237.095221] -(0)[0:swapper/0]CPU0: update cpu_capacity 316
+[  237.096080]  (4)[204:hps_main][Power/cpufreq] MT_CPU_DVFS_LL freq = 221000
+[  237.096099]  (4)[204:hps_main][CPUHVFS] (0) [0076023d] cluster0 on, pause = 0x0, swctrl = 0x2ff0 (0x9c000)
+[  237.096840]  (4)[204:hps_main][;34m[TEEI][TZDriver]current on line cpu [0]
+[  237.096840] [0m[;34m[TEEI][TZDriver]current on line cpu [4]
+[  237.096840] [0m[;34m[TEEI][TZDriver][tz_driver_cpu_callback][408]after cpumask set cpu
+[  237.096840] [0m
+[  237.096887]  (4)[204:hps_main][CPUHVFS] (0) [00760256] cluster1 off, pause = 0x0, swctrl = 0x57f0 (0x9c077)
+[  237.097475]  (0)[95:pbm][Power/PPM] (0x210)(15282)(0)[LL_ONLY]: (15)(0)(1)(4) (8)(0)(0)(0) (15)(0)(0)(0) 
+[  237.098848]  (0)[204:hps_main]CPU4: shutdown
+[  237.100617]  (0)[204:hps_main]psci: CPU4 killed.
+[  237.101779]  (0)[204:hps_main][HPS] (0xF001)(0)<1>(0) action end (0)(100)(0) (0)(0)(0) (4)(0)(0)(1)(0)(0) (0)(0)(0)(0) <1>(0)(0)
+[  237.108770]  (0)[62:cfinteractive][name:mt_cpufreq&][Power/cpufreq] @_cpufreq_set_locked(), MT_CPU_DVFS_LL:(15,0): freq=416000(416000), volt =80000(80000), on=1, cur=949000, cci(637000,286000)
+[  237.188759]  (0)[62:cfinteractive][name:mt_cpufreq&][Power/cpufreq] @_cpufreq_set_locked(), MT_CPU_DVFS_LL:(15,0): freq=221000(221000), volt =78000(78000), on=1, cur=416000, cci(286000,169000)
+[  238.473381] -(0)[0:swapper/0]android_usb gadget: [COM]USB_REQ_GET_STATUS
+[  238.473436] -(0)[0:swapper/0]android_usb gadget: [ratelimit]non-core control req21.00 v0000 i0000 l12
+[  238.473661] -(0)[0:swapper/0]android_usb gadget: [COM][ratelimit]USB_REQ_CLEAR_FEATURE w_value=0
+[  238.473712] -(0)[0:swapper/0]android_usb gadget: [ratelimit]non-core control reqa1.01 v0000 i0000 l4096
+[  240.370204]  (0)[239:bat_routine_thr][BAT_thread]Cable in, CHR_Type_num=1
+[  240.377462]  (0)[239:bat_routine_thr][BattThermistorConverTemp] g_fg_battery_id=1.
+[  240.377509]  (0)[239:bat_routine_thr]tbat_temp_for_charger tbat_adc=30 , tbat_temp=30.
+[  240.379284]  (0)[239:bat_routine_thr][kernel]AvgVbat 4335,bat_vol 4336, AvgI 16, I 0, VChr 5033, AvgT 29, T 30, ZCV 0, CHR_Type 1, SOC  -1:-100: -1
+[  240.379445]  (0)[239:bat_routine_thr][BAT_thread] bat_chr_prt_dis is 0.
+[  240.379483]  (0)[239:bat_routine_thr][BATTERY]Charger voltage ok !!
+[  240.379902]  (0)[239:bat_routine_thr][PE+]Stop battery_pump_express_charger_check, SOC=-1, ta_check_chr_type = 1, charger_type = 1
+[  240.379935]  (0)[239:bat_routine_thr][BATTERY] Battery full !!
+[  240.379935] 
+[  240.380376]  (0)[239:bat_routine_thr][bq25890 reg@][0x0]=0x8  (0)[239:bat_routine_thr][bq25890 reg@][0x1]=0x5 
+[  240.380840]  (0)[239:bat_routine_thr][bq25890 reg@][0x2]=0x1  (0)[239:bat_routine_thr][bq25890 reg@][0x3]=0x1a 
+[  240.381305]  (0)[239:bat_routine_thr][bq25890 reg@][0x4]=0x7  (0)[239:bat_routine_thr][bq25890 reg@][0x5]=0x11 
+[  240.381766]  (0)[239:bat_routine_thr][bq25890 reg@][0x6]=0x8e  (0)[239:bat_routine_thr][bq25890 reg@][0x7]=0x9d 
+[  240.382230]  (0)[239:bat_routine_thr][bq25890 reg@][0x8]=0x77  (0)[239:bat_routine_thr][bq25890 reg@][0x9]=0x44 
+[  240.382693]  (0)[239:bat_routine_thr][bq25890 reg@][0xa]=0x73  (0)[239:bat_routine_thr][bq25890 reg@][0xb]=0x5e 
+[  240.383153]  (0)[239:bat_routine_thr][bq25890 reg@][0xc]=0x0  (0)[239:bat_routine_thr][bq25890 reg@][0xd]=0x15 
+[  240.383614]  (0)[239:bat_routine_thr][bq25890 reg@][0xe]=0x66  (0)[239:bat_routine_thr][bq25890 reg@][0xf]=0x68 
+[  240.384075]  (0)[239:bat_routine_thr][bq25890 reg@][0x10]=0x3e  (0)[239:bat_routine_thr][bq25890 reg@][0x11]=0x99 
+[  240.384538]  (0)[239:bat_routine_thr][bq25890 reg@][0x12]=0x0  (0)[239:bat_routine_thr][bq25890 reg@][0x13]=0x8 
+[  240.384999]  (0)[239:bat_routine_thr][bq25890 reg@][0x14]=0x6 <3>[  240.387126]  (0)[239:bat_routine_thr][PE+]Ibat=448, Ilim=500, Vbus=5100, err=0, Ichg=0, Vbat=4344, ChrStat=3, CHGEN=1, VDPM=0
+[  240.397383]  (0)[61:dlpt_notify_thr][PBM] [ma_to_mw] 4381(mV) * 4899(mA) = 21462(mW)
+[  240.397469]  (0)[61:dlpt_notify_thr][DLPT_final] 4899,0,-1,-1,1,7000
+[  240.948790]  (0)[172:hang_detect][Hang_Detect] hang_detect disabled.
+[  240.978602] -(0)[0:swapper/0]android_usb gadget: [COM]USB_REQ_GET_STATUS
+[  240.978654] -(0)[0:swapper/0]android_usb gadget: [ratelimit]non-core control req21.00 v0000 i0000 l12
+[  240.981572] -(0)[0:swapper/0]android_usb gadget: [COM][ratelimit]USB_REQ_CLEAR_FEATURE w_value=0
+[  240.981621] -(0)[0:swapper/0]android_usb gadget: [ratelimit]non-core control reqa1.01 v0000 i0000 l4096
+[  241.141432] -(0)[0:swapper/0]Power/swap CNT(dpidle,rgidle): [0] = (0,40466), [1] = (0,276), [2] = (0,145), [3] = (0,77), [4] = (0,984), [5] = (0,101), [6] = (0,0), [7] = (0,0), [8] = (0,150), [9] = (0,0), 
+[  241.141518] -(0)[0:swapper/0]Power/swap dpidle_block_cnt: [by_cpu] = 0, [by_clk] = 0, [by_tmr] = 0, [by_oth] = 0, [by_vtg] = 0, [by_frm] = 4721, [by_pll] = 0, [by_pwm] = 0, [by_dvfsp] = 0, 
+[  241.141591] -(0)[0:swapper/0]Power/swap dpidle_block_mask: 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 
+[  241.288499] -(0)[0:swapper/0]Power/swap DP: No enter --- SODI3: No enter --- SODI: No enter --- 
+[  241.449618]  (0)[204:hps_main][HPS] (0xF000)<1>(0)(0) action end (1)(100)(0) (0)(0)(0) (4)(0)(0)(1)(0)(0) (0)(0)(0)(0) <1>(0)(0)
+[  241.449680]  (0)[204:hps_main][HPS] (0xF000)<1>(0)(0) HRT_BT_DBG (1)(100)(0) (0)(0)(0) (4)(0)(0)(1)(0)(0) (0)(0)(0)(0) <1>(0)(0)
+[  241.808796]  (0)[243:wdtk-0][WDK]: kick Ex WDT,RT[241808773575]
+[  242.985198] -(0)[198:kworker/u20:3]eth_start_xmit: 24 callbacks suppressed
+[  242.985266]  (0)[198:kworker/u20:3][g_android][NDIS]spd 3,ms 16384,rin 1266,rout 1266,rxmem 0,rxerr 0,tin 169,tout 169,tb 0,ts 0,tx_com 169,lmsg: 0x545,lrsp:0x545,rst:0
+[  242.989182]  (0)[6:kworker/u20:0][g_android][NDIS]spd 3,ms 16384,rin 1268,rout 1268,rxmem 0,rxerr 0,tin 170,tout 170,tb 0,ts 0,tx_com 170,lmsg: 0x545,lrsp:0x545,rst:0
+[  243.003487]  (0)[469:dropbear]dropbear[469]: syscall 281
+[  243.003557]  (0)[469:dropbear]Code: f00002a1 d2820004 913b2021 d4000001 (3100981f) 
+[  243.003609]  (0)[469:dropbear]CPU: 0 PID: 469 Comm: dropbear Tainted: G        W      3.18.22+ #1
+[  243.003644]  (0)[469:dropbear]Hardware name: MT6797M (DT)
+[  243.003686]  (0)[469:dropbear]task: ffffffc0f85bf000 ti: ffffffc0f95a8000 task.ti: ffffffc0f95a8000
+[  243.003726]  (0)[469:dropbear]PC is at 0x7fb2a94a68
+[  243.003760]  (0)[469:dropbear]LR is at 0x7fb2b2f3a0
+[  243.003798]  (0)[469:dropbear]pc : [<0000007fb2a94a68>] lr : [<0000007fb2b2f3a0>] pstate: 00000000
+[  243.003832]  (0)[469:dropbear]sp : 0000007ff50fd3c0
+[  243.003860]  (0)[469:dropbear]x29: 0000007ff50fd3c0 x28: 0000000000000000 
+[  243.003920]  (0)[469:dropbear]x27: 0000007ff50fd498 x26: 0000007ff50fd688 
+[  243.003975]  (0)[469:dropbear]x25: 0000000000000007 x24: 0000007ff50fd848 
+[  243.004029]  (0)[469:dropbear]x23: 0000007ff50fd510 x22: 0000000000000007 
+[  243.004082]  (0)[469:dropbear]x21: 0000007ff50fd498 x20: 0000007ff50fd778 
+[  243.004135]  (0)[469:dropbear]x19: 0000007fb2a4bb30 x18: 0000000000000005 
+[  243.004187]  (0)[469:dropbear]x17: 0000007fb2a94a38 x16: 0000007fb2b6ec40 
+[  243.004241]  (0)[469:dropbear]x15: 00178b3365cd7c7e x14: 0000000000000000 
+[  243.004293]  (0)[469:dropbear]x13: 0000000000000009 x12: 0000000000000000 
+[  243.004346]  (0)[469:dropbear]x11: 0000007fb2aebfd0 x10: 0000000000000039 
+[  243.004398]  (0)[469:dropbear]x9 : 0000000000000000 x8 : 0000000000000119 
+[  243.004450]  (0)[469:dropbear]x7 : 0000000000000007 x6 : 0000000000000006 
+[  243.004502]  (0)[469:dropbear]x5 : 0000007fb2a4bb30 x4 : 0000000000001000 
+[  243.004554]  (0)[469:dropbear]x3 : 0000007ff50fd878 x2 : 0000007fb2a4bb30 
+[  243.004606]  (0)[469:dropbear]x1 : 0000007fb2aebec8 x0 : 0000000000000006 
+[  243.004662]  (0)[469:dropbear]
+[  243.009010]  (0)[62:cfinteractive][name:mt_cpufreq&][Power/cpufreq] @_cpufreq_set_locked(), MT_CPU_DVFS_LL:(15,0): freq=897000(897000), volt =92000(92000), on=1, cur=221000, cci(169000,533000)
+[  243.128819]  (0)[62:cfinteractive][name:mt_cpufreq&][Power/cpufreq] @_cpufreq_set_locked(), MT_CPU_DVFS_LL:(15,0): freq=1391000(1391000), volt =106000(106000), on=1, cur=1222000, cci(819000,923000)
+[  243.238720]  (0)[62:cfinteractive][name:mt_cpufreq&][Power/cpufreq] @_cpufreq_set_locked(), MT_CPU_DVFS_LL:(15,0): freq=221000(221000), volt =78000(78000), on=1, cur=1391000, cci(923000,169000)
+[  243.480140] -(0)[0:swapper/0]android_usb gadget: [COM]USB_REQ_GET_STATUS
+[  243.480199] -(0)[0:swapper/0]android_usb gadget: [ratelimit]non-core control req21.00 v0000 i0000 l12
+[  243.481513] -(0)[0:swapper/0]android_usb gadget: [COM][ratelimit]USB_REQ_CLEAR_FEATURE w_value=0
+[  243.481561] -(0)[0:swapper/0]android_usb gadget: [ratelimit]non-core control reqa1.01 v0000 i0000 l4096
+[  245.991844] -(0)[0:swapper/0]android_usb gadget: [COM]USB_REQ_GET_STATUS
+[  245.991900] -(0)[0:swapper/0]android_usb gadget: [ratelimit]non-core control req21.00 v0000 i0000 l12
+[  245.993469] -(0)[0:swapper/0]android_usb gadget: [COM][ratelimit]USB_REQ_CLEAR_FEATURE w_value=0
+[  245.993518] -(0)[0:swapper/0]android_usb gadget: [ratelimit]non-core control reqa1.01 v0000 i0000 l4096
+[  246.155925] -(0)[0:swapper/0]Power/swap CNT(soidle3,rgidle): [0] = (0,41201), [1] = (0,276), [2] = (0,145), [3] = (0,77), [4] = (0,984), [5] = (0,101), [6] = (0,0), [7] = (0,0), [8] = (0,150), [9] = (0,0), 
+[  246.156010] -(0)[0:swapper/0]Power/swap soidle3_block_cnt: [by_cpu] = 0, [by_clk] = 0, [by_tmr] = 0, [by_oth] = 0, [by_vtg] = 0, [by_frm] = 4710, [by_pll] = 0, [by_pwm] = 0, [by_dvfsp] = 0, 
+[  246.156084] -(0)[0:swapper/0]Power/swap soidle3_block_mask: 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 
+[  246.480679]  (0)[204:hps_main][HPS] (0xF000)<1>(0)(0) action end (1)(100)(0) (0)(0)(0) (4)(0)(0)(1)(0)(0) (0)(0)(0)(0) <1>(0)(0)
+[  246.480742]  (0)[204:hps_main][HPS] (0xF000)<1>(0)(0) HRT_BT_DBG (1)(100)(0) (0)(0)(0) (4)(0)(0)(1)(0)(0) (0)(0)(0)(0) <1>(0)(0)
+[  248.498157] -(0)[0:swapper/0]android_usb gadget: [COM]USB_REQ_GET_STATUS
+[  248.498212] -(0)[0:swapper/0]android_usb gadget: [ratelimit]non-core control req21.00 v0000 i0000 l12
+[  248.501403] -(0)[0:swapper/0]android_usb gadget: [COM][ratelimit]USB_REQ_CLEAR_FEATURE w_value=0
+[  248.501454] -(0)[0:swapper/0]android_usb gadget: [ratelimit]non-core control reqa1.01 v0000 i0000 l4096
+[  250.370317]  (0)[239:bat_routine_thr][BAT_thread]Cable in, CHR_Type_num=1
+[  250.377496]  (0)[239:bat_routine_thr][BattThermistorConverTemp] g_fg_battery_id=1.
+[  250.377543]  (0)[239:bat_routine_thr]tbat_temp_for_charger tbat_adc=30 , tbat_temp=30.
+[  250.379295]  (0)[239:bat_routine_thr][kernel]AvgVbat 4335,bat_vol 4336, AvgI 0, I 0, VChr 5061, AvgT 29, T 30, ZCV 0, CHR_Type 1, SOC  -1:-100: -1
+[  250.379459]  (0)[239:bat_routine_thr][BAT_thread] bat_chr_prt_dis is 0.
+[  250.379500]  (0)[239:bat_routine_thr][BATTERY]Charger voltage ok !!
+[  250.379936]  (0)[239:bat_routine_thr][PE+]Stop battery_pump_express_charger_check, SOC=-1, ta_check_chr_type = 1, charger_type = 1
+[  250.379969]  (0)[239:bat_routine_thr][BATTERY] Battery full !!
+[  250.379969] 
+[  250.380424]  (0)[239:bat_routine_thr][bq25890 reg@][0x0]=0x8  (0)[239:bat_routine_thr][bq25890 reg@][0x1]=0x5 
+[  250.380904]  (0)[239:bat_routine_thr][bq25890 reg@][0x2]=0x1  (0)[239:bat_routine_thr][bq25890 reg@][0x3]=0x1a 
+[  250.381382]  (0)[239:bat_routine_thr][bq25890 reg@][0x4]=0x7  (0)[239:bat_routine_thr][bq25890 reg@][0x5]=0x11 
+[  250.381860]  (0)[239:bat_routine_thr][bq25890 reg@][0x6]=0x8e  (0)[239:bat_routine_thr][bq25890 reg@][0x7]=0x9d 
+[  250.382338]  (0)[239:bat_routine_thr][bq25890 reg@][0x8]=0x77  (0)[239:bat_routine_thr][bq25890 reg@][0x9]=0x44 
+[  250.382815]  (0)[239:bat_routine_thr][bq25890 reg@][0xa]=0x73  (0)[239:bat_routine_thr][bq25890 reg@][0xb]=0x5e 
+[  250.383296]  (0)[239:bat_routine_thr][bq25890 reg@][0xc]=0x0  (0)[239:bat_routine_thr][bq25890 reg@][0xd]=0x15 
+[  250.383772]  (0)[239:bat_routine_thr][bq25890 reg@][0xe]=0x66  (0)[239:bat_routine_thr][bq25890 reg@][0xf]=0x68 
+[  250.384249]  (0)[239:bat_routine_thr][bq25890 reg@][0x10]=0x3e  (0)[239:bat_routine_thr][bq25890 reg@][0x11]=0x99 
+[  250.384728]  (0)[239:bat_routine_thr][bq25890 reg@][0x12]=0x0  (0)[239:bat_routine_thr][bq25890 reg@][0x13]=0x8 
+[  250.385554]  (0)[239:bat_routine_thr][bq25890 reg@][0x14]=0x6 <3>[  250.387802]  (0)[239:bat_routine_thr][PE+]Ibat=448, Ilim=500, Vbus=5100, err=0, Ichg=0, Vbat=4344, ChrStat=3, CHGEN=1, VDPM=0
+[  250.400995]  (0)[61:dlpt_notify_thr][PBM] [ma_to_mw] 4381(mV) * 4899(mA) = 21462(mW)
+[  250.401046]  (0)[61:dlpt_notify_thr][DLPT_final] 4899,0,-1,-1,1,7000
+[  251.008750] -(0)[0:swapper/0]android_usb gadget: [COM]USB_REQ_GET_STATUS
+[  251.008803] -(0)[0:swapper/0]android_usb gadget: [ratelimit]non-core control req21.00 v0000 i0000 l12
+[  251.009341] -(0)[0:swapper/0]android_usb gadget: [COM][ratelimit]USB_REQ_CLEAR_FEATURE w_value=0
+[  251.009392] -(0)[0:swapper/0]android_usb gadget: [ratelimit]non-core control reqa1.01 v0000 i0000 l4096
+[  251.170448] -(0)[0:swapper/0]Power/swap CNT(soidle,rgidle): [0] = (0,41994), [1] = (0,276), [2] = (0,145), [3] = (0,77), [4] = (0,984), [5] = (0,101), [6] = (0,0), [7] = (0,0), [8] = (0,150), [9] = (0,0), 
+[  251.170533] -(0)[0:swapper/0]Power/swap soidle_block_cnt: [by_cpu] = 0, [by_clk] = 0, [by_tmr] = 0, [by_oth] = 0, [by_vtg] = 0, [by_frm] = 4713, [by_pll] = 0, [by_pwm] = 0, [by_dvfsp] = 0, 
+[  251.170606] -(0)[0:swapper/0]Power/swap soidle_block_mask: 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 
+[  251.298813] -(0)[0:swapper/0]Power/swap DP: No enter --- SODI3: No enter --- SODI: No enter --- 
+[  251.398646] -(0)[198:kworker/u20:3]eth_start_xmit: 22 callbacks suppressed
+[  251.398763]  (0)[198:kworker/u20:3][g_android][NDIS]spd 3,ms 16384,rin 1289,rout 1289,rxmem 0,rxerr 0,tin 193,tout 193,tb 0,ts 0,tx_com 193,lmsg: 0x560,lrsp:0x560,rst:0
+[  251.409130]  (0)[6:kworker/u20:0][g_android][NDIS]spd 3,ms 16384,rin 1291,rout 1291,rxmem 0,rxerr 0,tin 194,tout 194,tb 0,ts 0,tx_com 194,lmsg: 0x560,lrsp:0x560,rst:0
+[  251.416507]  (0)[478:dropbear]dropbear[478]: syscall 281
+[  251.416574]  (0)[478:dropbear]Code: f00002a1 d2820004 913b2021 d4000001 (3100981f) 
+[  251.416627]  (0)[478:dropbear]CPU: 0 PID: 478 Comm: dropbear Tainted: G        W      3.18.22+ #1
+[  251.416663]  (0)[478:dropbear]Hardware name: MT6797M (DT)
+[  251.416704]  (0)[478:dropbear]task: ffffffc0bcad0000 ti: ffffffc0f95a8000 task.ti: ffffffc0f95a8000
+[  251.416744]  (0)[478:dropbear]PC is at 0x7fb2a94a68
+[  251.416779]  (0)[478:dropbear]LR is at 0x7fb2b2f3a0
+[  251.416817]  (0)[478:dropbear]pc : [<0000007fb2a94a68>] lr : [<0000007fb2b2f3a0>] pstate: 00000000
+[  251.416850]  (0)[478:dropbear]sp : 0000007ff50fd3c0
+[  251.416878]  (0)[478:dropbear]x29: 0000007ff50fd3c0 x28: 0000000000000000 
+[  251.416938]  (0)[478:dropbear]x27: 0000007ff50fd498 x26: 0000007ff50fd688 
+[  251.416993]  (0)[478:dropbear]x25: 0000000000000007 x24: 0000007ff50fd848 
+[  251.417047]  (0)[478:dropbear]x23: 0000007ff50fd510 x22: 0000000000000007 
+[  251.417101]  (0)[478:dropbear]x21: 0000007ff50fd498 x20: 0000007ff50fd778 
+[  251.417155]  (0)[478:dropbear]x19: 0000007fb2a4bb30 x18: 0000000000000005 
+[  251.417208]  (0)[478:dropbear]x17: 0000007fb2a94a38 x16: 0000007fb2b6ec40 
+[  251.417262]  (0)[478:dropbear]x15: 0030296cfdb05204 x14: 0000000000000000 
+[  251.417316]  (0)[478:dropbear]x13: 0000000000000009 x12: 0000000000000000 
+[  251.417369]  (0)[478:dropbear]x11: 0000007fb2aebfd0 x10: 0000000000000039 
+[  251.417421]  (0)[478:dropbear]x9 : 0000000000000000 x8 : 0000000000000119 
+[  251.417474]  (0)[478:dropbear]x7 : 0000000000000007 x6 : 0000000000000006 
+[  251.417526]  (0)[478:dropbear]x5 : 0000007fb2a4bb30 x4 : 0000000000001000 
+[  251.417579]  (0)[478:dropbear]x3 : 0000007ff50fd878 x2 : 0000007fb2a4bb30 
+[  251.417632]  (0)[478:dropbear]x1 : 0000007fb2aebec8 x0 : 0000000000000006 
+[  251.417688]  (0)[478:dropbear]
+[  251.419001]  (0)[62:cfinteractive][name:mt_cpufreq&][Power/cpufreq] @_cpufreq_set_locked(), MT_CPU_DVFS_LL:(15,0): freq=897000(897000), volt =92000(92000), on=1, cur=221000, cci(169000,533000)
+[  251.472678] -(1)[0:swapper/1]CPU1: Booted secondary processor
+[  251.472702] -(1)[0:swapper/1]Detected VIPT I-cache on CPU1
+[  251.472722] -(1)[0:swapper/1]CPU1: found redistributor 1 @ffffff80000a0000
+[  251.472837] -(1)[0:swapper/1]CPU1: update cpu_capacity 316
+[  251.473718]  (1)[204:hps_main][HPS] (0xFF00)<1>(0)(0) action end (100)(200)(0) (0)(0)(0) (4)(0)(0)(1)(0)(0) (0)(0)(200)(1) <2>(0)(0)
+[  251.513870]  (0)[204:hps_main][HPS] (0xFF03)<2>(0)(0) action end (90)(100)(0) (0)(0)(0) (4)(0)(0)(1)(0)(0) (0)(90)(0)(0) <2>(0)(0)
+[  251.513892]  (0)[204:hps_main][HPS] (0xFF03)<2>(0)(0) HRT_BT_DBG (90)(100)(0) (0)(0)(0) (4)(0)(0)(1)(0)(0) (0)(90)(0)(0) <2>(0)(0)
+[  251.523066]  (1)[480:wmt_resp][WMT-LIB][W]wmt_lib_set_hif:new hifType: 2, fm:2
+[  251.523118]  (0)[454:mtk_wmtd][WMT-CORE][E]opfunc_hif_conf(868):WMT-CORE: WMT HIF info added
+[  251.523159]  (1)[480:wmt_resp][WMT-DEV][W]WMT_unlocked_ioctl:unknown cmd (-2147180516)
+[  251.523861]  (0)[454:mtk_wmtd]regulator_set_voltage_sel(name=vcn28 selector=0)
+[  251.554885]  (0)[204:hps_main]CPU1: shutdown
+[  251.555800]  (0)[204:hps_main]psci: CPU1 killed.
+[  251.556707]  (0)[204:hps_main][HPS] (0xFF03)<2>(0)(0) action end (30)(100)(0) (0)(0)(0) (4)(0)(0)(1)(0)(0) (0)(30)(0)(0) <1>(0)(0)
+[  251.578741]  (0)[454:mtk_wmtd][WMT-CONSYS-HW][W]mtk_wcn_consys_hw_reg_ctrl:CONSYS-HW-REG-CTRL(0x00000001),finish
+[  251.579956]  (0)[454:mtk_wmtd]MTK-BTIF-EXP[I]mtk_wcn_btif_open:btif_open succeed
+[  251.582600]  (0)[454:mtk_wmtd][WMT-IC][W]mtk_wcn_soc_ver_check:0x279: ic info: SOC_CONSYS.E1 (0x8a00/0x8a00, WMTHWVER:0, patch_ext:_e1)
+[  251.648725]  (0)[62:cfinteractive][name:mt_cpufreq&][Power/cpufreq] @_cpufreq_set_locked(), MT_CPU_DVFS_LL:(15,0): freq=221000(221000), volt =78000(78000), on=1, cur=1222000, cci(819000,169000)
+[  251.672382]  (0)[454:mtk_wmtd][WMT-IC][W]mtk_wcn_soc_patch_dwn:wmt_core: patch dwn:0 frag(47, 64) ok
+[  251.937113]  (0)[454:mtk_wmtd][WMT-IC][W]mtk_wcn_soc_patch_dwn:wmt_core: patch dwn:0 frag(196, 316) ok
+[  251.966717]  (0)[454:mtk_wmtd]regulator_set_voltage_sel(name=vcn33_bt selector=0)
+[  251.967282]  (0)[454:mtk_wmtd]regulator_set_voltage_sel(name=vcn33_wifi selector=0)
+[  252.853899]  (0)[454:mtk_wmtd][WMT-IC][W]mtk_wcn_soc_sw_init:co-clock disabled.
+[  252.854445]  (0)[454:mtk_wmtd][STP] mtk_wcn_stp_psm_enable:[W] STP Not Ready, Dont do Sleep/Wakeup
+[  252.854514]  (0)[454:mtk_wmtd][WMT-CORE][W]wmt_core_dump_func_state:[AF FUNC ON]status(b:0 f:0 g:0 w:0 lpbk:2 coredump:0 wmt:2 stp:0)
+[  252.854732]  (0)[482:wmt_resp][WMT-EXP][W]mtk_wcn_wmt_func_ctrl:OPID(3) type(9) ok
+[  253.514374] -(0)[0:swapper/0]android_usb gadget: [COM]USB_REQ_GET_STATUS
+[  253.514430] -(0)[0:swapper/0]android_usb gadget: [ratelimit]non-core control req21.00 v0000 i0000 l12
+[  253.517281] -(0)[0:swapper/0]android_usb gadget: [COM][ratelimit]USB_REQ_CLEAR_FEATURE w_value=0
+[  253.517330] -(0)[0:swapper/0]android_usb gadget: [ratelimit]non-core control reqa1.01 v0000 i0000 l4096
+[  253.526741] -(0)[478:dropbear]eth_start_xmit: 13 callbacks suppressed
+[  253.526817]  (0)[478:dropbear][g_android][NDIS]spd 3,ms 16384,rin 1304,rout 1304,rxmem 0,rxerr 0,tin 208,tout 208,tb 0,ts 0,tx_com 208,lmsg: 0x571,lrsp:0x571,rst:0
+[  253.527094]  (0)[478:dropbear][g_android][NDIS]spd 3,ms 16384,rin 1304,rout 1304,rxmem 0,rxerr 0,tin 209,tout 209,tb 0,ts 0,tx_com 209,lmsg: 0x571,lrsp:0x571,rst:0
+[  253.570750] -(1)[0:swapper/1]CPU1: Booted secondary processor
+[  253.570793] -(1)[0:swapper/1]Detected VIPT I-cache on CPU1
+[  253.570831] -(1)[0:swapper/1]CPU1: found redistributor 1 @ffffff80000a0000
+[  253.571004] -(1)[0:swapper/1]CPU1: update cpu_capacity 316
+[  253.573474] -(2)[0:swapper/2]CPU2: Booted secondary processor
+[  253.573509] -(2)[0:swapper/2]Detected VIPT I-cache on CPU2
+[  253.573545] -(2)[0:swapper/2]CPU2: found redistributor 2 @ffffff80000c0000
+[  253.573715] -(2)[0:swapper/2]CPU2: update cpu_capacity 316
+[  253.575451]  (2)[204:hps_main][HPS] (0xFF00)<1>(0)(0) action end (100)(300)(0) (0)(0)(0) (4)(0)(0)(1)(0)(0) (0)(0)(300)(1) <3>(0)(0)
+[  253.588840]  (0)[62:cfinteractive][name:mt_cpufreq&][Power/cpufreq] @_cpufreq_set_locked(), MT_CPU_DVFS_LL:(15,0): freq=897000(897000), volt =92000(92000), on=3, cur=416000, cci(286000,533000)
+[  253.616702]  (0)[204:hps_main]CPU2: shutdown
+[  253.617715]  (0)[204:hps_main]psci: CPU2 killed.
+[  253.618759]  (0)[204:hps_main][HPS] (0xFF03)<3>(0)(0) action end (111)(126)(0) (0)(0)(0) (4)(0)(0)(1)(0)(0) (0)(111)(0)(0) <2>(0)(0)
+[  253.659784]  (0)[204:hps_main]CPU1: shutdown
+[  253.660799]  (0)[204:hps_main]psci: CPU1 killed.
+[  253.661773]  (0)[204:hps_main][HPS] (0xFF03)<2>(0)(0) action end (10)(200)(0) (0)(0)(0) (4)(0)(0)(1)(0)(0) (0)(10)(0)(0) <1>(0)(0)
+[  253.748726]  (0)[62:cfinteractive][name:mt_cpufreq&][Power/cpufreq] @_cpufreq_set_locked(), MT_CPU_DVFS_LL:(15,0): freq=221000(221000), volt =78000(78000), on=1, cur=897000, cci(533000,169000)
+[  256.022500] -(0)[0:swapper/0]android_usb gadget: [COM]USB_REQ_GET_STATUS
+[  256.022558] -(0)[0:swapper/0]android_usb gadget: [ratelimit]non-core control req21.00 v0000 i0000 l12
+[  256.025272] -(0)[0:swapper/0]android_usb gadget: [COM][ratelimit]USB_REQ_CLEAR_FEATURE w_value=0
+[  256.025322] -(0)[0:swapper/0]android_usb gadget: [ratelimit]non-core control reqa1.01 v0000 i0000 l4096
+[  256.519685]  (0)[204:hps_main][HPS] (0xF000)<1>(0)(0) action end (1)(100)(0) (0)(0)(0) (4)(0)(0)(1)(0)(0) (0)(0)(0)(0) <1>(0)(0)
+[  256.519748]  (0)[204:hps_main][HPS] (0xF000)<1>(0)(0) HRT_BT_DBG (1)(100)(0) (0)(0)(0) (4)(0)(0)(1)(0)(0) (0)(0)(0)(0) <1>(0)(0)
+[  258.536831] -(0)[0:swapper/0]android_usb gadget: [COM]USB_REQ_GET_STATUS
+[  258.536885] -(0)[0:swapper/0]android_usb gadget: [ratelimit]non-core control req21.00 v0000 i0000 l12
+[  258.537129] -(0)[0:swapper/0]android_usb gadget: [COM][ratelimit]USB_REQ_CLEAR_FEATURE w_value=0
+[  258.537178] -(0)[0:swapper/0]android_usb gadget: [ratelimit]non-core control reqa1.01 v0000 i0000 l4096
+[  259.464565] -(0)[6:kworker/u20:0]eth_start_xmit: 6 callbacks suppressed
+[  259.464632]  (0)[6:kworker/u20:0][g_android][NDIS]spd 3,ms 16384,rin 1312,rout 1312,rxmem 0,rxerr 0,tin 216,tout 216,tb 0,ts 0,tx_com 216,lmsg: 0x57a,lrsp:0x57a,rst:0
+[  259.467824]  (0)[198:kworker/u20:3][g_android][NDIS]spd 3,ms 16384,rin 1314,rout 1314,rxmem 0,rxerr 0,tin 217,tout 217,tb 0,ts 0,tx_com 217,lmsg: 0x57a,lrsp:0x57a,rst:0
+[  259.482927]  (0)[488:dropbear]dropbear[488]: syscall 281
+[  259.482995]  (0)[488:dropbear]Code: f00002a1 d2820004 913b2021 d4000001 (3100981f) 
+[  259.483047]  (0)[488:dropbear]CPU: 0 PID: 488 Comm: dropbear Tainted: G        W      3.18.22+ #1
+[  259.483082]  (0)[488:dropbear]Hardware name: MT6797M (DT)
+[  259.483124]  (0)[488:dropbear]task: ffffffc0f9c32000 ti: ffffffc0bcafc000 task.ti: ffffffc0bcafc000
+[  259.483163]  (0)[488:dropbear]PC is at 0x7fb2a94a68
+[  259.483198]  (0)[488:dropbear]LR is at 0x7fb2b2f3a0
+[  259.483237]  (0)[488:dropbear]pc : [<0000007fb2a94a68>] lr : [<0000007fb2b2f3a0>] pstate: 00000000
+[  259.483270]  (0)[488:dropbear]sp : 0000007ff50fd3c0
+[  259.483298]  (0)[488:dropbear]x29: 0000007ff50fd3c0 x28: 0000000000000000 
+[  259.483357]  (0)[488:dropbear]x27: 0000007ff50fd498 x26: 0000007ff50fd688 
+[  259.483412]  (0)[488:dropbear]x25: 0000000000000007 x24: 0000007ff50fd848 
+[  259.483466]  (0)[488:dropbear]x23: 0000007ff50fd510 x22: 0000000000000007 
+[  259.483520]  (0)[488:dropbear]x21: 0000007ff50fd498 x20: 0000007ff50fd778 
+[  259.483574]  (0)[488:dropbear]x19: 0000007fb2a4bb30 x18: 0000000000000005 
+[  259.483628]  (0)[488:dropbear]x17: 0000007fb2a94a38 x16: 0000007fb2b6ec40 
+[  259.483682]  (0)[488:dropbear]x15: 00341edd7f667b26 x14: 0000000000000000 
+[  259.483735]  (0)[488:dropbear]x13: 0000000000000009 x12: 0000000000000000 
+[  259.483789]  (0)[488:dropbear]x11: 0000007fb2aebfd0 x10: 0000000000000039 
+[  259.483841]  (0)[488:dropbear]x9 : 0000000000000000 x8 : 0000000000000119 
+[  259.483893]  (0)[488:dropbear]x7 : 0000000000000007 x6 : 0000000000000006 
+[  259.483946]  (0)[488:dropbear]x5 : 0000007fb2a4bb30 x4 : 0000000000001000 
+[  259.483999]  (0)[488:dropbear]x3 : 0000007ff50fd878 x2 : 0000007fb2a4bb30 
+[  259.484051]  (0)[488:dropbear]x1 : 0000007fb2aebec8 x0 : 0000000000000006 
+[  259.484107]  (0)[488:dropbear]
+[  259.488998]  (0)[62:cfinteractive][name:mt_cpufreq&][Power/cpufreq] @_cpufreq_set_locked(), MT_CPU_DVFS_LL:(15,0): freq=897000(897000), volt =92000(92000), on=1, cur=221000, cci(169000,533000)
+[  259.678721]  (0)[62:cfinteractive][name:mt_cpufreq&][Power/cpufreq] @_cpufreq_set_locked(), MT_CPU_DVFS_LL:(15,0): freq=221000(221000), volt =78000(78000), on=1, cur=1339000, cci(923000,169000)
+[  260.370412]  (0)[239:bat_routine_thr][BAT_thread]Cable in, CHR_Type_num=1
+[  260.377626]  (0)[239:bat_routine_thr][BattThermistorConverTemp] g_fg_battery_id=1.
+[  260.377673]  (0)[239:bat_routine_thr]tbat_temp_for_charger tbat_adc=30 , tbat_temp=30.
+[  260.379437]  (0)[239:bat_routine_thr][kernel]AvgVbat 4336,bat_vol 4336, AvgI 0, I 0, VChr 5061, AvgT 29, T 30, ZCV 0, CHR_Type 1, SOC  -1:-100: -1
+[  260.379599]  (0)[239:bat_routine_thr][BAT_thread] bat_chr_prt_dis is 0.
+[  260.379640]  (0)[239:bat_routine_thr][BATTERY]Charger voltage ok !!
+[  260.380076]  (0)[239:bat_routine_thr][PE+]Stop battery_pump_express_charger_check, SOC=-1, ta_check_chr_type = 1, charger_type = 1
+[  260.380109]  (0)[239:bat_routine_thr][BATTERY] Battery full !!
+[  260.380109] 
+[  260.380564]  (0)[239:bat_routine_thr][bq25890 reg@][0x0]=0x8  (0)[239:bat_routine_thr][bq25890 reg@][0x1]=0x5 
+[  260.381046]  (0)[239:bat_routine_thr][bq25890 reg@][0x2]=0x1  (0)[239:bat_routine_thr][bq25890 reg@][0x3]=0x1a 
+[  260.381525]  (0)[239:bat_routine_thr][bq25890 reg@][0x4]=0x7  (0)[239:bat_routine_thr][bq25890 reg@][0x5]=0x11 
+[  260.382003]  (0)[239:bat_routine_thr][bq25890 reg@][0x6]=0x8e  (0)[239:bat_routine_thr][bq25890 reg@][0x7]=0x9d 
+[  260.382482]  (0)[239:bat_routine_thr][bq25890 reg@][0x8]=0x77  (0)[239:bat_routine_thr][bq25890 reg@][0x9]=0x44 
+[  260.382961]  (0)[239:bat_routine_thr][bq25890 reg@][0xa]=0x73  (0)[239:bat_routine_thr][bq25890 reg@][0xb]=0x5e 
+[  260.383735]  (0)[239:bat_routine_thr][bq25890 reg@][0xc]=0x0  (0)[239:bat_routine_thr][bq25890 reg@][0xd]=0x15 
+[  260.384224]  (0)[239:bat_routine_thr][bq25890 reg@][0xe]=0x66  (0)[239:bat_routine_thr][bq25890 reg@][0xf]=0x68 
+[  260.384708]  (0)[239:bat_routine_thr][bq25890 reg@][0x10]=0x3e  (0)[239:bat_routine_thr][bq25890 reg@][0x11]=0x99 
+[  260.385193]  (0)[239:bat_routine_thr][bq25890 reg@][0x12]=0x0  (0)[239:bat_routine_thr][bq25890 reg@][0x13]=0x8 
+[  260.385676]  (0)[239:bat_routine_thr][bq25890 reg@][0x14]=0x6 <3>[  260.387925]  (0)[239:bat_routine_thr][PE+]Ibat=448, Ilim=500, Vbus=5100, err=0, Ichg=0, Vbat=4344, ChrStat=3, CHGEN=1, VDPM=0
+[  260.404580]  (0)[61:dlpt_notify_thr][PBM] [ma_to_mw] 4379(mV) * 4899(mA) = 21452(mW)
+[  260.404665]  (0)[61:dlpt_notify_thr][DLPT_final] 4899,0,-1,-1,1,7000
+[  261.048141] -(0)[0:swapper/0]android_usb gadget: [COM]USB_REQ_GET_STATUS
+[  261.048195] -(0)[0:swapper/0]android_usb gadget: [ratelimit]non-core control req21.00 v0000 i0000 l12
+[  261.049082] -(0)[0:swapper/0]android_usb gadget: [COM][ratelimit]USB_REQ_CLEAR_FEATURE w_value=0
+[  261.049131] -(0)[0:swapper/0]android_usb gadget: [ratelimit]non-core control reqa1.01 v0000 i0000 l4096
+[  261.309327] -(0)[0:swapper/0]Power/swap DP: No enter --- SODI3: No enter --- SODI: No enter --- 
+[  261.550860]  (0)[204:hps_main][HPS] (0xF000)<1>(0)(0) action end (2)(100)(0) (0)(0)(0) (4)(0)(0)(1)(0)(0) (0)(0)(0)(0) <1>(0)(0)
+[  261.550923]  (0)[204:hps_main][HPS] (0xF000)<1>(0)(0) HRT_BT_DBG (2)(100)(0) (0)(0)(0) (4)(0)(0)(1)(0)(0) (0)(0)(0)(0) <1>(0)(0)
+[  261.818800]  (0)[243:wdtk-0][WDK]: kick Ex WDT,RT[261818777469]
+[  263.560638] -(0)[0:swapper/0]android_usb gadget: [COM]USB_REQ_GET_STATUS
+[  263.560692] -(0)[0:swapper/0]android_usb gadget: [ratelimit]non-core control req21.00 v0000 i0000 l12
+[  263.561020] -(0)[0:swapper/0]android_usb gadget: [COM][ratelimit]USB_REQ_CLEAR_FEATURE w_value=0
+[  263.561070] -(0)[0:swapper/0]android_usb gadget: [ratelimit]non-core control reqa1.01 v0000 i0000 l4096
+[  265.617113] -(0)[0:swapper/0]Power/swap DP: No enter --- SODI3: No enter --- SODI: No enter --- 
+[  265.617221] -(0)[0:swapper/0]Power/swap CNT(dpidle,rgidle): [0] = (0,45054), [1] = (0,340), [2] = (0,163), [3] = (0,77), [4] = (0,984), [5] = (0,101), [6] = (0,0), [7] = (0,0), [8] = (0,150), [9] = (0,0), 
+[  265.617301] -(0)[0:swapper/0]Power/swap dpidle_block_cnt: [by_cpu] = 0, [by_clk] = 0, [by_tmr] = 0, [by_oth] = 0, [by_vtg] = 0, [by_frm] = 4674, [by_pll] = 0, [by_pwm] = 0, [by_dvfsp] = 0, 
+[  265.617373] -(0)[0:swapper/0]Power/swap dpidle_block_mask: 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 
+[  266.062882] -(0)[0:swapper/0]android_usb gadget: [COM]USB_REQ_GET_STATUS
+[  266.062935] -(0)[0:swapper/0]android_usb gadget: [ratelimit]non-core control req21.00 v0000 i0000 l12
+[  266.064946] -(0)[0:swapper/0]android_usb gadget: [COM][ratelimit]USB_REQ_CLEAR_FEATURE w_value=0
+[  266.064994] -(0)[0:swapper/0]android_usb gadget: [ratelimit]non-core control reqa1.01 v0000 i0000 l4096
+[  266.213897] -(0)[198:kworker/u20:3]eth_start_xmit: 24 callbacks suppressed
+[  266.213963]  (0)[198:kworker/u20:3][g_android][NDIS]spd 3,ms 16384,rin 1336,rout 1336,rxmem 0,rxerr 0,tin 242,tout 242,tb 0,ts 0,tx_com 242,lmsg: 0x595,lrsp:0x595,rst:0
+[  266.219097]  (0)[6:kworker/u20:0][g_android][NDIS]spd 3,ms 16384,rin 1338,rout 1338,rxmem 0,rxerr 0,tin 243,tout 243,tb 0,ts 0,tx_com 243,lmsg: 0x595,lrsp:0x595,rst:0
+[  266.232378]  (0)[493:dropbear]dropbear[493]: syscall 281
+[  266.232447]  (0)[493:dropbear]Code: f00002a1 d2820004 913b2021 d4000001 (3100981f) 
+[  266.232502]  (0)[493:dropbear]CPU: 0 PID: 493 Comm: dropbear Tainted: G        W      3.18.22+ #1
+[  266.232537]  (0)[493:dropbear]Hardware name: MT6797M (DT)
+[  266.232578]  (0)[493:dropbear]task: ffffffc0f85bf000 ti: ffffffc0bcafc000 task.ti: ffffffc0bcafc000
+[  266.232618]  (0)[493:dropbear]PC is at 0x7fb2a94a68
+[  266.232653]  (0)[493:dropbear]LR is at 0x7fb2b2f3a0
+[  266.232691]  (0)[493:dropbear]pc : [<0000007fb2a94a68>] lr : [<0000007fb2b2f3a0>] pstate: 00000000
+[  266.232725]  (0)[493:dropbear]sp : 0000007ff50fd3c0
+[  266.232753]  (0)[493:dropbear]x29: 0000007ff50fd3c0 x28: 0000000000000000 
+[  266.232813]  (0)[493:dropbear]x27: 0000007ff50fd498 x26: 0000007ff50fd688 
+[  266.232867]  (0)[493:dropbear]x25: 0000000000000007 x24: 0000007ff50fd848 
+[  266.232922]  (0)[493:dropbear]x23: 0000007ff50fd510 x22: 0000000000000007 
+[  266.232975]  (0)[493:dropbear]x21: 0000007ff50fd498 x20: 0000007ff50fd778 
+[  266.233029]  (0)[493:dropbear]x19: 0000007fb2a4bb30 x18: 0000000000000005 
+[  266.233082]  (0)[493:dropbear]x17: 0000007fb2a94a38 x16: 0000007fb2b6ec40 
+[  266.233135]  (0)[493:dropbear]x15: 00252fc5a9088be1 x14: 0000000000000000 
+[  266.233188]  (0)[493:dropbear]x13: 0000000000000009 x12: 0000000000000000 
+[  266.233240]  (0)[493:dropbear]x11: 0000007fb2aebfd0 x10: 0000000000000039 
+[  266.233293]  (0)[493:dropbear]x9 : 0000000000000000 x8 : 0000000000000119 
+[  266.233345]  (0)[493:dropbear]x7 : 0000000000000007 x6 : 0000000000000006 
+[  266.233397]  (0)[493:dropbear]x5 : 0000007fb2a4bb30 x4 : 0000000000001000 
+[  266.233450]  (0)[493:dropbear]x3 : 0000007ff50fd878 x2 : 0000007fb2a4bb30 
+[  266.233503]  (0)[493:dropbear]x1 : 0000007fb2aebec8 x0 : 0000000000000006 
+[  266.233558]  (0)[493:dropbear]
+[  266.238997]  (0)[62:cfinteractive][name:mt_cpufreq&][Power/cpufreq] @_cpufreq_set_locked(), MT_CPU_DVFS_LL:(15,0): freq=897000(897000), volt =92000(92000), on=1, cur=221000, cci(169000,533000)
+[  266.382008] -(1)[0:swapper/1]CPU1: Booted secondary processor
+[  266.382029] -(1)[0:swapper/1]Detected VIPT I-cache on CPU1
+[  266.382047] -(1)[0:swapper/1]CPU1: found redistributor 1 @ffffff80000a0000
+[  266.382157] -(1)[0:swapper/1]CPU1: update cpu_capacity 316
+[  266.383017]  (1)[204:hps_main][HPS] (0xFF00)<1>(0)(0) action end (100)(200)(0) (0)(0)(0) (4)(0)(0)(1)(0)(0) (0)(0)(200)(1) <2>(0)(0)
+[  266.423973]  (0)[204:hps_main]CPU1: shutdown
+[  266.424878]  (0)[204:hps_main]psci: CPU1 killed.
+[  266.425790]  (0)[204:hps_main][HPS] (0xFF03)<2>(0)(0) action end (66)(100)(0) (0)(0)(0) (4)(0)(0)(1)(0)(0) (0)(66)(0)(0) <1>(0)(0)
+[  266.508710]  (0)[62:cfinteractive][name:mt_cpufreq&][Power/cpufreq] @_cpufreq_set_locked(), MT_CPU_DVFS_LL:(15,0): freq=221000(221000), volt =78000(78000), on=1, cur=1287000, cci(858000,169000)
+[  266.586527]  (0)[204:hps_main][HPS] (0xF000)<1>(0)(0) action end (2)(100)(0) (0)(0)(0) (4)(0)(0)(1)(0)(0) (0)(0)(0)(0) <1>(0)(0)
+[  266.586589]  (0)[204:hps_main][HPS] (0xF000)<1>(0)(0) HRT_BT_DBG (2)(100)(0) (0)(0)(0) (4)(0)(0)(1)(0)(0) (0)(0)(0)(0) <1>(0)(0)
+[  268.565449] -(0)[0:swapper/0]android_usb gadget: [COM]USB_REQ_GET_STATUS
+[  268.565505] -(0)[0:swapper/0]android_usb gadget: [ratelimit]non-core control req21.00 v0000 i0000 l12
+[  268.568875] -(0)[0:swapper/0]android_usb gadget: [COM][ratelimit]USB_REQ_CLEAR_FEATURE w_value=0
+[  268.568926] -(0)[0:swapper/0]android_usb gadget: [ratelimit]non-core control reqa1.01 v0000 i0000 l4096
+[  270.370790]  (0)[239:bat_routine_thr][BAT_thread]Cable in, CHR_Type_num=1
+[  270.378034]  (0)[239:bat_routine_thr][BattThermistorConverTemp] g_fg_battery_id=1.
+[  270.378080]  (0)[239:bat_routine_thr]tbat_temp_for_charger tbat_adc=30 , tbat_temp=30.
+[  270.379846]  (0)[239:bat_routine_thr][kernel]AvgVbat 4336,bat_vol 4336, AvgI 0, I 0, VChr 5052, AvgT 29, T 30, ZCV 0, CHR_Type 1, SOC  -1:-100: -1
+[  270.380008]  (0)[239:bat_routine_thr][BAT_thread] bat_chr_prt_dis is 0.
+[  270.380048]  (0)[239:bat_routine_thr][BATTERY]Charger voltage ok !!
+[  270.380466]  (0)[239:bat_routine_thr][PE+]Stop battery_pump_express_charger_check, SOC=-1, ta_check_chr_type = 1, charger_type = 1
+[  270.380499]  (0)[239:bat_routine_thr][BATTERY] Battery full !!
+[  270.380499] 
+[  270.380938]  (0)[239:bat_routine_thr][bq25890 reg@][0x0]=0x8  (0)[239:bat_routine_thr][bq25890 reg@][0x1]=0x5 
+[  270.381403]  (0)[239:bat_routine_thr][bq25890 reg@][0x2]=0x1  (0)[239:bat_routine_thr][bq25890 reg@][0x3]=0x1a 
+[  270.381866]  (0)[239:bat_routine_thr][bq25890 reg@][0x4]=0x7  (0)[239:bat_routine_thr][bq25890 reg@][0x5]=0x11 
+[  270.382328]  (0)[239:bat_routine_thr][bq25890 reg@][0x6]=0x8e  (0)[239:bat_routine_thr][bq25890 reg@][0x7]=0x9d 
+[  270.382790]  (0)[239:bat_routine_thr][bq25890 reg@][0x8]=0x77  (0)[239:bat_routine_thr][bq25890 reg@][0x9]=0x44 
+[  270.383253]  (0)[239:bat_routine_thr][bq25890 reg@][0xa]=0x73  (0)[239:bat_routine_thr][bq25890 reg@][0xb]=0x5e 
+[  270.383713]  (0)[239:bat_routine_thr][bq25890 reg@][0xc]=0x0  (0)[239:bat_routine_thr][bq25890 reg@][0xd]=0x15 
+[  270.384175]  (0)[239:bat_routine_thr][bq25890 reg@][0xe]=0x66  (0)[239:bat_routine_thr][bq25890 reg@][0xf]=0x68 
+[  270.384644]  (0)[239:bat_routine_thr][bq25890 reg@][0x10]=0x3e  (0)[239:bat_routine_thr][bq25890 reg@][0x11]=0x99 
+[  270.385107]  (0)[239:bat_routine_thr][bq25890 reg@][0x12]=0x0  (0)[239:bat_routine_thr][bq25890 reg@][0x13]=0x8 
+[  270.385570]  (0)[239:bat_routine_thr][bq25890 reg@][0x14]=0x6 <3>[  270.387702]  (0)[239:bat_routine_thr][PE+]Ibat=448, Ilim=500, Vbus=5100, err=0, Ichg=0, Vbat=4344, ChrStat=3, CHGEN=1, VDPM=0
+[  270.408162]  (0)[61:dlpt_notify_thr][PBM] [ma_to_mw] 4382(mV) * 4899(mA) = 21467(mW)
+[  270.408249]  (0)[61:dlpt_notify_thr][DLPT_final] 4899,0,-1,-1,1,7000
+[  270.625466] -(0)[0:swapper/0]Power/swap CNT(soidle3,rgidle): [0] = (0,45833), [1] = (0,374), [2] = (0,163), [3] = (0,77), [4] = (0,984), [5] = (0,101), [6] = (0,0), [7] = (0,0), [8] = (0,150), [9] = (0,0), 
+[  270.625551] -(0)[0:swapper/0]Power/swap soidle3_block_cnt: [by_cpu] = 0, [by_clk] = 0, [by_tmr] = 0, [by_oth] = 0, [by_vtg] = 0, [by_frm] = 4753, [by_pll] = 0, [by_pwm] = 0, [by_dvfsp] = 0, 
+[  270.625625] -(0)[0:swapper/0]Power/swap soidle3_block_mask: 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 
+[  270.958739]  (0)[172:hang_detect][Hang_Detect] hang_detect disabled.
+[  271.074912] -(0)[0:swapper/0]android_usb gadget: [COM]USB_REQ_GET_STATUS
+[  271.074964] -(0)[0:swapper/0]android_usb gadget: [ratelimit]non-core control req21.00 v0000 i0000 l12
+[  271.076823] -(0)[0:swapper/0]android_usb gadget: [COM][ratelimit]USB_REQ_CLEAR_FEATURE w_value=0
+[  271.076872] -(0)[0:swapper/0]android_usb gadget: [ratelimit]non-core control reqa1.01 v0000 i0000 l4096
+[  271.618599]  (0)[204:hps_main][HPS] (0xF000)<1>(0)(0) action end (1)(100)(0) (0)(0)(0) (4)(0)(0)(1)(0)(0) (0)(0)(0)(0) <1>(0)(0)
+[  271.618660]  (0)[204:hps_main][HPS] (0xF000)<1>(0)(0) HRT_BT_DBG (1)(100)(0) (0)(0)(0) (4)(0)(0)(1)(0)(0) (0)(0)(0)(0) <1>(0)(0)
+[  273.588753] -(0)[0:swapper/0]android_usb gadget: [COM]USB_REQ_GET_STATUS
+[  273.588808] -(0)[0:swapper/0]android_usb gadget: [ratelimit]non-core control req21.00 v0000 i0000 l12
+[  273.592843] -(0)[0:swapper/0]android_usb gadget: [COM][ratelimit]USB_REQ_CLEAR_FEATURE w_value=0
+[  273.592895] -(0)[0:swapper/0]android_usb gadget: [ratelimit]non-core control reqa1.01 v0000 i0000 l4096
+[  274.457381] -(0)[6:kworker/u20:0]eth_start_xmit: 19 callbacks suppressed
+[  274.457447]  (0)[6:kworker/u20:0][g_android][NDIS]spd 3,ms 16384,rin 1358,rout 1358,rxmem 0,rxerr 0,tin 263,tout 263,tb 0,ts 0,tx_com 263,lmsg: 0x5ae,lrsp:0x5ae,rst:0
+[  274.469266]  (0)[198:kworker/u20:3][g_android][NDIS]spd 3,ms 16384,rin 1360,rout 1360,rxmem 0,rxerr 0,tin 264,tout 264,tb 0,ts 0,tx_com 264,lmsg: 0x5ae,lrsp:0x5ae,rst:0
+[  274.475545]  (0)[498:dropbear]dropbear[498]: syscall 281
+[  274.475610]  (0)[498:dropbear]Code: f00002a1 d2820004 913b2021 d4000001 (3100981f) 
+[  274.475662]  (0)[498:dropbear]CPU: 0 PID: 498 Comm: dropbear Tainted: G        W      3.18.22+ #1
+[  274.475699]  (0)[498:dropbear]Hardware name: MT6797M (DT)
+[  274.475741]  (0)[498:dropbear]task: ffffffc0bc85f000 ti: ffffffc0bcafc000 task.ti: ffffffc0bcafc000
+[  274.475781]  (0)[498:dropbear]PC is at 0x7fb2a94a68
+[  274.475815]  (0)[498:dropbear]LR is at 0x7fb2b2f3a0
+[  274.475854]  (0)[498:dropbear]pc : [<0000007fb2a94a68>] lr : [<0000007fb2b2f3a0>] pstate: 00000000
+[  274.475887]  (0)[498:dropbear]sp : 0000007ff50fd3c0
+[  274.475915]  (0)[498:dropbear]x29: 0000007ff50fd3c0 x28: 0000000000000000 
+[  274.475975]  (0)[498:dropbear]x27: 0000007ff50fd498 x26: 0000007ff50fd688 
+[  274.476030]  (0)[498:dropbear]x25: 0000000000000007 x24: 0000007ff50fd848 
+[  274.476084]  (0)[498:dropbear]x23: 0000007ff50fd510 x22: 0000000000000007 
+[  274.476136]  (0)[498:dropbear]x21: 0000007ff50fd498 x20: 0000007ff50fd778 
+[  274.476190]  (0)[498:dropbear]x19: 0000007fb2a4bb30 x18: 0000000000000005 
+[  274.476243]  (0)[498:dropbear]x17: 0000007fb2a94a38 x16: 0000007fb2b6ec40 
+[  274.476297]  (0)[498:dropbear]x15: 0033ae4f7fadb63d x14: 0000000000000000 
+[  274.476349]  (0)[498:dropbear]x13: 0000000000000009 x12: 0000000000000000 
+[  274.476402]  (0)[498:dropbear]x11: 0000007fb2aebfd0 x10: 0000000000000039 
+[  274.476454]  (0)[498:dropbear]x9 : 0000000000000000 x8 : 0000000000000119 
+[  274.476506]  (0)[498:dropbear]x7 : 0000000000000007 x6 : 0000000000000006 
+[  274.476559]  (0)[498:dropbear]x5 : 0000007fb2a4bb30 x4 : 0000000000001000 
+[  274.476612]  (0)[498:dropbear]x3 : 0000007ff50fd878 x2 : 0000007fb2a4bb30 
+[  274.477082]  (0)[498:dropbear]x1 : 0000007fb2aebec8 x0 : 0000000000000006 
+[  274.477138]  (0)[498:dropbear]
+[  274.489188]  (0)[62:cfinteractive][name:mt_cpufreq&][Power/cpufreq] @_cpufreq_set_locked(), MT_CPU_DVFS_LL:(15,0): freq=897000(897000), volt =92000(92000), on=1, cur=221000, cci(169000,533000)
+[  274.688722]  (0)[62:cfinteractive][name:mt_cpufreq&][Power/cpufreq] @_cpufreq_set_locked(), MT_CPU_DVFS_LL:(15,0): freq=221000(221000), volt =78000(78000), on=1, cur=1287000, cci(858000,169000)
+[  275.628943] -(0)[0:swapper/0]Power/swap DP: No enter --- SODI3: No enter --- SODI: No enter --- 
+[  275.629057] -(0)[0:swapper/0]Power/swap CNT(soidle,rgidle): [0] = (0,46568), [1] = (0,374), [2] = (0,163), [3] = (0,77), [4] = (0,984), [5] = (0,101), [6] = (0,0), [7] = (0,0), [8] = (0,150), [9] = (0,0), 
+[  275.629137] -(0)[0:swapper/0]Power/swap soidle_block_cnt: [by_cpu] = 0, [by_clk] = 0, [by_tmr] = 0, [by_oth] = 0, [by_vtg] = 0, [by_frm] = 4695, [by_pll] = 0, [by_pwm] = 0, [by_dvfsp] = 0, 
+[  275.629208] -(0)[0:swapper/0]Power/swap soidle_block_mask: 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 
+[  276.094245] -(0)[0:swapper/0]android_usb gadget: [COM]USB_REQ_GET_STATUS
+[  276.094298] -(0)[0:swapper/0]android_usb gadget: [ratelimit]non-core control req21.00 v0000 i0000 l12
+[  276.096718] -(0)[0:swapper/0]android_usb gadget: [COM][ratelimit]USB_REQ_CLEAR_FEATURE w_value=0
+[  276.096768] -(0)[0:swapper/0]android_usb gadget: [ratelimit]non-core control reqa1.01 v0000 i0000 l4096
+[  276.650284]  (0)[204:hps_main][HPS] (0xF000)<1>(0)(0) action end (2)(100)(0) (0)(0)(0) (4)(0)(0)(1)(0)(0) (0)(0)(0)(0) <1>(0)(0)
+[  276.650347]  (0)[204:hps_main][HPS] (0xF000)<1>(0)(0) HRT_BT_DBG (2)(100)(0) (0)(0)(0) (4)(0)(0)(1)(0)(0) (0)(0)(0)(0) <1>(0)(0)
+[  278.601953] -(0)[0:swapper/0]android_usb gadget: [COM]USB_REQ_GET_STATUS
+[  278.602007] -(0)[0:swapper/0]android_usb gadget: [ratelimit]non-core control req21.00 v0000 i0000 l12
+[  278.604649] -(0)[0:swapper/0]android_usb gadget: [COM][ratelimit]USB_REQ_CLEAR_FEATURE w_value=0
+[  278.604698] -(0)[0:swapper/0]android_usb gadget: [ratelimit]non-core control reqa1.01 v0000 i0000 l4096
+[  280.370572]  (0)[239:bat_routine_thr][BAT_thread]Cable in, CHR_Type_num=1
+[  280.379416]  (0)[239:bat_routine_thr][BattThermistorConverTemp] g_fg_battery_id=1.
+[  280.379463]  (0)[239:bat_routine_thr]tbat_temp_for_charger tbat_adc=30 , tbat_temp=30.
+[  280.381210]  (0)[239:bat_routine_thr][kernel]AvgVbat 4336,bat_vol 4336, AvgI 0, I 0, VChr 5052, AvgT 29, T 30, ZCV 0, CHR_Type 1, SOC  -1:-100: -1
+[  280.381377]  (0)[239:bat_routine_thr][BAT_thread] bat_chr_prt_dis is 0.
+[  280.381417]  (0)[239:bat_routine_thr][BATTERY]Charger voltage ok !!
+[  280.381835]  (0)[239:bat_routine_thr][PE+]Stop battery_pump_express_charger_check, SOC=-1, ta_check_chr_type = 1, charger_type = 1
+[  280.381869]  (0)[239:bat_routine_thr][BATTERY] Battery full !!
+[  280.381869] 
+[  280.382312]  (0)[239:bat_routine_thr][bq25890 reg@][0x0]=0x8  (0)[239:bat_routine_thr][bq25890 reg@][0x1]=0x5 
+[  280.382777]  (0)[239:bat_routine_thr][bq25890 reg@][0x2]=0x1  (0)[239:bat_routine_thr][bq25890 reg@][0x3]=0x1a 
+[  280.383242]  (0)[239:bat_routine_thr][bq25890 reg@][0x4]=0x7  (0)[239:bat_routine_thr][bq25890 reg@][0x5]=0x11 
+[  280.383704]  (0)[239:bat_routine_thr][bq25890 reg@][0x6]=0x8e  (0)[239:bat_routine_thr][bq25890 reg@][0x7]=0x9d 
+[  280.384166]  (0)[239:bat_routine_thr][bq25890 reg@][0x8]=0x77  (0)[239:bat_routine_thr][bq25890 reg@][0x9]=0x44 
+[  280.384630]  (0)[239:bat_routine_thr][bq25890 reg@][0xa]=0x73  (0)[239:bat_routine_thr][bq25890 reg@][0xb]=0x5e 
+[  280.385092]  (0)[239:bat_routine_thr][bq25890 reg@][0xc]=0x0  (0)[239:bat_routine_thr][bq25890 reg@][0xd]=0x15 
+[  280.385552]  (0)[239:bat_routine_thr][bq25890 reg@][0xe]=0x66  (0)[239:bat_routine_thr][bq25890 reg@][0xf]=0x68 
+[  280.386013]  (0)[239:bat_routine_thr][bq25890 reg@][0x10]=0x3e  (0)[239:bat_routine_thr][bq25890 reg@][0x11]=0x99 
+[  280.386474]  (0)[239:bat_routine_thr][bq25890 reg@][0x12]=0x0  (0)[239:bat_routine_thr][bq25890 reg@][0x13]=0x8 
+[  280.386936]  (0)[239:bat_routine_thr][bq25890 reg@][0x14]=0x6 <3>[  280.389234]  (0)[239:bat_routine_thr][PE+]Ibat=448, Ilim=500, Vbus=5100, err=0, Ichg=0, Vbat=4344, ChrStat=3, CHGEN=1, VDPM=0
+[  280.411787]  (0)[61:dlpt_notify_thr][PBM] [ma_to_mw] 4381(mV) * 4899(mA) = 21462(mW)
+[  280.411875]  (0)[61:dlpt_notify_thr][DLPT_final] 4899,0,-1,-1,1,7000
+[  280.620608] -(0)[198:kworker/u20:3]eth_start_xmit: 18 callbacks suppressed
+[  280.620674]  (0)[198:kworker/u20:3][g_android][NDIS]spd 3,ms 16384,rin 1378,rout 1378,rxmem 0,rxerr 0,tin 283,tout 283,tb 0,ts 0,tx_com 283,lmsg: 0x5c4,lrsp:0x5c4,rst:0
+[  280.629216]  (0)[6:kworker/u20:0][g_android][NDIS]spd 3,ms 16384,rin 1380,rout 1380,rxmem 0,rxerr 0,tin 284,tout 284,tb 0,ts 0,tx_com 284,lmsg: 0x5c4,lrsp:0x5c4,rst:0
+[  280.639457]  (0)[503:dropbear]dropbear[503]: syscall 281
+[  280.639529]  (0)[503:dropbear]Code: f00002a1 d2820004 913b2021 d4000001 (3100981f) 
+[  280.639582]  (0)[503:dropbear]CPU: 0 PID: 503 Comm: dropbear Tainted: G        W      3.18.22+ #1
+[  280.639617]  (0)[503:dropbear]Hardware name: MT6797M (DT)
+[  280.639659]  (0)[503:dropbear]task: ffffffc0bca39000 ti: ffffffc0fa354000 task.ti: ffffffc0fa354000
+[  280.639699]  (0)[503:dropbear]PC is at 0x7fb2a94a68
+[  280.639734]  (0)[503:dropbear]LR is at 0x7fb2b2f3a0
+[  280.639773]  (0)[503:dropbear]pc : [<0000007fb2a94a68>] lr : [<0000007fb2b2f3a0>] pstate: 00000000
+[  280.639807]  (0)[503:dropbear]sp : 0000007ff50fd3c0
+[  280.639834]  (0)[503:dropbear]x29: 0000007ff50fd3c0 x28: 0000000000000000 
+[  280.639893]  (0)[503:dropbear]x27: 0000007ff50fd498 x26: 0000007ff50fd688 
+[  280.639948]  (0)[503:dropbear]x25: 0000000000000007 x24: 0000007ff50fd848 
+[  280.640002]  (0)[503:dropbear]x23: 0000007ff50fd510 x22: 0000000000000007 
+[  280.640055]  (0)[503:dropbear]x21: 0000007ff50fd498 x20: 0000007ff50fd778 
+[  280.640108]  (0)[503:dropbear]x19: 0000007fb2a4bb30 x18: 0000000000000005 
+[  280.640161]  (0)[503:dropbear]x17: 0000007fb2a94a38 x16: 0000007fb2b6ec40 
+[  280.640215]  (0)[503:dropbear]x15: 0001d87f800bc3fd x14: 0000000000000000 
+[  280.640267]  (0)[503:dropbear]x13: 0000000000000009 x12: 0000000000000000 
+[  280.640320]  (0)[503:dropbear]x11: 0000007fb2aebfd0 x10: 0000000000000039 
+[  280.640372]  (0)[503:dropbear]x9 : 0000000000000000 x8 : 0000000000000119 
+[  280.640424]  (0)[503:dropbear]x7 : 0000000000000007 x6 : 0000000000000006 
+[  280.640476]  (0)[503:dropbear]x5 : 0000007fb2a4bb30 x4 : 0000000000001000 
+[  280.640529]  (0)[503:dropbear]x3 : 0000007ff50fd878 x2 : 0000007fb2a4bb30 
+[  280.640581]  (0)[503:dropbear]x1 : 0000007fb2aebec8 x0 : 0000000000000006 
+[  280.640636]  (0)[503:dropbear]
+[  280.649074]  (0)[62:cfinteractive][name:mt_cpufreq&][Power/cpufreq] @_cpufreq_set_locked(), MT_CPU_DVFS_LL:(15,0): freq=897000(897000), volt =92000(92000), on=1, cur=221000, cci(169000,533000)
+[  280.788787]  (0)[62:cfinteractive][name:mt_cpufreq&][Power/cpufreq] @_cpufreq_set_locked(), MT_CPU_DVFS_LL:(15,0): freq=1391000(1391000), volt =106000(106000), on=1, cur=1287000, cci(858000,923000)
+[  280.796701] -(1)[0:swapper/1]CPU1: Booted secondary processor
+[  280.796725] -(1)[0:swapper/1]Detected VIPT I-cache on CPU1
+[  280.796742] -(1)[0:swapper/1]CPU1: found redistributor 1 @ffffff80000a0000
+[  280.796856] -(1)[0:swapper/1]CPU1: update cpu_capacity 316
+[  280.798181] -(2)[0:swapper/2]CPU2: Booted secondary processor
+[  280.798200] -(2)[0:swapper/2]Detected VIPT I-cache on CPU2
+[  280.798216] -(2)[0:swapper/2]CPU2: found redistributor 2 @ffffff80000c0000
+[  280.798322] -(2)[0:swapper/2]CPU2: update cpu_capacity 316
+[  280.799289]  (2)[204:hps_main][HPS] (0xFF00)<1>(0)(0) action end (100)(207)(0) (0)(0)(0) (4)(0)(0)(1)(0)(0) (0)(0)(207)(1) <3>(0)(0)
+[  280.840263]  (0)[204:hps_main]CPU2: shutdown
+[  280.841155]  (0)[204:hps_main]psci: CPU2 killed.
+[  280.842619]  (0)[204:hps_main]CPU1: shutdown
+[  280.843510]  (0)[204:hps_main]psci: CPU1 killed.
+[  280.844278]  (0)[204:hps_main][HPS] (0xFF03)<3>(0)(0) action end (13)(100)(0) (0)(0)(0) (4)(0)(0)(1)(0)(0) (0)(13)(0)(0) <1>(0)(0)
+[  280.928709]  (0)[62:cfinteractive][name:mt_cpufreq&][Power/cpufreq] @_cpufreq_set_locked(), MT_CPU_DVFS_LL:(15,0): freq=221000(221000), volt =78000(78000), on=1, cur=1391000, cci(923000,169000)
+[  281.102017] -(0)[0:swapper/0]android_usb gadget: [COM]USB_REQ_GET_STATUS
+[  281.102071] -(0)[0:swapper/0]android_usb gadget: [ratelimit]non-core control req21.00 v0000 i0000 l12
+[  281.104573] -(0)[0:swapper/0]android_usb gadget: [COM][ratelimit]USB_REQ_CLEAR_FEATURE w_value=0
+[  281.104622] -(0)[0:swapper/0]android_usb gadget: [ratelimit]non-core control reqa1.01 v0000 i0000 l4096
+[  281.689430]  (0)[204:hps_main][HPS] (0xF000)<1>(0)(0) action end (1)(100)(0) (0)(0)(0) (4)(0)(0)(1)(0)(0) (0)(0)(0)(0) <1>(0)(0)
+[  281.689495]  (0)[204:hps_main][HPS] (0xF000)<1>(0)(0) HRT_BT_DBG (1)(100)(0) (0)(0)(0) (4)(0)(0)(1)(0)(0) (0)(0)(0)(0) <1>(0)(0)
+[  281.828805]  (0)[243:wdtk-0][WDK]: kick Ex WDT,RT[281828782748]
+[  283.609466] -(0)[0:swapper/0]android_usb gadget: [COM]USB_REQ_GET_STATUS
+[  283.609520] -(0)[0:swapper/0]android_usb gadget: [ratelimit]non-core control req21.00 v0000 i0000 l12
+[  283.612530] -(0)[0:swapper/0]android_usb gadget: [COM][ratelimit]USB_REQ_CLEAR_FEATURE w_value=0
+[  283.612579] -(0)[0:swapper/0]android_usb gadget: [ratelimit]non-core control reqa1.01 v0000 i0000 l4096
+[  285.634724] -(0)[0:swapper/0]Power/swap DP: No enter --- SODI3: No enter --- SODI: No enter --- 
+[  286.109578] -(0)[0:swapper/0]android_usb gadget: [COM]USB_REQ_GET_STATUS
+[  286.109630] -(0)[0:swapper/0]android_usb gadget: [ratelimit]non-core control req21.00 v0000 i0000 l12
+[  286.112481] -(0)[0:swapper/0]android_usb gadget: [COM][ratelimit]USB_REQ_CLEAR_FEATURE w_value=0
+[  286.112531] -(0)[0:swapper/0]android_usb gadget: [ratelimit]non-core control reqa1.01 v0000 i0000 l4096
+[  286.721677]  (0)[204:hps_main][HPS] (0xF000)<1>(0)(0) action end (1)(100)(0) (0)(0)(0) (4)(0)(0)(1)(0)(0) (0)(0)(0)(0) <1>(0)(0)
+[  286.721740]  (0)[204:hps_main][HPS] (0xF000)<1>(0)(0) HRT_BT_DBG (1)(100)(0) (0)(0)(0) (4)(0)(0)(1)(0)(0) (0)(0)(0)(0) <1>(0)(0)
+[  288.621525] -(0)[0:swapper/0]android_usb gadget: [COM]USB_REQ_GET_STATUS
+[  288.621579] -(0)[0:swapper/0]android_usb gadget: [ratelimit]non-core control req21.00 v0000 i0000 l12
+[  288.624388] -(0)[0:swapper/0]android_usb gadget: [COM][ratelimit]USB_REQ_CLEAR_FEATURE w_value=0
+[  288.624440] -(0)[0:swapper/0]android_usb gadget: [ratelimit]non-core control reqa1.01 v0000 i0000 l4096
+[  290.370667]  (0)[239:bat_routine_thr][BAT_thread]Cable in, CHR_Type_num=1
+[  290.377986]  (0)[239:bat_routine_thr][BattThermistorConverTemp] g_fg_battery_id=1.
+[  290.378033]  (0)[239:bat_routine_thr]tbat_temp_for_charger tbat_adc=30 , tbat_temp=30.
+[  290.379796]  (0)[239:bat_routine_thr][kernel]AvgVbat 4336,bat_vol 4336, AvgI 0, I 0, VChr 5052, AvgT 29, T 30, ZCV 0, CHR_Type 1, SOC  -1:-100: -1
+[  290.379960]  (0)[239:bat_routine_thr][BAT_thread] bat_chr_prt_dis is 0.
+[  290.380000]  (0)[239:bat_routine_thr][BATTERY]Charger voltage ok !!
+[  290.380420]  (0)[239:bat_routine_thr][PE+]Stop battery_pump_express_charger_check, SOC=-1, ta_check_chr_type = 1, charger_type = 1
+[  290.380454]  (0)[239:bat_routine_thr][BATTERY] Battery full !!
+[  290.380454] 
+[  290.380892]  (0)[239:bat_routine_thr][bq25890 reg@][0x0]=0x8  (0)[239:bat_routine_thr][bq25890 reg@][0x1]=0x5 
+[  290.381359]  (0)[239:bat_routine_thr][bq25890 reg@][0x2]=0x1  (0)[239:bat_routine_thr][bq25890 reg@][0x3]=0x1a 
+[  290.381821]  (0)[239:bat_routine_thr][bq25890 reg@][0x4]=0x7  (0)[239:bat_routine_thr][bq25890 reg@][0x5]=0x11 
+[  290.382284]  (0)[239:bat_routine_thr][bq25890 reg@][0x6]=0x8e  (0)[239:bat_routine_thr][bq25890 reg@][0x7]=0x9d 
+[  290.382746]  (0)[239:bat_routine_thr][bq25890 reg@][0x8]=0x77  (0)[239:bat_routine_thr][bq25890 reg@][0x9]=0x44 
+[  290.383206]  (0)[239:bat_routine_thr][bq25890 reg@][0xa]=0x73  (0)[239:bat_routine_thr][bq25890 reg@][0xb]=0x5e 
+[  290.383668]  (0)[239:bat_routine_thr][bq25890 reg@][0xc]=0x0  (0)[239:bat_routine_thr][bq25890 reg@][0xd]=0x15 
+[  290.384130]  (0)[239:bat_routine_thr][bq25890 reg@][0xe]=0x66  (0)[239:bat_routine_thr][bq25890 reg@][0xf]=0x68 
+[  290.384593]  (0)[239:bat_routine_thr][bq25890 reg@][0x10]=0x3e  (0)[239:bat_routine_thr][bq25890 reg@][0x11]=0x99 
+[  290.385305]  (0)[239:bat_routine_thr][bq25890 reg@][0x12]=0x0  (0)[239:bat_routine_thr][bq25890 reg@][0x13]=0x8 
+[  290.385771]  (0)[239:bat_routine_thr][bq25890 reg@][0x14]=0x6 <3>[  290.387903]  (0)[239:bat_routine_thr][PE+]Ibat=448, Ilim=500, Vbus=5100, err=0, Ichg=0, Vbat=4344, ChrStat=3, CHGEN=1, VDPM=0
+[  290.415395]  (0)[61:dlpt_notify_thr][PBM] [ma_to_mw] 4382(mV) * 4899(mA) = 21467(mW)
+[  290.415485]  (0)[61:dlpt_notify_thr][DLPT_final] 4899,0,-1,-1,1,7000
+[  290.446859] -(0)[6:kworker/u20:0]eth_start_xmit: 30 callbacks suppressed
+[  290.446923]  (0)[6:kworker/u20:0][g_android][NDIS]spd 3,ms 16384,rin 1404,rout 1404,rxmem 0,rxerr 0,tin 315,tout 315,tb 0,ts 0,tx_com 315,lmsg: 0x5e2,lrsp:0x5e2,rst:0
+[  290.459271]  (0)[198:kworker/u20:3][g_android][NDIS]spd 3,ms 16384,rin 1406,rout 1406,rxmem 0,rxerr 0,tin 316,tout 316,tb 0,ts 0,tx_com 316,lmsg: 0x5e2,lrsp:0x5e2,rst:0
+[  290.465024]  (0)[508:dropbear]dropbear[508]: syscall 281
+[  290.465090]  (0)[508:dropbear]Code: f00002a1 d2820004 913b2021 d4000001 (3100981f) 
+[  290.465143]  (0)[508:dropbear]CPU: 0 PID: 508 Comm: dropbear Tainted: G        W      3.18.22+ #1
+[  290.465179]  (0)[508:dropbear]Hardware name: MT6797M (DT)
+[  290.465221]  (0)[508:dropbear]task: ffffffc0f9c32000 ti: ffffffc0bcae8000 task.ti: ffffffc0bcae8000
+[  290.465261]  (0)[508:dropbear]PC is at 0x7fb2a94a68
+[  290.465704]  (0)[508:dropbear]LR is at 0x7fb2b2f3a0
+[  290.465748]  (0)[508:dropbear]pc : [<0000007fb2a94a68>] lr : [<0000007fb2b2f3a0>] pstate: 00000000
+[  290.465782]  (0)[508:dropbear]sp : 0000007ff50fd3c0
+[  290.465810]  (0)[508:dropbear]x29: 0000007ff50fd3c0 x28: 0000000000000000 
+[  290.465869]  (0)[508:dropbear]x27: 0000007ff50fd498 x26: 0000007ff50fd688 
+[  290.465924]  (0)[508:dropbear]x25: 0000000000000007 x24: 0000007ff50fd848 
+[  290.465978]  (0)[508:dropbear]x23: 0000007ff50fd510 x22: 0000000000000007 
+[  290.466031]  (0)[508:dropbear]x21: 0000007ff50fd498 x20: 0000007ff50fd778 
+[  290.466086]  (0)[508:dropbear]x19: 0000007fb2a4bb30 x18: 0000000000000005 
+[  290.466139]  (0)[508:dropbear]x17: 0000007fb2a94a38 x16: 0000007fb2b6ec40 
+[  290.466193]  (0)[508:dropbear]x15: 00330dc5d8a1b124 x14: 0000000000000000 
+[  290.466245]  (0)[508:dropbear]x13: 0000000000000009 x12: 0000000000000000 
+[  290.466298]  (0)[508:dropbear]x11: 0000007fb2aebfd0 x10: 0000000000000039 
+[  290.466351]  (0)[508:dropbear]x9 : 0000000000000000 x8 : 0000000000000119 
+[  290.466403]  (0)[508:dropbear]x7 : 0000000000000007 x6 : 0000000000000006 
+[  290.466456]  (0)[508:dropbear]x5 : 0000007fb2a4bb30 x4 : 0000000000001000 
+[  290.466508]  (0)[508:dropbear]x3 : 0000007ff50fd878 x2 : 0000007fb2a4bb30 
+[  290.466561]  (0)[508:dropbear]x1 : 0000007fb2aebec8 x0 : 0000000000000006 
+[  290.466617]  (0)[508:dropbear]
+[  290.468971]  (0)[62:cfinteractive][name:mt_cpufreq&][Power/cpufreq] @_cpufreq_set_locked(), MT_CPU_DVFS_LL:(15,0): freq=897000(897000), volt =92000(92000), on=1, cur=221000, cci(169000,533000)
+[  290.608725]  (0)[62:cfinteractive][name:mt_cpufreq&][Power/cpufreq] @_cpufreq_set_locked(), MT_CPU_DVFS_LL:(15,0): freq=1391000(1391000), volt =106000(106000), on=1, cur=1287000, cci(858000,923000)
+[  290.626637] -(1)[0:swapper/1]CPU1: Booted secondary processor
+[  290.626654] -(1)[0:swapper/1]Detected VIPT I-cache on CPU1
+[  290.626671] -(1)[0:swapper/1]CPU1: found redistributor 1 @ffffff80000a0000
+[  290.626779] -(1)[0:swapper/1]CPU1: update cpu_capacity 316
+[  290.627591]  (1)[204:hps_main][HPS] (0xFF00)<1>(0)(0) action end (100)(200)(0) (0)(0)(0) (4)(0)(0)(1)(0)(0) (0)(0)(200)(1) <2>(0)(0)
+[  290.668511]  (0)[204:hps_main]CPU1: shutdown
+[  290.669444]  (0)[204:hps_main]psci: CPU1 killed.
+[  290.670344]  (0)[204:hps_main][HPS] (0xFF03)<2>(0)(0) action end (53)(100)(0) (0)(0)(0) (4)(0)(0)(1)(0)(0) (0)(53)(0)(0) <1>(0)(0)
+[  290.758709]  (0)[62:cfinteractive][name:mt_cpufreq&][Power/cpufreq] @_cpufreq_set_locked(), MT_CPU_DVFS_LL:(15,0): freq=221000(221000), volt =78000(78000), on=1, cur=1391000, cci(923000,169000)
+[  291.128442] -(0)[0:swapper/0]android_usb gadget: [COM]USB_REQ_GET_STATUS
+[  291.128496] -(0)[0:swapper/0]android_usb gadget: [ratelimit]non-core control req21.00 v0000 i0000 l12
+[  291.132321] -(0)[0:swapper/0]android_usb gadget: [COM][ratelimit]USB_REQ_CLEAR_FEATURE w_value=0
+[  291.132370] -(0)[0:swapper/0]android_usb gadget: [ratelimit]non-core control reqa1.01 v0000 i0000 l4096
+[  291.756886]  (0)[204:hps_main][HPS] (0xF000)<1>(0)(0) action end (1)(100)(0) (0)(0)(0) (4)(0)(0)(1)(0)(0) (0)(0)(0)(0) <1>(0)(0)
+[  291.756948]  (0)[204:hps_main][HPS] (0xF000)<1>(0)(0) HRT_BT_DBG (1)(100)(0) (0)(0)(0) (4)(0)(0)(1)(0)(0) (0)(0)(0)(0) <1>(0)(0)
+[  293.636720] -(0)[0:swapper/0]android_usb gadget: [COM]USB_REQ_GET_STATUS
+[  293.636775] -(0)[0:swapper/0]android_usb gadget: [ratelimit]non-core control req21.00 v0000 i0000 l12
+[  293.640267] -(0)[0:swapper/0]android_usb gadget: [COM][ratelimit]USB_REQ_CLEAR_FEATURE w_value=0
+[  293.640319] -(0)[0:swapper/0]android_usb gadget: [ratelimit]non-core control reqa1.01 v0000 i0000 l4096
+[  295.618866] -(0)[0:swapper/0]Power/swap CNT(dpidle,rgidle): [0] = (0,49628), [1] = (0,422), [2] = (0,177), [3] = (0,77), [4] = (0,984), [5] = (0,101), [6] = (0,0), [7] = (0,0), [8] = (0,150), [9] = (0,0), 
+[  295.618955] -(0)[0:swapper/0]Power/swap dpidle_block_cnt: [by_cpu] = 0, [by_clk] = 0, [by_tmr] = 0, [by_oth] = 0, [by_vtg] = 0, [by_frm] = 4673, [by_pll] = 0, [by_pwm] = 0, [by_dvfsp] = 0, 
+[  295.619028] -(0)[0:swapper/0]Power/swap dpidle_block_mask: 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 
+[  295.638819] -(0)[0:swapper/0]Power/swap DP: No enter --- SODI3: No enter --- SODI: No enter --- 
+[  296.145857] -(0)[0:swapper/0]android_usb gadget: [COM]USB_REQ_GET_STATUS
+[  296.145910] -(0)[0:swapper/0]android_usb gadget: [ratelimit]non-core control req21.00 v0000 i0000 l12
+[  296.148194] -(0)[0:swapper/0]android_usb gadget: [COM][ratelimit]USB_REQ_CLEAR_FEATURE w_value=0
+[  296.148244] -(0)[0:swapper/0]android_usb gadget: [ratelimit]non-core control reqa1.01 v0000 i0000 l4096
+[  296.700747] -(0)[198:kworker/u20:3]eth_start_xmit: 20 callbacks suppressed
+[  296.700813]  (0)[198:kworker/u20:3][g_android][NDIS]spd 3,ms 16384,rin 1426,rout 1426,rxmem 0,rxerr 0,tin 337,tout 337,tb 0,ts 0,tx_com 337,lmsg: 0x5fb,lrsp:0x5fb,rst:0
+[  296.708903]  (0)[6:kworker/u20:0][g_android][NDIS]spd 3,ms 16384,rin 1428,rout 1428,rxmem 0,rxerr 0,tin 338,tout 338,tb 0,ts 0,tx_com 338,lmsg: 0x5fb,lrsp:0x5fb,rst:0
+[  296.720584]  (0)[515:dropbear]dropbear[515]: syscall 281
+[  296.720634]  (0)[515:dropbear]Code: f00002a1 d2820004 913b2021 d4000001 (3100981f) 
+[  296.720670]  (0)[515:dropbear]CPU: 0 PID: 515 Comm: dropbear Tainted: G        W      3.18.22+ #1
+[  296.720694]  (0)[515:dropbear]Hardware name: MT6797M (DT)
+[  296.720722]  (0)[515:dropbear]task: ffffffc0f8599000 ti: ffffffc0bcafc000 task.ti: ffffffc0bcafc000
+[  296.720749]  (0)[515:dropbear]PC is at 0x7fb2a94a68
+[  296.720772]  (0)[515:dropbear]LR is at 0x7fb2b2f3a0
+[  296.720798]  (0)[515:dropbear]pc : [<0000007fb2a94a68>] lr : [<0000007fb2b2f3a0>] pstate: 00000000
+[  296.720820]  (0)[515:dropbear]sp : 0000007ff50fd3c0
+[  296.720838]  (0)[515:dropbear]x29: 0000007ff50fd3c0 x28: 0000000000000000 
+[  296.720878]  (0)[515:dropbear]x27: 0000007ff50fd498 x26: 0000007ff50fd688 
+[  296.720914]  (0)[515:dropbear]x25: 0000000000000007 x24: 0000007ff50fd848 
+[  296.720950]  (0)[515:dropbear]x23: 0000007ff50fd510 x22: 0000000000000007 
+[  296.720986]  (0)[515:dropbear]x21: 0000007ff50fd498 x20: 0000007ff50fd778 
+[  296.721023]  (0)[515:dropbear]x19: 0000007fb2a4bb30 x18: 0000000000000005 
+[  296.721058]  (0)[515:dropbear]x17: 0000007fb2a94a38 x16: 0000007fb2b6ec40 
+[  296.721094]  (0)[515:dropbear]x15: 0006aff061012549 x14: 0000000000000000 
+[  296.721129]  (0)[515:dropbear]x13: 0000000000000009 x12: 0000000000000000 
+[  296.721164]  (0)[515:dropbear]x11: 0000007fb2aebfd0 x10: 0000000000000039 
+[  296.721200]  (0)[515:dropbear]x9 : 0000000000000000 x8 : 0000000000000119 
+[  296.721235]  (0)[515:dropbear]x7 : 0000000000000007 x6 : 0000000000000006 
+[  296.721269]  (0)[515:dropbear]x5 : 0000007fb2a4bb30 x4 : 0000000000001000 
+[  296.721305]  (0)[515:dropbear]x3 : 0000007ff50fd878 x2 : 0000007fb2a4bb30 
+[  296.721340]  (0)[515:dropbear]x1 : 0000007fb2aebec8 x0 : 0000000000000006 
+[  296.721377]  (0)[515:dropbear]
+[  296.778869]  (0)[62:cfinteractive][name:mt_cpufreq&][Power/cpufreq] @_cpufreq_set_locked(), MT_CPU_DVFS_LL:(15,0): freq=897000(897000), volt =92000(92000), on=1, cur=481000, cci(286000,533000)
+[  296.789493] -(1)[0:swapper/1]CPU1: Booted secondary processor
+[  296.789514] -(1)[0:swapper/1]Detected VIPT I-cache on CPU1
+[  296.789535] -(1)[0:swapper/1]CPU1: found redistributor 1 @ffffff80000a0000
+[  296.789658] -(1)[0:swapper/1]CPU1: update cpu_capacity 316
+[  296.790631]  (1)[204:hps_main][HPS] (0xFF00)<1>(0)(0) action end (100)(200)(0) (0)(0)(0) (4)(0)(0)(1)(0)(0) (0)(0)(200)(1) <2>(0)(0)
+[  296.790649]  (1)[204:hps_main][HPS] (0xFF00)<1>(0)(0) HRT_BT_DBG (100)(200)(0) (0)(0)(0) (4)(0)(0)(1)(0)(0) (0)(0)(200)(1) <2>(0)(0)
+[  296.859501]  (1)[516:sh][MTK-WIFI] WIFI_open: WIFI_open: major 153 minor 0 (pid 516)
+[  296.859569]  (1)[516:sh][MTK-WIFI] WIFI_write: WIFI_write 1
+[  296.871858]  (0)[204:hps_main]CPU1: shutdown
+[  296.872803]  (0)[204:hps_main]psci: CPU1 killed.
+[  296.873697]  (0)[204:hps_main][HPS] (0xFF03)<2>(0)(0) action end (73)(100)(0) (0)(0)(0) (4)(0)(0)(1)(0)(0) (0)(73)(0)(0) <1>(0)(0)
+[  296.888772]  (0)[454:mtk_wmtd][WMT-FUNC][W]wmt_func_wifi_on:WMT-FUNC: wmt wlan func on before wlan probe
+[  296.968740]  (0)[62:cfinteractive][name:mt_cpufreq&][Power/cpufreq] @_cpufreq_set_locked(), MT_CPU_DVFS_LL:(15,0): freq=221000(221000), volt =78000(78000), on=1, cur=1092000, cci(715000,169000)
+[  296.981409]  (0)[454:mtk_wmtd][MTK-WIFI] register_set_p2p_mode_handler: (pid 454) register set p2p mode handler ffffffc0006665cc
+[  296.981858]  (0)[454:mtk_wmtd][WMT-FUNC][W]wmt_func_wifi_on:WMT-FUNC: wmt call wlan probe ok
+[  296.981922]  (0)[454:mtk_wmtd][WMT-CORE][W]wmt_core_dump_func_state:[AF FUNC ON]status(b:0 f:0 g:0 w:2 lpbk:2 coredump:0 wmt:2 stp:0)
+[  296.982125]  (0)[516:sh][WMT-EXP][W]mtk_wcn_wmt_func_ctrl:OPID(3) type(3) ok
+[  296.982165]  (0)[516:sh][MTK-WIFI] WIFI_write: WMT turn on WIFI success!
+[  296.982206]  (0)[516:sh][MTK-WIFI] WIFI_write: WIFI_write invalid param
+[  296.982306]  (0)[516:sh][MTK-WIFI] WIFI_close: WIFI_close: major 153 minor 0 (pid 516)
+[  296.988980]  (0)[62:cfinteractive][name:mt_cpufreq&][Power/cpufreq] @_cpufreq_set_locked(), MT_CPU_DVFS_LL:(15,0): freq=897000(897000), volt =92000(92000), on=1, cur=221000, cci(169000,533000)
+[  297.098722]  (0)[62:cfinteractive][name:mt_cpufreq&][Power/cpufreq] @_cpufreq_set_locked(), MT_CPU_DVFS_LL:(15,0): freq=221000(221000), volt =78000(78000), on=1, cur=897000, cci(533000,169000)
+[  298.657418] -(0)[0:swapper/0]android_usb gadget: [COM]USB_REQ_GET_STATUS
+[  298.657477] -(0)[0:swapper/0]android_usb gadget: [ratelimit]non-core control req21.00 v0000 i0000 l12
+[  298.660144] -(0)[0:swapper/0]android_usb gadget: [COM][ratelimit]USB_REQ_CLEAR_FEATURE w_value=0
+[  298.660197] -(0)[0:swapper/0]android_usb gadget: [ratelimit]non-core control reqa1.01 v0000 i0000 l4096
+[  299.990492] -(0)[515:dropbear]eth_start_xmit: 16 callbacks suppressed
+[  299.990566]  (0)[515:dropbear][g_android][NDIS]spd 3,ms 16384,rin 1442,rout 1442,rxmem 0,rxerr 0,tin 355,tout 355,tb 0,ts 0,tx_com 355,lmsg: 0x60d,lrsp:0x60d,rst:0
+[  300.001787]  (0)[515:dropbear][g_android][NDIS]spd 3,ms 16384,rin 1442,rout 1442,rxmem 0,rxerr 0,tin 356,tout 356,tb 0,ts 0,tx_com 356,lmsg: 0x60d,lrsp:0x60d,rst:0
+[  300.118803]  (0)[62:cfinteractive][name:mt_cpufreq&][Power/cpufreq] @_cpufreq_set_locked(), MT_CPU_DVFS_LL:(15,0): freq=221000(221000), volt =78000(78000), on=1, cur=338000, cci(234000,169000)
+[  300.370740]  (0)[239:bat_routine_thr][BAT_thread]Cable in, CHR_Type_num=1
+[  300.377967]  (0)[239:bat_routine_thr][BattThermistorConverTemp] g_fg_battery_id=1.
+[  300.378014]  (0)[239:bat_routine_thr]tbat_temp_for_charger tbat_adc=30 , tbat_temp=30.
+[  300.379770]  (0)[239:bat_routine_thr][kernel]AvgVbat 4336,bat_vol 4336, AvgI 0, I 0, VChr 5061, AvgT 29, T 30, ZCV 0, CHR_Type 1, SOC  -1:-100: -1
+[  300.379932]  (0)[239:bat_routine_thr][BAT_thread] bat_chr_prt_dis is 0.
+[  300.379971]  (0)[239:bat_routine_thr][BATTERY]Charger voltage ok !!
+[  300.380411]  (0)[239:bat_routine_thr][PE+]Stop battery_pump_express_charger_check, SOC=-1, ta_check_chr_type = 1, charger_type = 1
+[  300.380444]  (0)[239:bat_routine_thr][BATTERY] Battery full !!
+[  300.380444] 
+[  300.380908]  (0)[239:bat_routine_thr][bq25890 reg@][0x0]=0x8  (0)[239:bat_routine_thr][bq25890 reg@][0x1]=0x5 
+[  300.381397]  (0)[239:bat_routine_thr][bq25890 reg@][0x2]=0x1  (0)[239:bat_routine_thr][bq25890 reg@][0x3]=0x1a 
+[  300.381882]  (0)[239:bat_routine_thr][bq25890 reg@][0x4]=0x7  (0)[239:bat_routine_thr][bq25890 reg@][0x5]=0x11 
+[  300.382366]  (0)[239:bat_routine_thr][bq25890 reg@][0x6]=0x8e  (0)[239:bat_routine_thr][bq25890 reg@][0x7]=0x9d 
+[  300.382853]  (0)[239:bat_routine_thr][bq25890 reg@][0x8]=0x77  (0)[239:bat_routine_thr][bq25890 reg@][0x9]=0x44 
+[  300.383337]  (0)[239:bat_routine_thr][bq25890 reg@][0xa]=0x73  (0)[239:bat_routine_thr][bq25890 reg@][0xb]=0x5e 
+[  300.383822]  (0)[239:bat_routine_thr][bq25890 reg@][0xc]=0x0  (0)[239:bat_routine_thr][bq25890 reg@][0xd]=0x15 
+[  300.384304]  (0)[239:bat_routine_thr][bq25890 reg@][0xe]=0x66  (0)[239:bat_routine_thr][bq25890 reg@][0xf]=0x68 
+[  300.384789]  (0)[239:bat_routine_thr][bq25890 reg@][0x10]=0x3e  (0)[239:bat_routine_thr][bq25890 reg@][0x11]=0x99 
+[  300.385274]  (0)[239:bat_routine_thr][bq25890 reg@][0x12]=0x0  (0)[239:bat_routine_thr][bq25890 reg@][0x13]=0x8 
+[  300.385760]  (0)[239:bat_routine_thr][bq25890 reg@][0x14]=0x6 <3>[  300.388020]  (0)[239:bat_routine_thr][PE+]Ibat=448, Ilim=500, Vbus=5100, err=0, Ichg=0, Vbat=4344, ChrStat=3, CHGEN=1, VDPM=0
+[  300.418973]  (0)[61:dlpt_notify_thr][PBM] [ma_to_mw] 4381(mV) * 4899(mA) = 21462(mW)
+[  300.419060]  (0)[61:dlpt_notify_thr][DLPT_final] 4899,0,-1,-1,1,7000
+[  300.636956] -(0)[0:swapper/0]Power/swap CNT(soidle3,rgidle): [0] = (0,50478), [1] = (0,460), [2] = (0,177), [3] = (0,77), [4] = (0,984), [5] = (0,101), [6] = (0,0), [7] = (0,0), [8] = (0,150), [9] = (0,0), 
+[  300.637040] -(0)[0:swapper/0]Power/swap soidle3_block_cnt: [by_cpu] = 0, [by_clk] = 0, [by_tmr] = 0, [by_oth] = 0, [by_vtg] = 0, [by_frm] = 4747, [by_pll] = 0, [by_pwm] = 0, [by_dvfsp] = 0, 
+[  300.637113] -(0)[0:swapper/0]Power/swap soidle3_block_mask: 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 
+[  300.968770]  (0)[172:hang_detect][Hang_Detect] hang_detect disabled.
+[  301.169922] -(0)[0:swapper/0]android_usb gadget: [COM]USB_REQ_GET_STATUS
+[  301.169976] -(0)[0:swapper/0]android_usb gadget: [ratelimit]non-core control req21.00 v0000 i0000 l12
+[  301.172050] -(0)[0:swapper/0]android_usb gadget: [COM][ratelimit]USB_REQ_CLEAR_FEATURE w_value=0
+[  301.172099] -(0)[0:swapper/0]android_usb gadget: [ratelimit]non-core control reqa1.01 v0000 i0000 l4096
+[  301.824331]  (0)[204:hps_main][HPS] (0xF000)<1>(0)(0) action end (1)(100)(0) (0)(0)(0) (4)(0)(0)(1)(0)(0) (0)(0)(0)(0) <1>(0)(0)
+[  301.824395]  (0)[204:hps_main][HPS] (0xF000)<1>(0)(0) HRT_BT_DBG (1)(100)(0) (0)(0)(0) (4)(0)(0)(1)(0)(0) (0)(0)(0)(0) <1>(0)(0)
+[  301.838805]  (0)[243:wdtk-0][WDK]: kick Ex WDT,RT[301838783718]
+[  303.680373] -(0)[0:swapper/0]android_usb gadget: [COM]USB_REQ_GET_STATUS
+[  303.680429] -(0)[0:swapper/0]android_usb gadget: [ratelimit]non-core control req21.00 v0000 i0000 l12
+[  303.683985] -(0)[0:swapper/0]android_usb gadget: [COM][ratelimit]USB_REQ_CLEAR_FEATURE w_value=0
+[  303.684035] -(0)[0:swapper/0]android_usb gadget: [ratelimit]non-core control reqa1.01 v0000 i0000 l4096
+[  305.638871] -(0)[0:swapper/0]Power/swap CNT(soidle,rgidle): [0] = (0,51254), [1] = (0,460), [2] = (0,177), [3] = (0,77), [4] = (0,984), [5] = (0,101), [6] = (0,0), [7] = (0,0), [8] = (0,150), [9] = (0,0), 
+[  305.638957] -(0)[0:swapper/0]Power/swap soidle_block_cnt: [by_cpu] = 0, [by_clk] = 0, [by_tmr] = 0, [by_oth] = 0, [by_vtg] = 0, [by_frm] = 4788, [by_pll] = 0, [by_pwm] = 0, [by_dvfsp] = 0, 
+[  305.639029] -(0)[0:swapper/0]Power/swap soidle_block_mask: 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 
+[  305.648663] -(0)[0:swapper/0]Power/swap DP: No enter --- SODI3: No enter --- SODI: No enter --- 
+[  306.192116] -(0)[0:swapper/0]android_usb gadget: [COM]USB_REQ_GET_STATUS
+[  306.192169] -(0)[0:swapper/0]android_usb gadget: [ratelimit]non-core control req21.00 v0000 i0000 l12
+[  306.195949] -(0)[0:swapper/0]android_usb gadget: [COM][ratelimit]USB_REQ_CLEAR_FEATURE w_value=0
+[  306.195997] -(0)[0:swapper/0]android_usb gadget: [ratelimit]non-core control reqa1.01 v0000 i0000 l4096
+[  306.341398] -(0)[6:kworker/u20:0]eth_start_xmit: 7 callbacks suppressed
+[  306.341465]  (0)[6:kworker/u20:0][g_android][NDIS]spd 3,ms 16384,rin 1450,rout 1450,rxmem 0,rxerr 0,tin 364,tout 364,tb 0,ts 0,tx_com 364,lmsg: 0x617,lrsp:0x617,rst:0
+[  306.349285]  (0)[198:kworker/u20:3][g_android][NDIS]spd 3,ms 16384,rin 1452,rout 1452,rxmem 0,rxerr 0,tin 365,tout 365,tb 0,ts 0,tx_com 365,lmsg: 0x617,lrsp:0x617,rst:0
+[  306.360020]  (0)[523:dropbear]dropbear[523]: syscall 281
+[  306.360089]  (0)[523:dropbear]Code: f00002a1 d2820004 913b2021 d4000001 (3100981f) 
+[  306.360142]  (0)[523:dropbear]CPU: 0 PID: 523 Comm: dropbear Tainted: G        W      3.18.22+ #1
+[  306.360177]  (0)[523:dropbear]Hardware name: MT6797M (DT)
+[  306.360220]  (0)[523:dropbear]task: ffffffc0bc9c1000 ti: ffffffc0bcafc000 task.ti: ffffffc0bcafc000
+[  306.360259]  (0)[523:dropbear]PC is at 0x7fb2a94a68
+[  306.360294]  (0)[523:dropbear]LR is at 0x7fb2b2f3a0
+[  306.360332]  (0)[523:dropbear]pc : [<0000007fb2a94a68>] lr : [<0000007fb2b2f3a0>] pstate: 00000000
+[  306.360366]  (0)[523:dropbear]sp : 0000007ff50fd3c0
+[  306.360394]  (0)[523:dropbear]x29: 0000007ff50fd3c0 x28: 0000000000000000 
+[  306.360453]  (0)[523:dropbear]x27: 0000007ff50fd498 x26: 0000007ff50fd688 
+[  306.360508]  (0)[523:dropbear]x25: 0000000000000007 x24: 0000007ff50fd848 
+[  306.360562]  (0)[523:dropbear]x23: 0000007ff50fd510 x22: 0000000000000007 
+[  306.360616]  (0)[523:dropbear]x21: 0000007ff50fd498 x20: 0000007ff50fd778 
+[  306.360671]  (0)[523:dropbear]x19: 0000007fb2a4bb30 x18: 0000000000000005 
+[  306.360725]  (0)[523:dropbear]x17: 0000007fb2a94a38 x16: 0000007fb2b6ec40 
+[  306.360779]  (0)[523:dropbear]x15: 002ccb56e4a7ec26 x14: 0000000000000000 
+[  306.360832]  (0)[523:dropbear]x13: 0000000000000009 x12: 0000000000000000 
+[  306.360886]  (0)[523:dropbear]x11: 0000007fb2aebfd0 x10: 0000000000000039 
+[  306.360939]  (0)[523:dropbear]x9 : 0000000000000000 x8 : 0000000000000119 
+[  306.360991]  (0)[523:dropbear]x7 : 0000000000000007 x6 : 0000000000000006 
+[  306.361045]  (0)[523:dropbear]x5 : 0000007fb2a4bb30 x4 : 0000000000001000 
+[  306.361099]  (0)[523:dropbear]x3 : 0000007ff50fd878 x2 : 0000007fb2a4bb30 
+[  306.361152]  (0)[523:dropbear]x1 : 0000007fb2aebec8 x0 : 0000000000000006 
+[  306.361207]  (0)[523:dropbear]
+[  306.378991]  (0)[62:cfinteractive][name:mt_cpufreq&][Power/cpufreq] @_cpufreq_set_locked(), MT_CPU_DVFS_LL:(15,0): freq=897000(897000), volt =92000(92000), on=1, cur=221000, cci(169000,533000)
+[  306.578733]  (0)[62:cfinteractive][name:mt_cpufreq&][Power/cpufreq] @_cpufreq_set_locked(), MT_CPU_DVFS_LL:(15,0): freq=221000(221000), volt =78000(78000), on=1, cur=1287000, cci(858000,169000)
+[  306.855768]  (0)[204:hps_main][HPS] (0xF000)<1>(0)(0) action end (2)(100)(0) (0)(0)(0) (4)(0)(0)(1)(0)(0) (0)(0)(0)(0) <1>(0)(0)
+[  306.855838]  (0)[204:hps_main][HPS] (0xF000)<1>(0)(0) HRT_BT_DBG (2)(100)(0) (0)(0)(0) (4)(0)(0)(1)(0)(0) (0)(0)(0)(0) <1>(0)(0)
+[  308.697653] -(0)[0:swapper/0]android_usb gadget: [COM]USB_REQ_GET_STATUS
+[  308.697708] -(0)[0:swapper/0]android_usb gadget: [ratelimit]non-core control req21.00 v0000 i0000 l12
+[  308.699945] -(0)[0:swapper/0]android_usb gadget: [COM][ratelimit]USB_REQ_CLEAR_FEATURE w_value=0
+[  308.699997] -(0)[0:swapper/0]android_usb gadget: [ratelimit]non-core control reqa1.01 v0000 i0000 l4096
+[  310.370814]  (0)[239:bat_routine_thr][BAT_thread]Cable in, CHR_Type_num=1
+[  310.378031]  (0)[239:bat_routine_thr][BattThermistorConverTemp] g_fg_battery_id=1.
+[  310.378079]  (0)[239:bat_routine_thr]tbat_temp_for_charger tbat_adc=29 , tbat_temp=29.
+[  310.379843]  (0)[239:bat_routine_thr][kernel]AvgVbat 4336,bat_vol 4336, AvgI 0, I 0, VChr 5080, AvgT 29, T 29, ZCV 0, CHR_Type 1, SOC  -1:-100: -1
+[  310.380007]  (0)[239:bat_routine_thr][BAT_thread] bat_chr_prt_dis is 0.
+[  310.380047]  (0)[239:bat_routine_thr][BATTERY]Charger voltage ok !!
+[  310.380485]  (0)[239:bat_routine_thr][PE+]Stop battery_pump_express_charger_check, SOC=-1, ta_check_chr_type = 1, charger_type = 1
+[  310.380519]  (0)[239:bat_routine_thr][BATTERY] Battery full !!
+[  310.380519] 
+[  310.380978]  (0)[239:bat_routine_thr][bq25890 reg@][0x0]=0x8  (0)[239:bat_routine_thr][bq25890 reg@][0x1]=0x5 
+[  310.381463]  (0)[239:bat_routine_thr][bq25890 reg@][0x2]=0x1  (0)[239:bat_routine_thr][bq25890 reg@][0x3]=0x1a 
+[  310.381945]  (0)[239:bat_routine_thr][bq25890 reg@][0x4]=0x7  (0)[239:bat_routine_thr][bq25890 reg@][0x5]=0x11 
+[  310.382498]  (0)[239:bat_routine_thr][bq25890 reg@][0x6]=0x8e  (0)[239:bat_routine_thr][bq25890 reg@][0x7]=0x9d 
+[  310.382984]  (0)[239:bat_routine_thr][bq25890 reg@][0x8]=0x77  (0)[239:bat_routine_thr][bq25890 reg@][0x9]=0x44 
+[  310.383465]  (0)[239:bat_routine_thr][bq25890 reg@][0xa]=0x73  (0)[239:bat_routine_thr][bq25890 reg@][0xb]=0x5e 
+[  310.383947]  (0)[239:bat_routine_thr][bq25890 reg@][0xc]=0x0  (0)[239:bat_routine_thr][bq25890 reg@][0xd]=0x15 
+[  310.384427]  (0)[239:bat_routine_thr][bq25890 reg@][0xe]=0x66  (0)[239:bat_routine_thr][bq25890 reg@][0xf]=0x68 
+[  310.384910]  (0)[239:bat_routine_thr][bq25890 reg@][0x10]=0x3e  (0)[239:bat_routine_thr][bq25890 reg@][0x11]=0x99 
+[  310.385391]  (0)[239:bat_routine_thr][bq25890 reg@][0x12]=0x0  (0)[239:bat_routine_thr][bq25890 reg@][0x13]=0x8 
+[  310.385873]  (0)[239:bat_routine_thr][bq25890 reg@][0x14]=0x6 <3>[  310.388115]  (0)[239:bat_routine_thr][PE+]Ibat=448, Ilim=500, Vbus=5100, err=0, Ichg=0, Vbat=4344, ChrStat=3, CHGEN=1, VDPM=0
+[  310.422597]  (0)[61:dlpt_notify_thr][PBM] [ma_to_mw] 4381(mV) * 4899(mA) = 21462(mW)
+[  310.422649]  (0)[61:dlpt_notify_thr][DLPT_final] 4899,0,-1,-1,1,7000
+[  311.204101] -(0)[0:swapper/0]android_usb gadget: [COM]USB_REQ_GET_STATUS
+[  311.204155] -(0)[0:swapper/0]android_usb gadget: [ratelimit]non-core control req21.00 v0000 i0000 l12
+[  311.207806] -(0)[0:swapper/0]android_usb gadget: [COM][ratelimit]USB_REQ_CLEAR_FEATURE w_value=0
+[  311.207855] -(0)[0:swapper/0]android_usb gadget: [ratelimit]non-core control reqa1.01 v0000 i0000 l4096
+[  311.887686]  (0)[204:hps_main][HPS] (0xF000)<1>(0)(0) action end (1)(100)(0) (0)(0)(0) (4)(0)(0)(1)(0)(0) (0)(0)(0)(0) <1>(0)(0)
+[  311.887749]  (0)[204:hps_main][HPS] (0xF000)<1>(0)(0) HRT_BT_DBG (1)(100)(0) (0)(0)(0) (4)(0)(0)(1)(0)(0) (0)(0)(0)(0) <1>(0)(0)
+[  312.666730] -(0)[6:kworker/u20:0]eth_start_xmit: 25 callbacks suppressed
+[  312.666797]  (0)[6:kworker/u20:0][g_android][NDIS]spd 3,ms 16384,rin 1474,rout 1474,rxmem 0,rxerr 0,tin 391,tout 391,tb 0,ts 0,tx_com 391,lmsg: 0x631,lrsp:0x631,rst:0
+[  312.679349]  (0)[198:kworker/u20:3][g_android][NDIS]spd 3,ms 16384,rin 1476,rout 1476,rxmem 0,rxerr 0,tin 392,tout 392,tb 0,ts 0,tx_com 392,lmsg: 0x631,lrsp:0x631,rst:0
+[  312.685237]  (0)[530:dropbear]dropbear[530]: syscall 281
+[  312.685302]  (0)[530:dropbear]Code: f00002a1 d2820004 913b2021 d4000001 (3100981f) 
+[  312.685356]  (0)[530:dropbear]CPU: 0 PID: 530 Comm: dropbear Tainted: G        W      3.18.22+ #1
+[  312.685393]  (0)[530:dropbear]Hardware name: MT6797M (DT)
+[  312.685435]  (0)[530:dropbear]task: ffffffc0bca39000 ti: ffffffc0f9b1c000 task.ti: ffffffc0f9b1c000
+[  312.685475]  (0)[530:dropbear]PC is at 0x7fb2a94a68
+[  312.685510]  (0)[530:dropbear]LR is at 0x7fb2b2f3a0
+[  312.685548]  (0)[530:dropbear]pc : [<0000007fb2a94a68>] lr : [<0000007fb2b2f3a0>] pstate: 00000000
+[  312.685583]  (0)[530:dropbear]sp : 0000007ff50fd3c0
+[  312.685610]  (0)[530:dropbear]x29: 0000007ff50fd3c0 x28: 0000000000000000 
+[  312.685670]  (0)[530:dropbear]x27: 0000007ff50fd498 x26: 0000007ff50fd688 
+[  312.685725]  (0)[530:dropbear]x25: 0000000000000007 x24: 0000007ff50fd848 
+[  312.685779]  (0)[530:dropbear]x23: 0000007ff50fd510 x22: 0000000000000007 
+[  312.685833]  (0)[530:dropbear]x21: 0000007ff50fd498 x20: 0000007ff50fd778 
+[  312.685887]  (0)[530:dropbear]x19: 0000007fb2a4bb30 x18: 0000000000000005 
+[  312.685941]  (0)[530:dropbear]x17: 0000007fb2a94a38 x16: 0000007fb2b6ec40 
+[  312.685995]  (0)[530:dropbear]x15: 000491ceed086fbb x14: 0000000000000000 
+[  312.686047]  (0)[530:dropbear]x13: 0000000000000009 x12: 0000000000000000 
+[  312.686100]  (0)[530:dropbear]x11: 0000007fb2aebfd0 x10: 0000000000000039 
+[  312.686152]  (0)[530:dropbear]x9 : 0000000000000000 x8 : 0000000000000119 
+[  312.686205]  (0)[530:dropbear]x7 : 0000000000000007 x6 : 0000000000000006 
+[  312.686257]  (0)[530:dropbear]x5 : 0000007fb2a4bb30 x4 : 0000000000001000 
+[  312.686310]  (0)[530:dropbear]x3 : 0000007ff50fd878 x2 : 0000007fb2a4bb30 
+[  312.686363]  (0)[530:dropbear]x1 : 0000007fb2aebec8 x0 : 0000000000000006 
+[  312.686419]  (0)[530:dropbear]
+[  312.699064]  (0)[62:cfinteractive][name:mt_cpufreq&][Power/cpufreq] @_cpufreq_set_locked(), MT_CPU_DVFS_LL:(15,0): freq=897000(897000), volt =92000(92000), on=1, cur=221000, cci(169000,533000)
+[  312.838750]  (0)[62:cfinteractive][name:mt_cpufreq&][Power/cpufreq] @_cpufreq_set_locked(), MT_CPU_DVFS_LL:(15,0): freq=1391000(1391000), volt =106000(106000), on=1, cur=1287000, cci(858000,923000)
+[  312.854050] -(1)[0:swapper/1]CPU1: Booted secondary processor
+[  312.854067] -(1)[0:swapper/1]Detected VIPT I-cache on CPU1
+[  312.854084] -(1)[0:swapper/1]CPU1: found redistributor 1 @ffffff80000a0000
+[  312.854191] -(1)[0:swapper/1]CPU1: update cpu_capacity 316
+[  312.855007]  (1)[204:hps_main][HPS] (0xFF00)<1>(0)(0) action end (100)(200)(0) (0)(0)(0) (4)(0)(0)(1)(0)(0) (0)(0)(200)(1) <2>(0)(0)
+[  312.895936]  (0)[204:hps_main]CPU1: shutdown
+[  312.896825]  (0)[204:hps_main]psci: CPU1 killed.
+[  312.897697]  (0)[204:hps_main][HPS] (0xFF03)<2>(0)(0) action end (68)(100)(0) (0)(0)(0) (4)(0)(0)(1)(0)(0) (0)(68)(0)(0) <1>(0)(0)
+[  312.978710]  (0)[62:cfinteractive][name:mt_cpufreq&][Power/cpufreq] @_cpufreq_set_locked(), MT_CPU_DVFS_LL:(15,0): freq=221000(221000), volt =78000(78000), on=1, cur=1391000, cci(923000,169000)
+[  313.718113] -(0)[0:swapper/0]android_usb gadget: [COM]USB_REQ_GET_STATUS
+[  313.718169] -(0)[0:swapper/0]android_usb gadget: [ratelimit]non-core control req21.00 v0000 i0000 l12
+[  313.719741] -(0)[0:swapper/0]android_usb gadget: [COM][ratelimit]USB_REQ_CLEAR_FEATURE w_value=0
+[  313.719793] -(0)[0:swapper/0]android_usb gadget: [ratelimit]non-core control reqa1.01 v0000 i0000 l4096
+[  315.658825] -(0)[0:swapper/0]Power/swap DP: No enter --- SODI3: No enter --- SODI: No enter --- 
+[  316.228940] -(0)[0:swapper/0]android_usb gadget: [COM]USB_REQ_GET_STATUS
+[  316.228993] -(0)[0:swapper/0]android_usb gadget: [ratelimit]non-core control req21.00 v0000 i0000 l12
+[  316.231682] -(0)[0:swapper/0]android_usb gadget: [COM][ratelimit]USB_REQ_CLEAR_FEATURE w_value=0
+[  316.231732] -(0)[0:swapper/0]android_usb gadget: [ratelimit]non-core control reqa1.01 v0000 i0000 l4096
+[  316.922737]  (0)[204:hps_main][HPS] (0xF000)<1>(0)(0) action end (2)(100)(0) (0)(0)(0) (4)(0)(0)(1)(0)(0) (0)(0)(0)(0) <1>(0)(0)
+[  316.922799]  (0)[204:hps_main][HPS] (0xF000)<1>(0)(0) HRT_BT_DBG (2)(100)(0) (0)(0)(0) (4)(0)(0)(1)(0)(0) (0)(0)(0)(0) <1>(0)(0)
+[  318.732693] -(0)[0:swapper/0]android_usb gadget: [COM]USB_REQ_GET_STATUS
+[  318.732747] -(0)[0:swapper/0]android_usb gadget: [ratelimit]non-core control req21.00 v0000 i0000 l12
+[  318.735635] -(0)[0:swapper/0]android_usb gadget: [COM][ratelimit]USB_REQ_CLEAR_FEATURE w_value=0
+[  318.735686] -(0)[0:swapper/0]android_usb gadget: [ratelimit]non-core control reqa1.01 v0000 i0000 l4096
+[  320.370919]  (0)[239:bat_routine_thr][BAT_thread]Cable in, CHR_Type_num=1
+[  320.379715]  (0)[239:bat_routine_thr][BattThermistorConverTemp] g_fg_battery_id=1.
+[  320.379762]  (0)[239:bat_routine_thr]tbat_temp_for_charger tbat_adc=30 , tbat_temp=30.
+[  320.381521]  (0)[239:bat_routine_thr][kernel]AvgVbat 4336,bat_vol 4336, AvgI 0, I 0, VChr 5061, AvgT 29, T 30, ZCV 0, CHR_Type 1, SOC  -1:-100: -1
+[  320.381681]  (0)[239:bat_routine_thr][BAT_thread] bat_chr_prt_dis is 0.
+[  320.381722]  (0)[239:bat_routine_thr][BATTERY]Charger voltage ok !!
+[  320.382155]  (0)[239:bat_routine_thr][PE+]Stop battery_pump_express_charger_check, SOC=-1, ta_check_chr_type = 1, charger_type = 1
+[  320.382188]  (0)[239:bat_routine_thr][BATTERY] Battery full !!
+[  320.382188] 
+[  320.382640]  (0)[239:bat_routine_thr][bq25890 reg@][0x0]=0x8  (0)[239:bat_routine_thr][bq25890 reg@][0x1]=0x5 
+[  320.383120]  (0)[239:bat_routine_thr][bq25890 reg@][0x2]=0x1  (0)[239:bat_routine_thr][bq25890 reg@][0x3]=0x1a 
+[  320.383597]  (0)[239:bat_routine_thr][bq25890 reg@][0x4]=0x7  (0)[239:bat_routine_thr][bq25890 reg@][0x5]=0x11 
+[  320.384074]  (0)[239:bat_routine_thr][bq25890 reg@][0x6]=0x8e  (0)[239:bat_routine_thr][bq25890 reg@][0x7]=0x9d 
+[  320.384823]  (0)[239:bat_routine_thr][bq25890 reg@][0x8]=0x77  (0)[239:bat_routine_thr][bq25890 reg@][0x9]=0x44 
+[  320.385315]  (0)[239:bat_routine_thr][bq25890 reg@][0xa]=0x73  (0)[239:bat_routine_thr][bq25890 reg@][0xb]=0x5e 
+[  320.385798]  (0)[239:bat_routine_thr][bq25890 reg@][0xc]=0x0  (0)[239:bat_routine_thr][bq25890 reg@][0xd]=0x15 
+[  320.386283]  (0)[239:bat_routine_thr][bq25890 reg@][0xe]=0x66  (0)[239:bat_routine_thr][bq25890 reg@][0xf]=0x68 
+[  320.386766]  (0)[239:bat_routine_thr][bq25890 reg@][0x10]=0x3e  (0)[239:bat_routine_thr][bq25890 reg@][0x11]=0x99 
+[  320.387251]  (0)[239:bat_routine_thr][bq25890 reg@][0x12]=0x0  (0)[239:bat_routine_thr][bq25890 reg@][0x13]=0x8 
+[  320.387733]  (0)[239:bat_routine_thr][bq25890 reg@][0x14]=0x6 <3>[  320.389935]  (0)[239:bat_routine_thr][PE+]Ibat=448, Ilim=500, Vbus=5100, err=0, Ichg=0, Vbat=4344, ChrStat=3, CHGEN=1, VDPM=0
+[  320.426167]  (0)[61:dlpt_notify_thr][PBM] [ma_to_mw] 4382(mV) * 4899(mA) = 21467(mW)
+[  320.426255]  (0)[61:dlpt_notify_thr][DLPT_final] 4899,0,-1,-1,1,7000
+[  320.561576] -(0)[536:kworker/u20:1]eth_start_xmit: 20 callbacks suppressed
+[  320.561641]  (0)[536:kworker/u20:1][g_android][NDIS]spd 3,ms 16384,rin 1495,rout 1495,rxmem 0,rxerr 0,tin 413,tout 413,tb 0,ts 0,tx_com 413,lmsg: 0x649,lrsp:0x649,rst:0
+[  320.569147]  (0)[6:kworker/u20:0][g_android][NDIS]spd 3,ms 16384,rin 1497,rout 1497,rxmem 0,rxerr 0,tin 414,tout 414,tb 0,ts 0,tx_com 414,lmsg: 0x649,lrsp:0x649,rst:0
+[  320.580000]  (0)[537:dropbear]dropbear[537]: syscall 281
+[  320.580071]  (0)[537:dropbear]Code: f00002a1 d2820004 913b2021 d4000001 (3100981f) 
+[  320.580125]  (0)[537:dropbear]CPU: 0 PID: 537 Comm: dropbear Tainted: G        W      3.18.22+ #1
+[  320.580160]  (0)[537:dropbear]Hardware name: MT6797M (DT)
+[  320.580203]  (0)[537:dropbear]task: ffffffc0bc9c1000 ti: ffffffc0f9b78000 task.ti: ffffffc0f9b78000
+[  320.580242]  (0)[537:dropbear]PC is at 0x7fb2a94a68
+[  320.580277]  (0)[537:dropbear]LR is at 0x7fb2b2f3a0
+[  320.580316]  (0)[537:dropbear]pc : [<0000007fb2a94a68>] lr : [<0000007fb2b2f3a0>] pstate: 00000000
+[  320.580350]  (0)[537:dropbear]sp : 0000007ff50fd3c0
+[  320.580378]  (0)[537:dropbear]x29: 0000007ff50fd3c0 x28: 0000000000000000 
+[  320.580438]  (0)[537:dropbear]x27: 0000007ff50fd498 x26: 0000007ff50fd688 
+[  320.580493]  (0)[537:dropbear]x25: 0000000000000007 x24: 0000007ff50fd848 
+[  320.580547]  (0)[537:dropbear]x23: 0000007ff50fd510 x22: 0000000000000007 
+[  320.580600]  (0)[537:dropbear]x21: 0000007ff50fd498 x20: 0000007ff50fd778 
+[  320.580654]  (0)[537:dropbear]x19: 0000007fb2a4bb30 x18: 0000000000000005 
+[  320.580706]  (0)[537:dropbear]x17: 0000007fb2a94a38 x16: 0000007fb2b6ec40 
+[  320.580760]  (0)[537:dropbear]x15: 0039e7fdc7f70e56 x14: 0000000000000000 
+[  320.580813]  (0)[537:dropbear]x13: 0000000000000009 x12: 0000000000000000 
+[  320.580866]  (0)[537:dropbear]x11: 0000007fb2aebfd0 x10: 0000000000000039 
+[  320.580918]  (0)[537:dropbear]x9 : 0000000000000000 x8 : 0000000000000119 
+[  320.580971]  (0)[537:dropbear]x7 : 0000000000000007 x6 : 0000000000000006 
+[  320.581023]  (0)[537:dropbear]x5 : 0000007fb2a4bb30 x4 : 0000000000001000 
+[  320.581076]  (0)[537:dropbear]x3 : 0000007ff50fd878 x2 : 0000007fb2a4bb30 
+[  320.581129]  (0)[537:dropbear]x1 : 0000007fb2aebec8 x0 : 0000000000000006 
+[  320.581184]  (0)[537:dropbear]
+[  320.598999]  (0)[62:cfinteractive][name:mt_cpufreq&][Power/cpufreq] @_cpufreq_set_locked(), MT_CPU_DVFS_LL:(15,0): freq=897000(897000), volt =92000(92000), on=1, cur=221000, cci(169000,533000)
+[  320.719224]  (0)[539:ip]IPv6: ADDRCONF(NETDEV_UP): wlan0: link is not ready
+[  320.798728]  (0)[62:cfinteractive][name:mt_cpufreq&][Power/cpufreq] @_cpufreq_set_locked(), MT_CPU_DVFS_LL:(15,0): freq=221000(221000), volt =78000(78000), on=1, cur=1287000, cci(858000,169000)
+[  321.247881] -(0)[0:swapper/0]android_usb gadget: [COM]USB_REQ_GET_STATUS
+[  321.247939] -(0)[0:swapper/0]android_usb gadget: [ratelimit]non-core control req21.00 v0000 i0000 l12
+[  321.251550] -(0)[0:swapper/0]android_usb gadget: [COM][ratelimit]USB_REQ_CLEAR_FEATURE w_value=0
+[  321.251600] -(0)[0:swapper/0]android_usb gadget: [ratelimit]non-core control reqa1.01 v0000 i0000 l4096
+[  321.848779]  (0)[243:wdtk-0][WDK]: kick Ex WDT,RT[321848755304]
+[  321.954233]  (0)[204:hps_main][HPS] (0xF000)<1>(0)(0) action end (2)(100)(0) (0)(0)(0) (4)(0)(0)(1)(0)(0) (0)(0)(0)(0) <1>(0)(0)
+[  321.954297]  (0)[204:hps_main][HPS] (0xF000)<1>(0)(0) HRT_BT_DBG (2)(100)(0) (0)(0)(0) (4)(0)(0)(1)(0)(0) (0)(0)(0)(0) <1>(0)(0)
+[  322.731805] -(0)[537:dropbear]eth_start_xmit: 14 callbacks suppressed
+[  322.731886]  (0)[537:dropbear][g_android][NDIS]spd 3,ms 16384,rin 1510,rout 1510,rxmem 0,rxerr 0,tin 429,tout 429,tb 0,ts 0,tx_com 429,lmsg: 0x65a,lrsp:0x65a,rst:0
+[  322.732628]  (0)[537:dropbear][g_android][NDIS]spd 3,ms 16384,rin 1510,rout 1510,rxmem 0,rxerr 0,tin 430,tout 430,tb 0,ts 0,tx_com 430,lmsg: 0x65a,lrsp:0x65a,rst:0
+[  323.430517]  (0)[368:kworker/0:2]cfg80211: Calling CRDA to update world regulatory domain
+[  323.760661] -(0)[0:swapper/0]android_usb gadget: [COM]USB_REQ_GET_STATUS
+[  323.760727] -(0)[0:swapper/0]android_usb gadget: [ratelimit]non-core control req21.00 v0000 i0000 l12
+[  323.763491] -(0)[0:swapper/0]android_usb gadget: [COM][ratelimit]USB_REQ_CLEAR_FEATURE w_value=0
+[  323.763541] -(0)[0:swapper/0]android_usb gadget: [ratelimit]non-core control reqa1.01 v0000 i0000 l4096
+[  325.626761] -(0)[0:swapper/0]Power/swap CNT(dpidle,rgidle): [0] = (0,54482), [1] = (0,483), [2] = (0,177), [3] = (0,77), [4] = (0,984), [5] = (0,101), [6] = (0,0), [7] = (0,0), [8] = (0,150), [9] = (0,0), 
+[  325.626849] -(0)[0:swapper/0]Power/swap dpidle_block_cnt: [by_cpu] = 0, [by_clk] = 0, [by_tmr] = 0, [by_oth] = 0, [by_vtg] = 0, [by_frm] = 4915, [by_pll] = 0, [by_pwm] = 0, [by_dvfsp] = 0, 
+[  325.626921] -(0)[0:swapper/0]Power/swap dpidle_block_mask: 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 
+[  325.659805] -(0)[0:swapper/0]Power/swap DP: No enter --- SODI3: No enter --- SODI: No enter --- 
+[  326.269214] -(0)[0:swapper/0]android_usb gadget: [COM]USB_REQ_GET_STATUS
+[  326.269267] -(0)[0:swapper/0]android_usb gadget: [ratelimit]non-core control req21.00 v0000 i0000 l12
+[  326.271469] -(0)[0:swapper/0]android_usb gadget: [COM][ratelimit]USB_REQ_CLEAR_FEATURE w_value=0
+[  326.271518] -(0)[0:swapper/0]android_usb gadget: [ratelimit]non-core control reqa1.01 v0000 i0000 l4096
+[  326.986663]  (0)[204:hps_main][HPS] (0xF000)<1>(0)(0) action end (1)(100)(0) (0)(0)(0) (4)(0)(0)(1)(0)(0) (0)(0)(0)(0) <1>(0)(0)
+[  326.986726]  (0)[204:hps_main][HPS] (0xF000)<1>(0)(0) HRT_BT_DBG (1)(100)(0) (0)(0)(0) (4)(0)(0)(1)(0)(0) (0)(0)(0)(0) <1>(0)(0)
+[  328.780428] -(0)[0:swapper/0]android_usb gadget: [COM]USB_REQ_GET_STATUS
+[  328.780481] -(0)[0:swapper/0]android_usb gadget: [ratelimit]non-core control req21.00 v0000 i0000 l12
+[  328.783385] -(0)[0:swapper/0]android_usb gadget: [COM][ratelimit]USB_REQ_CLEAR_FEATURE w_value=0
+[  328.783434] -(0)[0:swapper/0]android_usb gadget: [ratelimit]non-core control reqa1.01 v0000 i0000 l4096
+[  330.370996]  (0)[239:bat_routine_thr][BAT_thread]Cable in, CHR_Type_num=1
+[  330.378261]  (0)[239:bat_routine_thr][BattThermistorConverTemp] g_fg_battery_id=1.
+[  330.378308]  (0)[239:bat_routine_thr]tbat_temp_for_charger tbat_adc=30 , tbat_temp=30.
+[  330.380073]  (0)[239:bat_routine_thr][kernel]AvgVbat 4336,bat_vol 4336, AvgI 0, I 0, VChr 5080, AvgT 29, T 30, ZCV 0, CHR_Type 1, SOC  -1:-100: -1
+[  330.380236]  (0)[239:bat_routine_thr][BAT_thread] bat_chr_prt_dis is 0.
+[  330.380276]  (0)[239:bat_routine_thr][BATTERY]Charger voltage ok !!
+[  330.380715]  (0)[239:bat_routine_thr][PE+]Stop battery_pump_express_charger_check, SOC=-1, ta_check_chr_type = 1, charger_type = 1
+[  330.380748]  (0)[239:bat_routine_thr][BATTERY] Battery full !!
+[  330.380748] 
+[  330.381209]  (0)[239:bat_routine_thr][bq25890 reg@][0x0]=0x8  (0)[239:bat_routine_thr][bq25890 reg@][0x1]=0x5 
+[  330.381694]  (0)[239:bat_routine_thr][bq25890 reg@][0x2]=0x1  (0)[239:bat_routine_thr][bq25890 reg@][0x3]=0x1a 
+[  330.382179]  (0)[239:bat_routine_thr][bq25890 reg@][0x4]=0x7  (0)[239:bat_routine_thr][bq25890 reg@][0x5]=0x11 
+[  330.382660]  (0)[239:bat_routine_thr][bq25890 reg@][0x6]=0x8e  (0)[239:bat_routine_thr][bq25890 reg@][0x7]=0x9d 
+[  330.383143]  (0)[239:bat_routine_thr][bq25890 reg@][0x8]=0x77  (0)[239:bat_routine_thr][bq25890 reg@][0x9]=0x44 
+[  330.383626]  (0)[239:bat_routine_thr][bq25890 reg@][0xa]=0x73  (0)[239:bat_routine_thr][bq25890 reg@][0xb]=0x5e 
+[  330.384108]  (0)[239:bat_routine_thr][bq25890 reg@][0xc]=0x0  (0)[239:bat_routine_thr][bq25890 reg@][0xd]=0x15 
+[  330.384591]  (0)[239:bat_routine_thr][bq25890 reg@][0xe]=0x66  (0)[239:bat_routine_thr][bq25890 reg@][0xf]=0x68 
+[  330.385075]  (0)[239:bat_routine_thr][bq25890 reg@][0x10]=0x3e  (0)[239:bat_routine_thr][bq25890 reg@][0x11]=0x99 
+[  330.385560]  (0)[239:bat_routine_thr][bq25890 reg@][0x12]=0x0  (0)[239:bat_routine_thr][bq25890 reg@][0x13]=0x8 
+[  330.386042]  (0)[239:bat_routine_thr][bq25890 reg@][0x14]=0x6 <3>[  330.388295]  (0)[239:bat_routine_thr][PE+]Ibat=448, Ilim=500, Vbus=5100, err=0, Ichg=0, Vbat=4344, ChrStat=3, CHGEN=1, VDPM=0
+[  330.429780]  (0)[61:dlpt_notify_thr][PBM] [ma_to_mw] 4380(mV) * 4899(mA) = 21457(mW)
+[  330.429871]  (0)[61:dlpt_notify_thr][DLPT_final] 4899,0,-1,-1,1,7000
+[  330.638874] -(0)[0:swapper/0]Power/swap CNT(soidle3,rgidle): [0] = (0,55293), [1] = (0,483), [2] = (0,177), [3] = (0,77), [4] = (0,984), [5] = (0,101), [6] = (0,0), [7] = (0,0), [8] = (0,150), [9] = (0,0), 
+[  330.638958] -(0)[0:swapper/0]Power/swap soidle3_block_cnt: [by_cpu] = 0, [by_clk] = 0, [by_tmr] = 0, [by_oth] = 0, [by_vtg] = 0, [by_frm] = 4838, [by_pll] = 0, [by_pwm] = 0, [by_dvfsp] = 0, 
+[  330.639031] -(0)[0:swapper/0]Power/swap soidle3_block_mask: 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 
+[  330.688538] -(0)[536:kworker/u20:1]eth_start_xmit: 7 callbacks suppressed
+[  330.688603]  (0)[536:kworker/u20:1][g_android][NDIS]spd 3,ms 16384,rin 1519,rout 1519,rxmem 0,rxerr 0,tin 438,tout 438,tb 0,ts 0,tx_com 438,lmsg: 0x665,lrsp:0x665,rst:0
+[  330.699157]  (0)[6:kworker/u20:0][g_android][NDIS]spd 3,ms 16384,rin 1521,rout 1521,rxmem 0,rxerr 0,tin 439,tout 439,tb 0,ts 0,tx_com 439,lmsg: 0x665,lrsp:0x665,rst:0
+[  330.707281]  (0)[544:dropbear]dropbear[544]: syscall 281
+[  330.707422]  (0)[544:dropbear]Code: f00002a1 d2820004 913b2021 d4000001 (3100981f) 
+[  330.707476]  (0)[544:dropbear]CPU: 0 PID: 544 Comm: dropbear Tainted: G        W      3.18.22+ #1
+[  330.707512]  (0)[544:dropbear]Hardware name: MT6797M (DT)
+[  330.707554]  (0)[544:dropbear]task: ffffffc0fa694000 ti: ffffffc0bc030000 task.ti: ffffffc0bc030000
+[  330.707595]  (0)[544:dropbear]PC is at 0x7fb2a94a68
+[  330.707630]  (0)[544:dropbear]LR is at 0x7fb2b2f3a0
+[  330.707668]  (0)[544:dropbear]pc : [<0000007fb2a94a68>] lr : [<0000007fb2b2f3a0>] pstate: 00000000
+[  330.707702]  (0)[544:dropbear]sp : 0000007ff50fd3c0
+[  330.707730]  (0)[544:dropbear]x29: 0000007ff50fd3c0 x28: 0000000000000000 
+[  330.707789]  (0)[544:dropbear]x27: 0000007ff50fd498 x26: 0000007ff50fd688 
+[  330.707843]  (0)[544:dropbear]x25: 0000000000000007 x24: 0000007ff50fd848 
+[  330.707897]  (0)[544:dropbear]x23: 0000007ff50fd510 x22: 0000000000000007 
+[  330.707951]  (0)[544:dropbear]x21: 0000007ff50fd498 x20: 0000007ff50fd778 
+[  330.708004]  (0)[544:dropbear]x19: 0000007fb2a4bb30 x18: 0000000000000005 
+[  330.708057]  (0)[544:dropbear]x17: 0000007fb2a94a38 x16: 0000007fb2b6ec40 
+[  330.708111]  (0)[544:dropbear]x15: 0005e373d442d121 x14: 0000000000000000 
+[  330.708163]  (0)[544:dropbear]x13: 0000000000000009 x12: 0000000000000000 
+[  330.708216]  (0)[544:dropbear]x11: 0000007fb2aebfd0 x10: 0000000000000039 
+[  330.708269]  (0)[544:dropbear]x9 : 0000000000000000 x8 : 0000000000000119 
+[  330.708321]  (0)[544:dropbear]x7 : 0000000000000007 x6 : 0000000000000006 
+[  330.708374]  (0)[544:dropbear]x5 : 0000007fb2a4bb30 x4 : 0000000000001000 
+[  330.708427]  (0)[544:dropbear]x3 : 0000007ff50fd878 x2 : 0000007fb2a4bb30 
+[  330.708480]  (0)[544:dropbear]x1 : 0000007fb2aebec8 x0 : 0000000000000006 
+[  330.708535]  (0)[544:dropbear]
+[  330.719077]  (0)[62:cfinteractive][name:mt_cpufreq&][Power/cpufreq] @_cpufreq_set_locked(), MT_CPU_DVFS_LL:(15,0): freq=897000(897000), volt =92000(92000), on=1, cur=221000, cci(169000,533000)
+[  330.771028] -(1)[0:swapper/1]CPU1: Booted secondary processor
+[  330.771052] -(1)[0:swapper/1]Detected VIPT I-cache on CPU1
+[  330.771072] -(1)[0:swapper/1]CPU1: found redistributor 1 @ffffff80000a0000
+[  330.771189] -(1)[0:swapper/1]CPU1: update cpu_capacity 316
+[  330.772179]  (1)[204:hps_main][HPS] (0xFF00)<1>(0)(0) action end (100)(200)(0) (0)(0)(0) (4)(0)(0)(1)(0)(0) (0)(0)(200)(1) <2>(0)(0)
+[  330.853296]  (0)[204:hps_main]CPU1: shutdown
+[  330.854207]  (0)[204:hps_main]psci: CPU1 killed.
+[  330.855115]  (0)[204:hps_main][HPS] (0xFF03)<2>(0)(0) action end (42)(100)(0) (0)(0)(0) (4)(0)(0)(1)(0)(0) (0)(42)(0)(0) <1>(0)(0)
+[  330.958744]  (0)[62:cfinteractive][name:mt_cpufreq&][Power/cpufreq] @_cpufreq_set_locked(), MT_CPU_DVFS_LL:(15,0): freq=221000(221000), volt =78000(78000), on=1, cur=1222000, cci(819000,169000)
+[  330.978823]  (0)[172:hang_detect][Hang_Detect] hang_detect disabled.
+[  331.284569] -(0)[0:swapper/0]android_usb gadget: [COM]USB_REQ_GET_STATUS
+[  331.284625] -(0)[0:swapper/0]android_usb gadget: [ratelimit]non-core control req21.00 v0000 i0000 l12
+[  331.287328] -(0)[0:swapper/0]android_usb gadget: [COM][ratelimit]USB_REQ_CLEAR_FEATURE w_value=0
+[  331.287378] -(0)[0:swapper/0]android_usb gadget: [ratelimit]non-core control reqa1.01 v0000 i0000 l4096
+[  332.022283]  (0)[204:hps_main][HPS] (0xF000)<1>(0)(0) action end (9)(100)(0) (0)(0)(0) (4)(0)(0)(1)(0)(0) (0)(0)(0)(0) <1>(0)(0)
+[  332.022346]  (0)[204:hps_main][HPS] (0xF000)<1>(0)(0) HRT_BT_DBG (9)(100)(0) (0)(0)(0) (4)(0)(0)(1)(0)(0) (0)(0)(0)(0) <1>(0)(0)
+[  332.179077]  (0)[62:cfinteractive][name:mt_cpufreq&][Power/cpufreq] @_cpufreq_set_locked(), MT_CPU_DVFS_LL:(15,0): freq=897000(897000), volt =92000(92000), on=1, cur=221000, cci(169000,533000)
+[  332.220254] -(0)[544:dropbear]eth_start_xmit: 16 callbacks suppressed
+[  332.220282]  (0)[544:dropbear][g_android][NDIS]spd 3,ms 16384,rin 1535,rout 1535,rxmem 0,rxerr 0,tin 456,tout 456,tb 0,ts 0,tx_com 456,lmsg: 0x677,lrsp:0x677,rst:0
+[  332.221028]  (0)[544:dropbear][g_android][NDIS]spd 3,ms 16384,rin 1535,rout 1535,rxmem 0,rxerr 0,tin 457,tout 457,tb 0,ts 0,tx_com 457,lmsg: 0x677,lrsp:0x677,rst:0
+[  332.298749]  (0)[62:cfinteractive][name:mt_cpufreq&][Power/cpufreq] @_cpufreq_set_locked(), MT_CPU_DVFS_LL:(15,0): freq=221000(221000), volt =78000(78000), on=1, cur=897000, cci(533000,169000)
+[  333.579075]  (0)[62:cfinteractive][name:mt_cpufreq&][Power/cpufreq] @_cpufreq_set_locked(), MT_CPU_DVFS_LL:(15,0): freq=897000(897000), volt =92000(92000), on=1, cur=221000, cci(169000,533000)
+[  333.619470] -(0)[544:dropbear]eth_start_xmit: 1 callbacks suppressed
+[  333.619497]  (0)[544:dropbear][g_android][NDIS]spd 3,ms 16384,rin 1537,rout 1537,rxmem 0,rxerr 0,tin 459,tout 459,tb 0,ts 0,tx_com 459,lmsg: 0x677,lrsp:0x677,rst:0
+[  333.620244]  (0)[544:dropbear][g_android][NDIS]spd 3,ms 16384,rin 1537,rout 1537,rxmem 0,rxerr 0,tin 460,tout 460,tb 0,ts 0,tx_com 460,lmsg: 0x677,lrsp:0x677,rst:0
+[  333.678735]  (0)[62:cfinteractive][name:mt_cpufreq&][Power/cpufreq] @_cpufreq_set_locked(), MT_CPU_DVFS_LL:(15,0): freq=221000(221000), volt =78000(78000), on=1, cur=897000, cci(533000,169000)
+[  333.789115] -(0)[0:swapper/0]android_usb gadget: [COM]USB_REQ_GET_STATUS
+[  333.789173] -(0)[0:swapper/0]android_usb gadget: [ratelimit]non-core control req21.00 v0000 i0000 l12
+[  333.791236] -(0)[0:swapper/0]android_usb gadget: [COM][ratelimit]USB_REQ_CLEAR_FEATURE w_value=0
+[  333.791285] -(0)[0:swapper/0]android_usb gadget: [ratelimit]non-core control reqa1.01 v0000 i0000 l4096
+[  335.639238] -(0)[0:swapper/0]Power/swap CNT(soidle,rgidle): [0] = (0,56199), [1] = (0,530), [2] = (0,177), [3] = (0,77), [4] = (0,984), [5] = (0,101), [6] = (0,0), [7] = (0,0), [8] = (0,150), [9] = (0,0), 
+[  335.639327] -(0)[0:swapper/0]Power/swap soidle_block_cnt: [by_cpu] = 0, [by_clk] = 0, [by_tmr] = 0, [by_oth] = 0, [by_vtg] = 0, [by_frm] = 5016, [by_pll] = 0, [by_pwm] = 0, [by_dvfsp] = 0, 
+[  335.639399] -(0)[0:swapper/0]Power/swap soidle_block_mask: 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 
+[  335.672274] -(0)[0:swapper/0]Power/swap DP: No enter --- SODI3: No enter --- SODI: No enter --- 
+[  336.301291] -(0)[0:swapper/0]android_usb gadget: [COM]USB_REQ_GET_STATUS
+[  336.301344] -(0)[0:swapper/0]android_usb gadget: [ratelimit]non-core control req21.00 v0000 i0000 l12
+[  336.303171] -(0)[0:swapper/0]android_usb gadget: [COM][ratelimit]USB_REQ_CLEAR_FEATURE w_value=0
+[  336.303219] -(0)[0:swapper/0]android_usb gadget: [ratelimit]non-core control reqa1.01 v0000 i0000 l4096
+[  337.053598]  (0)[204:hps_main][HPS] (0xF000)<1>(0)(0) action end (2)(100)(0) (0)(0)(0) (4)(0)(0)(1)(0)(0) (0)(0)(0)(0) <1>(0)(0)
+[  337.053661]  (0)[204:hps_main][HPS] (0xF000)<1>(0)(0) HRT_BT_DBG (2)(100)(0) (0)(0)(0) (4)(0)(0)(1)(0)(0) (0)(0)(0)(0) <1>(0)(0)
+[  338.808079] -(0)[0:swapper/0]android_usb gadget: [COM]USB_REQ_GET_STATUS
+[  338.808132] -(0)[0:swapper/0]android_usb gadget: [ratelimit]non-core control req21.00 v0000 i0000 l12
+[  338.811124] -(0)[0:swapper/0]android_usb gadget: [COM][ratelimit]USB_REQ_CLEAR_FEATURE w_value=0
+[  338.811172] -(0)[0:swapper/0]android_usb gadget: [ratelimit]non-core control reqa1.01 v0000 i0000 l4096
+[  340.371071]  (0)[239:bat_routine_thr][BAT_thread]Cable in, CHR_Type_num=1
+[  340.378326]  (0)[239:bat_routine_thr][BattThermistorConverTemp] g_fg_battery_id=1.
+[  340.378373]  (0)[239:bat_routine_thr]tbat_temp_for_charger tbat_adc=30 , tbat_temp=30.
+[  340.380129]  (0)[239:bat_routine_thr][kernel]AvgVbat 4336,bat_vol 4336, AvgI 0, I 0, VChr 5033, AvgT 29, T 30, ZCV 0, CHR_Type 1, SOC  -1:-100: -1
+[  340.380289]  (0)[239:bat_routine_thr][BAT_thread] bat_chr_prt_dis is 0.
+[  340.380329]  (0)[239:bat_routine_thr][BATTERY]Charger voltage ok !!
+[  340.380766]  (0)[239:bat_routine_thr][PE+]Stop battery_pump_express_charger_check, SOC=-1, ta_check_chr_type = 1, charger_type = 1
+[  340.380799]  (0)[239:bat_routine_thr][BATTERY] Battery full !!
+[  340.380799] 
+[  340.381256]  (0)[239:bat_routine_thr][bq25890 reg@][0x0]=0x8  (0)[239:bat_routine_thr][bq25890 reg@][0x1]=0x5 
+[  340.381740]  (0)[239:bat_routine_thr][bq25890 reg@][0x2]=0x1  (0)[239:bat_routine_thr][bq25890 reg@][0x3]=0x1a 
+[  340.382222]  (0)[239:bat_routine_thr][bq25890 reg@][0x4]=0x7  (0)[239:bat_routine_thr][bq25890 reg@][0x5]=0x11 
+[  340.382702]  (0)[239:bat_routine_thr][bq25890 reg@][0x6]=0x8e  (0)[239:bat_routine_thr][bq25890 reg@][0x7]=0x9d 
+[  340.383182]  (0)[239:bat_routine_thr][bq25890 reg@][0x8]=0x77  (0)[239:bat_routine_thr][bq25890 reg@][0x9]=0x44 
+[  340.383663]  (0)[239:bat_routine_thr][bq25890 reg@][0xa]=0x73  (0)[239:bat_routine_thr][bq25890 reg@][0xb]=0x5e 
+[  340.384144]  (0)[239:bat_routine_thr][bq25890 reg@][0xc]=0x0  (0)[239:bat_routine_thr][bq25890 reg@][0xd]=0x15 
+[  340.384624]  (0)[239:bat_routine_thr][bq25890 reg@][0xe]=0x66  (0)[239:bat_routine_thr][bq25890 reg@][0xf]=0x68 
+[  340.385104]  (0)[239:bat_routine_thr][bq25890 reg@][0x10]=0x3e  (0)[239:bat_routine_thr][bq25890 reg@][0x11]=0x99 
+[  340.385584]  (0)[239:bat_routine_thr][bq25890 reg@][0x12]=0x0  (0)[239:bat_routine_thr][bq25890 reg@][0x13]=0x8 
+[  340.386066]  (0)[239:bat_routine_thr][bq25890 reg@][0x14]=0x6 <3>[  340.388301]  (0)[239:bat_routine_thr][PE+]Ibat=448, Ilim=500, Vbus=5100, err=0, Ichg=0, Vbat=4344, ChrStat=3, CHGEN=1, VDPM=0
+[  340.433361]  (0)[61:dlpt_notify_thr][PBM] [ma_to_mw] 4380(mV) * 4899(mA) = 21457(mW)
+[  340.433414]  (0)[61:dlpt_notify_thr][DLPT_final] 4899,0,-1,-1,1,7000
+[  341.315952] -(0)[0:swapper/0]android_usb gadget: [COM]USB_REQ_GET_STATUS
+[  341.316007] -(0)[0:swapper/0]android_usb gadget: [ratelimit]non-core control req21.00 v0000 i0000 l12
+[  341.319046] -(0)[0:swapper/0]android_usb gadget: [COM][ratelimit]USB_REQ_CLEAR_FEATURE w_value=0
+[  341.319097] -(0)[0:swapper/0]android_usb gadget: [ratelimit]non-core control reqa1.01 v0000 i0000 l4096
+[  341.858803]  (0)[243:wdtk-0][WDK]: kick Ex WDT,RT[341858780968]
+[  342.085573]  (0)[204:hps_main][HPS] (0xF000)<1>(0)(0) action end (1)(100)(0) (0)(0)(0) (4)(0)(0)(1)(0)(0) (0)(0)(0)(0) <1>(0)(0)
+[  342.085636]  (0)[204:hps_main][HPS] (0xF000)<1>(0)(0) HRT_BT_DBG (1)(100)(0) (0)(0)(0) (4)(0)(0)(1)(0)(0) (0)(0)(0)(0) <1>(0)(0)
+[  343.824458] -(0)[0:swapper/0]android_usb gadget: [COM]USB_REQ_GET_STATUS
+[  343.824514] -(0)[0:swapper/0]android_usb gadget: [ratelimit]non-core control req21.00 v0000 i0000 l12
+[  343.826978] -(0)[0:swapper/0]android_usb gadget: [COM][ratelimit]USB_REQ_CLEAR_FEATURE w_value=0
+[  343.827028] -(0)[0:swapper/0]android_usb gadget: [ratelimit]non-core control reqa1.01 v0000 i0000 l4096
+[  344.894718] -(0)[6:kworker/u20:0]eth_start_xmit: 3 callbacks suppressed
+[  344.894787]  (0)[6:kworker/u20:0][g_android][NDIS]spd 3,ms 16384,rin 1543,rout 1543,rxmem 0,rxerr 0,tin 464,tout 464,tb 0,ts 0,tx_com 464,lmsg: 0x683,lrsp:0x683,rst:0
+[  344.899071]  (0)[536:kworker/u20:1][g_android][NDIS]spd 3,ms 16384,rin 1545,rout 1545,rxmem 0,rxerr 0,tin 465,tout 465,tb 0,ts 0,tx_com 465,lmsg: 0x683,lrsp:0x683,rst:0
+[  344.913573]  (0)[553:dropbear]dropbear[553]: syscall 281
+[  344.913643]  (0)[553:dropbear]Code: f00002a1 d2820004 913b2021 d4000001 (3100981f) 
+[  344.913697]  (0)[553:dropbear]CPU: 0 PID: 553 Comm: dropbear Tainted: G        W      3.18.22+ #1
+[  344.913732]  (0)[553:dropbear]Hardware name: MT6797M (DT)
+[  344.913773]  (0)[553:dropbear]task: ffffffc0fa6ed000 ti: ffffffc0bc030000 task.ti: ffffffc0bc030000
+[  344.913813]  (0)[553:dropbear]PC is at 0x7fb2a94a68
+[  344.913848]  (0)[553:dropbear]LR is at 0x7fb2b2f3a0
+[  344.913886]  (0)[553:dropbear]pc : [<0000007fb2a94a68>] lr : [<0000007fb2b2f3a0>] pstate: 00000000
+[  344.913919]  (0)[553:dropbear]sp : 0000007ff50fd3c0
+[  344.913946]  (0)[553:dropbear]x29: 0000007ff50fd3c0 x28: 0000000000000000 
+[  344.914006]  (0)[553:dropbear]x27: 0000007ff50fd498 x26: 0000007ff50fd688 
+[  344.914060]  (0)[553:dropbear]x25: 0000000000000007 x24: 0000007ff50fd848 
+[  344.914114]  (0)[553:dropbear]x23: 0000007ff50fd510 x22: 0000000000000007 
+[  344.914168]  (0)[553:dropbear]x21: 0000007ff50fd498 x20: 0000007ff50fd778 
+[  344.914221]  (0)[553:dropbear]x19: 0000007fb2a4bb30 x18: 0000000000000005 
+[  344.914275]  (0)[553:dropbear]x17: 0000007fb2a94a38 x16: 0000007fb2b6ec40 
+[  344.914329]  (0)[553:dropbear]x15: 00122f1e6aa56f0c x14: 0000000000000000 
+[  344.914382]  (0)[553:dropbear]x13: 0000000000000009 x12: 0000000000000000 
+[  344.914435]  (0)[553:dropbear]x11: 0000007fb2aebfd0 x10: 0000000000000039 
+[  344.914487]  (0)[553:dropbear]x9 : 0000000000000000 x8 : 0000000000000119 
+[  344.914539]  (0)[553:dropbear]x7 : 0000000000000007 x6 : 0000000000000006 
+[  344.914592]  (0)[553:dropbear]x5 : 0000007fb2a4bb30 x4 : 0000000000001000 
+[  344.914645]  (0)[553:dropbear]x3 : 0000007ff50fd878 x2 : 0000007fb2a4bb30 
+[  344.914698]  (0)[553:dropbear]x1 : 0000007fb2aebec8 x0 : 0000000000000006 
+[  344.914754]  (0)[553:dropbear]
+[  344.919016]  (0)[62:cfinteractive][name:mt_cpufreq&][Power/cpufreq] @_cpufreq_set_locked(), MT_CPU_DVFS_LL:(15,0): freq=897000(897000), volt =92000(92000), on=1, cur=221000, cci(169000,533000)
+[  345.118722]  (0)[62:cfinteractive][name:mt_cpufreq&][Power/cpufreq] @_cpufreq_set_locked(), MT_CPU_DVFS_LL:(15,0): freq=221000(221000), volt =78000(78000), on=1, cur=1287000, cci(858000,169000)
+[  345.202197]  (0)[557:dropbear]dropbear[557]: syscall 281
+[  345.202268]  (0)[557:dropbear]Code: f00002a1 d2820004 913b2021 d4000001 (3100981f) 
+[  345.202321]  (0)[557:dropbear]CPU: 0 PID: 557 Comm: dropbear Tainted: G        W      3.18.22+ #1
+[  345.202356]  (0)[557:dropbear]Hardware name: MT6797M (DT)
+[  345.202398]  (0)[557:dropbear]task: ffffffc0bca39000 ti: ffffffc0f9b1c000 task.ti: ffffffc0f9b1c000
+[  345.202437]  (0)[557:dropbear]PC is at 0x7fb2a94a68
+[  345.202472]  (0)[557:dropbear]LR is at 0x7fb2b2f3a0
+[  345.202511]  (0)[557:dropbear]pc : [<0000007fb2a94a68>] lr : [<0000007fb2b2f3a0>] pstate: 00000000
+[  345.202544]  (0)[557:dropbear]sp : 0000007ff50fd3c0
+[  345.202571]  (0)[557:dropbear]x29: 0000007ff50fd3c0 x28: 0000000000000000 
+[  345.202631]  (0)[557:dropbear]x27: 0000007ff50fd498 x26: 0000007ff50fd688 
+[  345.202686]  (0)[557:dropbear]x25: 0000000000000007 x24: 0000007ff50fd848 
+[  345.202740]  (0)[557:dropbear]x23: 0000007ff50fd510 x22: 0000000000000007 
+[  345.202793]  (0)[557:dropbear]x21: 0000007ff50fd498 x20: 0000007ff50fd778 
+[  345.202847]  (0)[557:dropbear]x19: 0000007fb2a4bb30 x18: 0000000000000005 
+[  345.202899]  (0)[557:dropbear]x17: 0000007fb2a94a38 x16: 0000007fb2b6ec40 
+[  345.202953]  (0)[557:dropbear]x15: 0023634fac82740f x14: 0000000000000000 
+[  345.203005]  (0)[557:dropbear]x13: 0000000000000009 x12: 0000000000000000 
+[  345.203058]  (0)[557:dropbear]x11: 0000007fb2aebfd0 x10: 0000000000000039 
+[  345.203111]  (0)[557:dropbear]x9 : 0000000000000000 x8 : 0000000000000119 
+[  345.203163]  (0)[557:dropbear]x7 : 0000000000000007 x6 : 0000000000000006 
+[  345.203215]  (0)[557:dropbear]x5 : 0000007fb2a4bb30 x4 : 0000000000001000 
+[  345.203268]  (0)[557:dropbear]x3 : 0000007ff50fd878 x2 : 0000007fb2a4bb30 
+[  345.203321]  (0)[557:dropbear]x1 : 0000007fb2aebec8 x0 : 0000000000000006 
+[  345.203375]  (0)[557:dropbear]
+[  345.219065]  (0)[62:cfinteractive][name:mt_cpufreq&][Power/cpufreq] @_cpufreq_set_locked(), MT_CPU_DVFS_LL:(15,0): freq=897000(897000), volt =92000(92000), on=1, cur=221000, cci(169000,533000)

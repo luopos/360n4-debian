@@ -1,0 +1,38 @@
+# /etc/inittab: 360 N4 Debian 12 (SysV init).
+#
+# This MT6797 kernel has neither devtmpfs nor virtual terminals (there is no
+# /dev/tty1 and no VGA/fbcon console), so the stock tty1..tty6 gettys are
+# replaced by a single getty on the USB ACM gadget serial port.  The initramfs
+# keeps a rescue shell in the same console if Debian handoff validation fails.
+
+# The default runlevel.
+id:2:initdefault:
+
+# Boot-time system configuration/initialization script.
+si::sysinit:/etc/init.d/rcS
+
+# What to do in single-user mode.
+~~:S:wait:/sbin/sulogin --force
+
+# /etc/init.d executes the S and K scripts upon change of runlevel.
+l0:0:wait:/etc/init.d/rc 0
+l1:1:wait:/etc/init.d/rc 1
+l2:2:wait:/etc/init.d/rc 2
+l3:3:wait:/etc/init.d/rc 3
+l4:4:wait:/etc/init.d/rc 4
+l5:5:wait:/etc/init.d/rc 5
+l6:6:wait:/etc/init.d/rc 6
+z6:6:respawn:/sbin/sulogin --force
+
+# What to do when CTRL-ALT-DEL is pressed.
+ca:12345:ctrlaltdel:/sbin/shutdown -t1 -a -r now
+
+# Power failure handling (kept from the Debian default inittab).
+pf::powerwait:/etc/init.d/powerfail start
+pn::powerfailnow:/etc/init.d/powerfail now
+po::powerokwait:/etc/init.d/powerfail stop
+
+# Single USB ACM console (0E8D:2007, /dev/ttyGS0).  The initramfs handoff
+# already configures the ACM gadget before starting Debian; getty owns the
+# interactive console.  SSH root login remains key-only (sshd_config.d).
+GS0:2345:respawn:/sbin/agetty --noclear --autologin root -8 -L ttyGS0 linux

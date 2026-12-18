@@ -1,0 +1,133 @@
+#!/bin/sh
+# 360 N4 / QK1503_A01 / MT6797: stock kernel, proven single ACM, guarded Debian 12 handoff.
+export PATH=/sbin:/bin:/usr/sbin:/usr/bin
+
+say() {
+    [ -n "$CONSOLE" ] && [ -e "$CONSOLE" ] && echo "$*" > "$CONSOLE" 2>/dev/null
+}
+hold() {
+    say "RESCUE: $*"
+    if [ "$ACM_READY" = 1 ] && [ -c /dev/ttyGS0 ]; then
+        exec /bin/sh -i </dev/ttyGS0 >/dev/ttyGS0 2>&1
+    fi
+    say "No usable ACM console; PID1 held in initramfs"
+    while true; do sleep 3600; done
+}
+
+# Fixed handoff target: Debian 12 on the userdata partition at /debian.
+ROOTNAME=debian
+
+mount -t proc proc /proc 2>/dev/null || true
+mount -t sysfs sysfs /sys 2>/dev/null || true
+if ! mount -t devtmpfs devtmpfs /dev 2>/dev/null; then
+    mount -t tmpfs tmpfs /dev 2>/dev/null || hold "cannot mount /dev"
+fi
+mkdir -p /dev/pts /dev/shm /run /tmp /mnt/newroot
+# Character-device test, not existence test: a stray `2>/dev/null` on a fresh
+# tmpfs creates /dev/null as a *regular file*, and `[ -e ]` would then skip the
+# mknod and leave /dev/null broken for the whole boot.
+for spec in console:5:1 null:1:3 tty:5:0 zero:1:5 random:1:8 urandom:1:9; do
+    n=${spec%%:*}; r=${spec#*:}; mj=${r%%:*}; mn=${r#*:}
+    [ -c "/dev/$n" ] && continue
+    rm -f "/dev/$n"
+    mknod "/dev/$n" c "$mj" "$mn"
+done
+chmod 666 /dev/null /dev/zero /dev/tty /dev/random /dev/urandom 2>/dev/null
+chmod 600 /dev/console 2>/dev/null
+mount -t devpts devpts /dev/pts 2>/dev/null || true
+mount -t tmpfs tmpfs /dev/shm 2>/dev/null || true
+mount -t tmpfs tmpfs /run 2>/dev/null || true
+mdev -s 2>/dev/null || true
+
+# Exact sequence copied from the device's stock init.mt6797.usb.rc.
+A=/sys/class/android_usb/android0
+i=0
+while [ "$i" -lt 15 ] && [ ! -d "$A" ]; do sleep 1; i=$((i+1)); done
+if [ -d "$A" ] && [ -e "$A/f_acm/instances" ]; then
+    echo 0 > "$A/enable" 2>/dev/null
+    echo 0E8D > "$A/idVendor" 2>/dev/null
+    echo 2007 > "$A/idProduct" 2>/dev/null
+    echo 1 > "$A/f_acm/instances" 2>/dev/null
+    echo acm > "$A/functions" 2>/dev/null
+    echo 02 > "$A/bDeviceClass" 2>/dev/null
+    echo 1 > "$A/enable" 2>/dev/null
+fi
+
+ACM_READY=0
+i=0
+while [ "$i" -lt 30 ]; do
+    mdev -s 2>/dev/null || true
+    if [ -c /dev/ttyGS0 ]; then ACM_READY=1; break; fi
+    sleep 1
+    i=$((i+1))
+done
+CONSOLE=/dev/ttyGS0
+[ "$ACM_READY" = 1 ] || CONSOLE=/dev/console
+
+# Required applets must be available before attempting any storage operations.
+[ -x /bin/busybox ] || { say "initramfs BusyBox missing; cannot run recovery shell"; while true; do sleep 3600; done; }
+/bin/busybox --list 2>/dev/null | /bin/busybox grep -qx mount || hold "mount applet missing"
+/bin/busybox --list 2>/dev/null | /bin/busybox grep -qx mknod || hold "mknod applet missing"
+/bin/busybox --list 2>/dev/null | /bin/busybox grep -qx switch_root || hold "switch_root applet missing"
+
+# The measured userdata partition is mmcblk0p32. Read its actual device number from sysfs.
+PART=mmcblk0p32
+PARTDIR=/sys/class/block/$PART
+[ -r "$PARTDIR/partition" ] || hold "userdata partition is not present"
+[ "$(cat "$PARTDIR/partition" 2>/dev/null)" = 32 ] || hold "userdata partition number mismatch"
+[ -r "$PARTDIR/dev" ] || hold "userdata device number unavailable"
+DEVNUM=$(cat "$PARTDIR/dev" 2>/dev/null)
+case "$DEVNUM" in
+    ''|*[!0-9:]*|:*|*:|*:*:*) hold "invalid userdata device number" ;;
+esac
+[ -e "/sys/dev/block/$DEVNUM" ] || hold "userdata sysfs device link missing"
+MAJOR=${DEVNUM%%:*}
+MINOR=${DEVNUM#*:}
+
+# Use the kernel-created block node when available; otherwise create a private node.
+U=/dev/block/$PART
+if [ ! -b "$U" ]; then
+    U=/dev/n4-userdata
+    [ ! -e "$U" ] || hold "unexpected userdata node already exists"
+    mknod "$U" b "$MAJOR" "$MINOR" 2>/dev/null || hold "cannot create userdata block node"
+fi
+[ -b "$U" ] || hold "userdata block node invalid"
+say "userdata $PART device=$DEVNUM; mounting read-only for verification"
+mount -t ext4 -o ro,noload "$U" /mnt/newroot 2>/dev/null || hold "userdata read-only mount failed"
+
+# Verify the selected root tree before any write is allowed on userdata.
+ROOT=/mnt/newroot/$ROOTNAME
+say "selected root: /$ROOTNAME"
+[ -d "$ROOT" ] || hold "userdata/debian directory missing"
+[ -f "$ROOT/sbin/init" ] || hold "Debian sysvinit /sbin/init missing"
+[ -e "$ROOT/lib/ld-linux-aarch64.so.1" ] || hold "Debian glibc loader missing"
+[ -d "$ROOT/etc/init.d" ] || hold "Debian /etc/init.d missing"
+[ -x "$ROOT/sbin/init" ] || hold "Debian /sbin/init not executable"
+# Debian's /etc/init.d/rcS is an absolute symlink to /lib/init/rcS.  While
+# the root is still mounted at /mnt/newroot, following it lands in the
+# initramfs (where /lib/init/rcS does not exist), so resolve the target
+# inside $ROOT explicitly instead of testing the symlink itself.
+if [ -L "$ROOT/etc/init.d/rcS" ]; then
+    RCS_TARGET=$(readlink "$ROOT/etc/init.d/rcS" 2>/dev/null)
+    case "$RCS_TARGET" in
+        /*) [ -x "$ROOT$RCS_TARGET" ] || hold "Debian sysv-rc target $RCS_TARGET missing" ;;
+        *)  [ -x "$ROOT/etc/init.d/$RCS_TARGET" ] || hold "Debian sysv-rc rcS target missing" ;;
+    esac
+else
+    [ -x "$ROOT/etc/init.d/rcS" ] || hold "Debian sysv-rc /etc/init.d/rcS missing"
+fi
+
+# Enable journaling/writes only after confirming the expected tree on userdata.
+mount -o remount,rw,noatime,norecovery /mnt/newroot 2>/dev/null || mount -o remount,rw,noatime /mnt/newroot 2>/dev/null || hold "userdata rw remount failed"
+mkdir -p "$ROOT/dev" "$ROOT/proc" "$ROOT/sys" "$ROOT/run" "$ROOT/dev/pts" "$ROOT/dev/shm"
+mount -o bind "$ROOT" "$ROOT" 2>/dev/null || hold "cannot bind selected root"
+mount -o bind /dev "$ROOT/dev" 2>/dev/null || hold "cannot bind /dev"
+mount -o bind /proc "$ROOT/proc" 2>/dev/null || hold "cannot bind /proc"
+mount -o bind /sys "$ROOT/sys" 2>/dev/null || hold "cannot bind /sys"
+mount -t devpts devpts "$ROOT/dev/pts" 2>/dev/null || true
+mount -t tmpfs tmpfs "$ROOT/dev/shm" 2>/dev/null || true
+mount -t tmpfs tmpfs "$ROOT/run" 2>/dev/null || true
+
+say "Handing off to Debian at /$ROOTNAME"
+exec switch_root -c "$CONSOLE" "$ROOT" /sbin/init
+hold "switch_root returned"

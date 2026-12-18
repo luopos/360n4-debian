@@ -1,0 +1,8 @@
+# 360 N4 (MT6797M) Debian 12 root layout.  Initramfs hands off with the
+# userdata filesystem mounted as /; checkroot uses pass=0, so it will not run
+# fsck on the already-mounted root.  mountall's later / entry is a no-op.
+# /system contains read-only vendor firmware needed by MTK WMT/WLAN bring-up.
+#
+# <file system>     <mount point>  <type>  <options>                <dump> <pass>
+/dev/mmcblk0p32     /              ext4    rw,noatime,norecovery    0      0
+/dev/mmcblk0p30     /system        ext4    ro,noatime,norecovery    0      0

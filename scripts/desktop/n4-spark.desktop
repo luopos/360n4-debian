@@ -1,0 +1,11 @@
+[Desktop Entry]
+Type=Application
+Name=星火商店
+Name[en_US]=Spark Store
+Comment=打开星火商店
+Exec=/usr/local/bin/spark-store --disable-gpu %U
+Icon=/root/desktop/icons/n4-spark.png
+Terminal=false
+Categories=System;PackageManager;
+StartupNotify=true
+MimeType=x-scheme-handler/spk;x-scheme-handler/apt;

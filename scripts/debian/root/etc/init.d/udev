@@ -1,0 +1,68 @@
+#!/bin/sh
+### BEGIN INIT INFO
+# Provides:          udev
+# Required-Start:    mountkernfs
+# Required-Stop:     umountroot
+# Default-Start:     S
+# Default-Stop:      0 6
+# Short-Description: Populate /dev with BusyBox mdev (no devtmpfs on MT6797M)
+# Description:       The 3.18 vendor kernel has no CONFIG_DEVTMPFS.  Debian's
+#                    stock udev refuses to start without it, which would leave
+#                    /dev as the bare initramfs tmpfs (no /dev/fb0, no input
+#                    events, no ttyGS0).  mdev -s scans sysfs and creates the
+#                    nodes for every device the kernel exposes.
+### END INIT INFO
+
+PATH=/sbin:/bin:/usr/sbin:/usr/bin
+export PATH
+
+# A plain `[ -e /dev/null ]` is not enough: an early `2>/dev/null` redirection
+# in a script that ran before this one turns /dev/null into a *regular file*,
+# and mdev's mknod then fails with EEXIST, leaving a broken /dev/null for the
+# rest of the boot.  Check the node type and recreate anything that is wrong.
+fixnode() {
+    name=$1; mode=$2; maj=$3; min=$4
+    if [ -c "/dev/$name" ]; then
+        # mdev -s recreates/resets nodes with mode 0660 on every scan, which
+        # locks non-root accounts (n4, _apt) out of /dev/null.  Fix the mode
+        # on every boot, not only when the node had to be created.
+        chmod "$mode" "/dev/$name" 2>/dev/null
+        return 0
+    fi
+    rm -f "/dev/$name"
+    mknod -m "$mode" "/dev/$name" c "$maj" "$min"
+}
+
+case "$1" in
+    start)
+        mkdir -p /dev/pts /dev/shm /run /run/lock /tmp 2>/dev/null
+        fixnode null    666 1 3
+        fixnode zero    666 1 5
+        fixnode full    666 1 7
+        fixnode random  666 1 8
+        fixnode urandom 666 1 9
+        fixnode tty     666 5 0
+        fixnode console 600 5 1
+        fixnode ptmx    666 5 2
+        ln -sf /proc/self/fd /dev/fd 2>/dev/null
+        ln -sf fd/0 /dev/stdin 2>/dev/null
+        ln -sf fd/1 /dev/stdout 2>/dev/null
+        ln -sf fd/2 /dev/stderr 2>/dev/null
+        mountpoint -q /dev/pts || mount -t devpts devpts /dev/pts -o gid=5,mode=620 2>/dev/null
+        mountpoint -q /dev/shm || mount -t tmpfs tmpfs /dev/shm -o mode=1777,nosuid,nodev 2>/dev/null
+        chmod 1777 /dev/shm /tmp 2>/dev/null
+        /bin/busybox mdev -s 2>/dev/null
+        # mdev recreated the nodes above; re-apply the modes it reset.
+        for n in null zero full random urandom tty ptmx; do
+            chmod 666 "/dev/$n" 2>/dev/null
+        done
+        chmod 600 /dev/console 2>/dev/null
+        ;;
+    stop|restart|reload|force-reload|status)
+        ;;
+    *)
+        echo "Usage: /etc/init.d/udev {start|stop}" >&2
+        exit 3
+        ;;
+esac
+exit 0

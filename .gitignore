@@ -1,0 +1,6 @@
+# Local build products and device-specific material
+/build-debian-stage.tar.gz
+/build-debian/
+*.local
+__pycache__/
+*.pyc

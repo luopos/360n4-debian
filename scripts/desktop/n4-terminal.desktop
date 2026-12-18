@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Name=终端
+Name[en]=Terminal
+Comment=打开 QTerminal 终端
+Exec=qterminal
+Icon=/root/desktop/icons/n4-terminal.svg
+Terminal=false
+Categories=System;TerminalEmulator;

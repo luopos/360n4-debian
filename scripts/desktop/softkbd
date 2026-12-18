@@ -1,0 +1,66 @@
+#!/bin/sh
+# Toggle the on-screen matchbox-keyboard on the landscape LXQt desktop.
+PATH=/usr/sbin:/usr/bin:/sbin:/bin:/usr/local/sbin:/usr/local/bin
+export PATH
+export DISPLAY=:0
+export LANG=zh_CN.UTF-8
+export LC_ALL=zh_CN.UTF-8
+LOG=/root/logs/desktop.log
+
+if [ -f /tmp/softkbd.pid ]; then
+    kill -0 "$(cat /tmp/softkbd.pid)" 2>/dev/null && { kill "$(cat /tmp/softkbd.pid)" 2>/dev/null; rm -f /tmp/softkbd.pid; echo "$(date '+%Y-%m-%d %H:%M:%S') softkbd: hidden" >> "$LOG"; exit 0; }
+    rm -f /tmp/softkbd.pid
+fi
+
+matchbox-keyboard -o landscape >/dev/null 2>&1 &
+echo $! > /tmp/softkbd.pid
+sleep 1.2
+
+# matchbox-keyboard is single-instance: if one was already up (e.g. started by
+# lxqt-session autostart or a stale pid file), record the real pid so the next
+# tap still toggles it off.
+kbpid=$(pgrep -f 'matchbox-keyboard' 2>/dev/null | head -n 1)
+if [ -n "$kbpid" ]; then
+    echo "$kbpid" > /tmp/softkbd.pid
+fi
+
+# find panel height so the keyboard can sit just above it
+panel_h=180
+screen_h=1080
+geom=$(xdotool getdisplaygeometry 2>/dev/null)
+if [ -n "$geom" ]; then
+    screen_h=$(echo "$geom" | awk '{print $2}')
+fi
+for w in $(xdotool search --class lxqt-panel 2>/dev/null); do
+    ph=$(xdotool getwindowgeometry --shell "$w" 2>/dev/null | awk -F= '/^HEIGHT=/{print $2}')
+    [ -n "$ph" ] && panel_h=$ph
+done
+
+kb_h=360
+for w in $(xdotool search --onlyvisible --name '^Keyboard$' 2>/dev/null); do
+    g=$(xdotool getwindowgeometry --shell "$w" 2>/dev/null)
+    h=$(echo "$g" | awk -F= '/^HEIGHT=/{print $2}')
+    yv=$(echo "$g" | awk -F= '/^Y=/{print $2}')
+    xv=$(echo "$g" | awk -F= '/^X=/{print $2}')
+    [ -n "$h" ] && kb_h=$h
+    # xdotool moves the WM frame, getwindowgeometry reports the client: the
+    # Openbox titlebar (frame top, 28px) sits above the client, so subtract it
+    # or the last key row would be hidden under the panel.
+    top=0
+    fe=$(xprop -id "$w" _NET_FRAME_EXTENTS 2>/dev/null | sed -n 's/.*= //p')
+    if [ -n "$fe" ]; then
+        t=$(echo "$fe" | awk -F, '{gsub(/ /,"",$3); print $3}')
+        case "$t" in ''|*[!0-9]*) ;; *) top=$t ;; esac
+    fi
+    y=$((screen_h - panel_h - top - kb_h))
+    [ "$y" -lt 0 ] && y=0
+    target_y=$((y + top))
+    # move only when Openbox placed it elsewhere; moving a window to the same
+    # spot again would still trigger a ConfigureNotify redraw (flicker).
+    if [ "$yv" != "$target_y" ] || [ "$xv" != "1" ]; then
+        xdotool windowmove "$w" 0 "$y" 2>/dev/null
+    fi
+done
+
+echo "$(date '+%Y-%m-%d %H:%M:%S') softkbd: shown h=$kb_h panel_h=$panel_h" >> "$LOG"
+exit 0

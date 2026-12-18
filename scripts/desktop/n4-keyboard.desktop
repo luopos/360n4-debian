@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Name=键盘
+Name[en]=Keyboard
+Comment=显示或隐藏屏幕软键盘
+Exec=/root/desktop/softkbd
+Icon=/root/desktop/icons/n4-keyboard.svg
+Terminal=false
+Categories=Utility;
