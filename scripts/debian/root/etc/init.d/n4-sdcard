@@ -3,7 +3,7 @@
 # Provides:          n4-sdcard
 # Required-Start:    $local_fs
 # Required-Stop:     $local_fs
-# Should-Start:      udev n6pro-boot
+# Should-Start:      udev n4-boot
 # Should-Stop:
 # Default-Start:     2 3 4 5
 # Default-Stop:      0 1 6

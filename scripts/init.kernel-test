@@ -1,0 +1,126 @@
+#!/bin/sh
+# Minimal MT6797M 6.18 kernel test init; never writes userdata.
+export PATH=/sbin:/bin:/usr/sbin:/usr/bin
+
+CANDIDATES="/dev/ttyGS0 /dev/ttyACM0 /dev/ttyS0 /dev/console /dev/tty0"
+CONSOLE=
+say() {
+    for c in $CANDIDATES; do
+        [ -c "$c" ] && echo "$*" > "$c" 2>/dev/null
+    done
+}
+
+mount -t proc proc /proc 2>/dev/null || true
+mount -t sysfs sysfs /sys 2>/dev/null || true
+if ! mount -t devtmpfs devtmpfs /dev 2>/dev/null; then
+    mount -t tmpfs tmpfs /dev 2>/dev/null || true
+fi
+mkdir -p /dev/pts /dev/shm /run /tmp /mnt
+for spec in console:5:1 null:1:3 tty:5:0 zero:1:5 random:1:8 urandom:1:9; do
+    n=${spec%%:*}; r=${spec#*:}; mj=${r%%:*}; mn=${r#*:}
+    [ -c "/dev/$n" ] && continue
+    rm -f "/dev/$n"
+    mknod "/dev/$n" c "$mj" "$mn" 2>/dev/null || true
+done
+chmod 666 /dev/null /dev/zero /dev/tty /dev/random /dev/urandom 2>/dev/null || true
+chmod 600 /dev/console 2>/dev/null || true
+mount -t devpts devpts /dev/pts 2>/dev/null || true
+mount -t tmpfs tmpfs /dev/shm 2>/dev/null || true
+mount -t tmpfs tmpfs /run 2>/dev/null || true
+mount -t tmpfs tmpfs /tmp 2>/dev/null || true
+mdev -s 2>/dev/null || true
+
+say "=== 360 N4 kernel test init ==="
+say "Kernel: $(uname -a 2>&1)"
+say "Cmdline: $(cat /proc/cmdline 2>&1)"
+
+mkdir -p /sys/kernel/config 2>/dev/null || true
+if [ -d /sys/kernel/config ] && mount -t configfs none /sys/kernel/config 2>/dev/null; then
+    G=/sys/kernel/config/usb_gadget/n4
+    if mkdir -p "$G" "$G/strings/0x409" "$G/configs/c.1/strings/0x409" "$G/functions/acm.usb0" 2>/dev/null; then
+        echo 0x0e8d > "$G/idVendor" 2>/dev/null || true
+        echo 0x2007 > "$G/idProduct" 2>/dev/null || true
+        echo N4-6.18 > "$G/strings/0x409/serialnumber" 2>/dev/null || true
+        echo 360 > "$G/strings/0x409/manufacturer" 2>/dev/null || true
+        echo MT6797M-kernel-test > "$G/strings/0x409/product" 2>/dev/null || true
+        echo ACM > "$G/configs/c.1/strings/0x409/configuration" 2>/dev/null || true
+        echo 0x80 > "$G/configs/c.1/bmAttributes" 2>/dev/null || true
+        echo 250 > "$G/configs/c.1/MaxPower" 2>/dev/null || true
+        if [ ! -e "$G/configs/c.1/acm.usb0" ]; then
+            ln -s "$G/functions/acm.usb0" "$G/configs/c.1/acm.usb0" 2>/dev/null || true
+        fi
+        UDC_NAME=
+        for u in /sys/class/udc/*; do
+            [ -d "$u" ] || continue
+            UDC_NAME=${u##*/}
+            break
+        done
+        if [ -n "$UDC_NAME" ]; then
+            echo "$UDC_NAME" > "$G/UDC" 2>/dev/null || say "configfs: failed to bind UDC $UDC_NAME"
+        else
+            say "configfs: no UDC found"
+        fi
+    else
+        say "configfs: gadget directories unavailable"
+    fi
+else
+    say "configfs: mount point or configfs unavailable"
+fi
+
+# Refresh mdev, wait for ACM, then broadcast the banner to all candidates.
+mdev -s 2>/dev/null || true
+i=0
+while [ "$i" -lt 15 ] && [ ! -c /dev/ttyGS0 ]; do
+    mdev -s 2>/dev/null || true
+    sleep 1
+    i=$((i+1))
+done
+if [ ! -c /dev/ttyGS0 ]; then
+    modprobe g_serial 2>/dev/null || true
+    mdev -s 2>/dev/null || true
+    i=0
+    while [ "$i" -lt 3 ] && [ ! -c /dev/ttyGS0 ]; do sleep 1; i=$((i+1)); done
+fi
+say "=== 360 N4 kernel test init ==="
+say "Kernel: $(uname -a 2>&1)"
+say "Cmdline: $(cat /proc/cmdline 2>&1)"
+
+# Report the chosen console to every present serial/console candidate.
+for c in /dev/ttyGS0 /dev/console /dev/tty0; do
+    if [ -c "$c" ]; then CONSOLE=$c; break; fi
+done
+# Accept other serial nodes if none of the preferred console nodes exists.
+if [ -z "$CONSOLE" ]; then
+    for c in /dev/ttyACM0 /dev/ttyS0; do
+        if [ -c "$c" ]; then CONSOLE=$c; break; fi
+    done
+fi
+say "UDCs: $(ls /sys/class/udc 2>&1)"
+say "UDC states:"
+for u in /sys/class/udc/*; do
+    [ -d "$u" ] || continue
+    say "${u##*/}: $(cat "$u/state" 2>&1)"
+done
+say "MMC devices: $(ls /dev/mmcblk* 2>&1)"
+say "Partitions: $(cat /proc/partitions 2>&1)"
+say "IOMEM (first 20): $(cat /proc/iomem 2>&1 | head -20)"
+if dmesg >/dev/null 2>&1; then say "dmesg (last 50): $(dmesg 2>&1 | tail -50)"; else say "dmesg: not readable"; fi
+say "Network interfaces: $(ls /sys/class/net 2>&1)"
+
+if [ -b /dev/mmcblk0p32 ]; then
+    if mount -t ext4 -o ro,noload /dev/mmcblk0p32 /mnt 2>/dev/null; then
+        say "Read-only userdata listing: $(ls /mnt 2>&1)"
+        umount /mnt 2>/dev/null || say "warning: could not unmount read-only /mnt"
+    else
+        say "Read-only ext4 mount of mmcblk0p32 failed"
+    fi
+else
+    say "No /dev/mmcblk0p32; userdata not mounted"
+fi
+
+if [ -n "$CONSOLE" ]; then
+    say "Console selected: $CONSOLE; starting interactive shell"
+    exec setsid sh -i <"$CONSOLE" >"$CONSOLE" 2>&1
+fi
+say "no console"
+while true; do sleep 3600; done

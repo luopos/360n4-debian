@@ -2,7 +2,7 @@
 
 把 **360 N4 全网通版（1503-A01 / QK1503_A01，联发科 MT6797M）** 改造成一台可日常使用的 Linux 手机：
 
-- 保留原厂 **Linux 3.18.22+ aarch64 内核**，不重编内核；
+- 当前稳定运行在原厂 **Linux 3.18.22+ aarch64 内核**；内核升级到 6.x 正在进行硬件适配，尚未刷入设备；
 - 用户空间为 **Debian 12（bookworm）arm64**，位于 userdata 分区 `/debian`，使用 SysV init（无 systemd）；
 - 保留原厂 MTK WLAN 驱动，由用户态 `wmt_resp` + `wpa_supplicant` 拉起原生 Wi-Fi；
 - 开机显示 framebuffer 状态屏（IP / SSH / 负载 / 温度 / 电量百分比、电压与充电状态），支持触摸 Wi-Fi 设置；
@@ -36,13 +36,14 @@
 | SoC | 联发科 MT6797M（Helio X20，2×A72 + 8×A53，Mali-T880 MP4） |
 | 内存 / 存储 | 4 GB / 32 GB eMMC |
 | 原系统 | 360 OS 3.0 / Android 6.0 |
-| 内核 | 原厂 Linux 3.18.22+ aarch64（不重编） |
+| 当前内核 | 原厂 Linux 3.18.22+ aarch64（稳定运行） |
+| 升级目标 | MT6797 6.x（基于现有 6.18.51 移植树，板级适配中；已完成离线 Image.gz/DTB 构建，尚未刷入） |
 | 用户空间 | Debian 12 bookworm arm64，`/debian` |
 | 分区 | boot `mmcblk0p25`，recovery `p1`，lk/lk2 `p23/p24`，logo `p26`，nvram `p19`，system `p30`，userdata `p32` |
 | 网络 | wlan0（MTK WLAN）+ USB RNDIS `192.168.42.1/24` |
 | 串口控制台 | USB ACM `0E8D:2007`，`/dev/ttyGS0`，115200 |
 
-> **为什么保留原厂内核**：MT6797 的主线 Linux 支持尚不完整（MMC/PMIC/DSI/ConSys 等缺失），而原厂 3.18 内核已内建 WMT/STP/WLAN 全栈驱动，只缺用户态生命周期衔接。
+> **为什么当前仍使用原厂内核**：N4 的 3.18 内核已经真机验证了 eMMC、TF 卡、WMT/WLAN、USB ACM/RNDIS、framebuffer 和电源管理。MT6797 的现代 6.x 移植已有 SoC 级代码，但 360 N4 尚缺经过验证的板级设备树和显示/电源/无线整合；在新内核完成这些适配前，不能把 X20-96 开发板 DTB 直接刷入 N4。详见 [`docs/内核升级方案.md`](docs/内核升级方案.md)。
 
 ## 启动链与关键设计
 
@@ -251,7 +252,7 @@ scripts/debian/prune-device.sh
 
 ```sh
 cat /etc/os-release
-uname -r                  # 应为 3.18.22+
+uname -r                  # 当前稳定镜像应为 3.18.22+；6.x 候选内核完成 N4 适配后再单独验证
 cat /root/logs/boot.log
 cat /root/logs/wifi.log
 ls -l /etc/ssh/ssh_host_*_key
@@ -271,15 +272,22 @@ cat /etc/machine-id
 ├─ README.md
 ├─ AI刷机提示词.md
 ├─ docs/问题与解决方案.md
+├─ docs/内核升级方案.md           ← 6.18 升级进度、产物哈希与刷写边界
+├─ docs/内核测试initramfs.md
 ├─ boot/
 │  ├─ handoff-boot.img            ← Debian handoff boot（原厂 kernel + 最小 initramfs）
-│  └─ handoff-ramdisk.cpio.gz
+│  ├─ handoff-ramdisk.cpio.gz
+│  └─ kernel-test-ramdisk.cpio.gz ← 6.18 只读测试 initramfs（未刷入）
 ├─ firmware/
 │  ├─ stock-boot.img              ← 原厂 boot 备份（回退用）
 │  └─ stock-partitions-SHA256SUMS.txt
+├─ kernel/                        ← 6.18.51 N4 候选 DTS/DTB/配置（离线，未刷入）
+│  ├─ mt6797-n4-1503a01.dts / .dtb
+│  └─ n4-6.18.51.config
 ├─ rootfs/initramfs-base-aarch64.tar.gz   ← initramfs 最小 BusyBox/musl 基础包
 ├─ scripts/
 │  ├─ init                        ← initramfs PID 1（Debian handoff 校验）
+│  ├─ init.kernel-test            ← 6.18 测试 initramfs 的只读 PID 1
 │  ├─ mkboot.py / mkinitramfs.py
 │  ├─ acm.py / acm_push.py / ser.py / dev.py / push_files.py
 │  ├─ wmt_resp.c / wmt_resp       ← MTK WMT/WLAN 用户态应答端

@@ -1,0 +1,389 @@
+// SPDX-License-Identifier: GPL-2.0-only
+/*
+ * 360 N4 (1503-A01 / QK1503_A01) board description.
+ *
+ * MT6797M (Helio X20), 4 GB RAM.  Values are taken from the stock N4
+ * device tree (MTK 3.18 bindings, decompiled from the stock boot image)
+ * and the mainline MT6797 SoC description in mt6797.dtsi.
+ */
+
+/dts-v1/;
+
+#include <dt-bindings/gpio/gpio.h>
+#include <dt-bindings/pinctrl/mt65xx.h>
+#include <dt-bindings/phy/phy.h>
+#include "mt6797.dtsi"
+
+/ {
+	model = "360 N4 (1503-A01)";
+	compatible = "qiku,n4-1503a01", "mediatek,mt6797";
+
+	aliases {
+		serial0 = &uart0;
+		mmc0 = &mmc0;
+		mmc1 = &mmc1;
+	};
+
+	chosen {
+		stdout-path = "serial0:921600n8";
+		bootargs = "console=ttyMT0,921600n8 console=tty0";
+	};
+
+	/*
+	 * Real N4 DRAM map (nine System RAM ranges, 0x40000000..0x13fffffff).
+	 * The stock memory node is patched by MTK LK at boot; these ranges are
+	 * the ones reported by /proc/iomem on the device.
+	 */
+	memory@40000000 {
+		device_type = "memory";
+		reg = <0 0x40000000 0 0x04600000>,
+		      <0 0x44670000 0 0x49990000>,
+		      <0 0x8e600000 0 0x00a00000>,
+		      <0 0x90000000 0 0x1c3c0000>,
+		      <0 0xb0000000 0 0x04000000>,
+		      <0 0xbb000000 0 0x01000000>,
+		      <0 0xbcc00000 0 0x013e0000>,
+		      <0 0xbdff6000 0 0x0000a000>,
+		      <0 0xc0000000 0 0x80000000>;
+	};
+
+	/*
+	 * eMMC VCCQ is the shared VIO18 rail: fixed 1.8 V and regulator-boot-on
+	 * in the stock PMIC setup.  The mainline MT6351 regulator driver does
+	 * not expose VIO18, so describe it as a fixed always-on supply.
+	 */
+	reg_vio18: regulator-vio18 {
+		compatible = "regulator-fixed";
+		regulator-name = "vio18";
+		regulator-min-microvolt = <1800000>;
+		regulator-max-microvolt = <1800000>;
+		regulator-always-on;
+		regulator-boot-on;
+	};
+};
+
+/* USB2 peripheral (MTU3) for ACM console; PHY/controller nodes mirrored from
+ * the validated MT6797 X20-96 description (SoC-level blocks). */
+&{/} {
+	usb2_phy: t-phy@11290000 {
+		compatible = "mediatek,mt6797-tphy",
+			     "mediatek,generic-tphy-v1";
+		reg = <0 0x11290000 0 0x800>,
+		      <0 0x11290b00 0 0x104>;
+		#address-cells = <2>;
+		#size-cells = <2>;
+		ranges;
+		va10-supply = <&mt6351_va10>;
+		clocks = <&infrasys CLK_INFRA_SSUSB_REF>,
+			 <&infrasys CLK_INFRA_SSUSB_BUS>,
+			 <&infrasys CLK_INFRA_SSUSB_SYS>;
+		clock-names = "ref", "bus", "sys";
+		mediatek,src-ref-clk-mhz = <26>;
+		mediatek,src-coef = <28>;
+		status = "okay";
+
+		usb2_phy0: usb-phy@11290800 {
+			reg = <0 0x11290800 0 0x100>;
+			clocks = <&clk26m>;
+			clock-names = "ref";
+			#phy-cells = <1>;
+			status = "okay";
+		};
+	};
+
+	usb_device: usb@11271000 {
+		compatible = "mediatek,mt6797-mtu3", "mediatek,mtu3";
+		reg = <0 0x11271000 0 0x3000>,
+		      <0 0x11280700 0 0x100>;
+		reg-names = "mac", "ippc";
+		interrupts = <GIC_SPI 127 IRQ_TYPE_LEVEL_LOW>;
+		interrupt-names = "device";
+		phys = <&usb2_phy0 PHY_TYPE_USB2>;
+		clocks = <&infrasys CLK_INFRA_SSUSB_SYS>,
+			 <&infrasys CLK_INFRA_SSUSB_REF>,
+			 <&infrasys CLK_INFRA_SSUSB_BUS>;
+		clock-names = "sys_ck", "ref_ck", "mcu_ck";
+		assigned-clocks = <&topckgen CLK_TOP_MUX_SSUSB_TOP_SYS>;
+		assigned-clock-parents = <&topckgen CLK_TOP_UNIVPLL3_D2>;
+		vusb33-supply = <&mt6351_vusb33>;
+		dr_mode = "peripheral";
+		maximum-speed = "high-speed";
+		mediatek,u3p-dis-msk = <1>;
+		status = "okay";
+	};
+};
+
+&uart0 {
+	status = "okay";
+	pinctrl-names = "default";
+	pinctrl-0 = <&uart0_pins_a>;
+};
+
+&mmc0 {
+	bus-width = <8>;
+	max-frequency = <200000000>;
+	cap-mmc-highspeed;
+	mmc-ddr-1_8v;
+	mmc-hs200-1_8v;
+	mmc-hs400-1_8v;
+	non-removable;
+	no-sd;
+	no-sdio;
+	vmmc-supply = <&mt6351_vemc>;
+	vqmmc-supply = <&reg_vio18>;
+	pinctrl-names = "default", "state_uhs";
+	pinctrl-0 = <&mmc0_pins_default>;
+	pinctrl-1 = <&mmc0_pins_uhs>;
+	status = "okay";
+};
+
+&mmc1 {
+	bus-width = <4>;
+	max-frequency = <200000000>;
+	cap-sd-highspeed;
+	sd-uhs-sdr12;
+	sd-uhs-sdr25;
+	sd-uhs-sdr50;
+	sd-uhs-sdr104;
+	cd-gpios = <&pio 67 GPIO_ACTIVE_LOW>;
+	no-sdio;
+	no-mmc;
+	disable-wp;
+	vmmc-supply = <&mt6351_vmch>;
+	vqmmc-supply = <&mt6351_vmc>;
+	pinctrl-names = "default", "state_uhs";
+	pinctrl-0 = <&mmc1_pins_default>;
+	pinctrl-1 = <&mmc1_pins_uhs>;
+	status = "okay";
+};
+
+&pmic {
+	regulators {
+		compatible = "mediatek,mt6351-regulator";
+
+		/* eMMC VCC: 3.0-3.3 V, boot-on in stock DTS. */
+		mt6351_vemc: ldo_vemc {
+			regulator-name = "vemc";
+			regulator-min-microvolt = <3000000>;
+			regulator-max-microvolt = <3300000>;
+			regulator-boot-on;
+		};
+
+		/* TF card VCC: 3.0-3.3 V, boot-on in stock DTS. */
+		mt6351_vmch: ldo_vmch {
+			regulator-name = "vmch";
+			regulator-min-microvolt = <3000000>;
+			regulator-max-microvolt = <3300000>;
+			regulator-boot-on;
+		};
+
+		/* TF card VCCQ: 1.2-3.3 V, boot-on in stock DTS. */
+		mt6351_vmc: ldo_vmc {
+			regulator-name = "vmc";
+			regulator-min-microvolt = <1200000>;
+			regulator-max-microvolt = <3300000>;
+			regulator-boot-on;
+		};
+
+		/* USB analog 0.95 V and 3.3 V rails (stock ldo_va10 / ldo_vusb33). */
+		mt6351_va10: ldo_va10 {
+			regulator-name = "va10";
+			regulator-min-microvolt = <950000>;
+			regulator-max-microvolt = <950000>;
+			regulator-boot-on;
+		};
+
+		mt6351_vusb33: ldo_vusb33 {
+			regulator-name = "vusb33";
+			regulator-min-microvolt = <3300000>;
+			regulator-max-microvolt = <3300000>;
+			regulator-boot-on;
+		};
+	};
+};
+
+&pio {
+	mmc0_pins_default: mmc0-default-pins {
+		pins-cmd-dat {
+			pinmux = <MT6797_GPIO114__FUNC_MSDC0_DAT0>,
+				 <MT6797_GPIO115__FUNC_MSDC0_DAT1>,
+				 <MT6797_GPIO116__FUNC_MSDC0_DAT2>,
+				 <MT6797_GPIO117__FUNC_MSDC0_DAT3>,
+				 <MT6797_GPIO118__FUNC_MSDC0_DAT4>,
+				 <MT6797_GPIO119__FUNC_MSDC0_DAT5>,
+				 <MT6797_GPIO120__FUNC_MSDC0_DAT6>,
+				 <MT6797_GPIO121__FUNC_MSDC0_DAT7>,
+				 <MT6797_GPIO122__FUNC_MSDC0_CMD>;
+			input-enable;
+			input-schmitt-enable;
+			bias-pull-up = <MTK_PUPD_SET_R1R0_01>;
+			drive-strength = <4>;
+			mediatek,tdsel = <0>;
+			mediatek,rdsel = <0>;
+		};
+
+		pins-clk {
+			pinmux = <MT6797_GPIO123__FUNC_MSDC0_CLK>;
+			input-enable;
+			input-schmitt-enable;
+			bias-pull-down = <MTK_PUPD_SET_R1R0_10>;
+			drive-strength = <4>;
+			mediatek,tdsel = <0>;
+			mediatek,rdsel = <0>;
+		};
+
+		pins-ds {
+			pinmux = <MT6797_GPIO124__FUNC_MSDC0_DSL>;
+			input-enable;
+			input-schmitt-enable;
+			bias-pull-down = <MTK_PUPD_SET_R1R0_10>;
+			drive-strength = <4>;
+			mediatek,tdsel = <0>;
+			mediatek,rdsel = <0>;
+		};
+
+		pins-rst {
+			pinmux = <MT6797_GPIO125__FUNC_MSDC0_RSTB>;
+			input-enable;
+			input-schmitt-enable;
+			bias-pull-up = <MTK_PUPD_SET_R1R0_01>;
+			drive-strength = <4>;
+			mediatek,tdsel = <0>;
+			mediatek,rdsel = <0>;
+		};
+	};
+
+	mmc0_pins_uhs: mmc0-uhs-pins {
+		pins-cmd-dat {
+			pinmux = <MT6797_GPIO114__FUNC_MSDC0_DAT0>,
+				 <MT6797_GPIO115__FUNC_MSDC0_DAT1>,
+				 <MT6797_GPIO116__FUNC_MSDC0_DAT2>,
+				 <MT6797_GPIO117__FUNC_MSDC0_DAT3>,
+				 <MT6797_GPIO118__FUNC_MSDC0_DAT4>,
+				 <MT6797_GPIO119__FUNC_MSDC0_DAT5>,
+				 <MT6797_GPIO120__FUNC_MSDC0_DAT6>,
+				 <MT6797_GPIO121__FUNC_MSDC0_DAT7>,
+				 <MT6797_GPIO122__FUNC_MSDC0_CMD>;
+			input-enable;
+			input-schmitt-enable;
+			bias-pull-up = <MTK_PUPD_SET_R1R0_01>;
+			drive-strength = <4>;
+			mediatek,tdsel = <0>;
+			mediatek,rdsel = <0>;
+		};
+
+		pins-clk {
+			pinmux = <MT6797_GPIO123__FUNC_MSDC0_CLK>;
+			input-enable;
+			input-schmitt-enable;
+			bias-pull-down = <MTK_PUPD_SET_R1R0_10>;
+			drive-strength = <4>;
+			mediatek,tdsel = <0>;
+			mediatek,rdsel = <0>;
+		};
+
+		pins-ds {
+			pinmux = <MT6797_GPIO124__FUNC_MSDC0_DSL>;
+			input-enable;
+			input-schmitt-enable;
+			bias-pull-down = <MTK_PUPD_SET_R1R0_10>;
+			drive-strength = <4>;
+			mediatek,tdsel = <0>;
+			mediatek,rdsel = <0>;
+		};
+
+		pins-rst {
+			pinmux = <MT6797_GPIO125__FUNC_MSDC0_RSTB>;
+			input-enable;
+			input-schmitt-enable;
+			bias-pull-up = <MTK_PUPD_SET_R1R0_01>;
+			drive-strength = <4>;
+			mediatek,tdsel = <0>;
+			mediatek,rdsel = <0>;
+		};
+	};
+
+	mmc1_pins_default: mmc1-default-pins {
+		pins-cmd {
+			pinmux = <MT6797_GPIO129__FUNC_MSDC1_CMD>;
+			input-enable;
+			input-schmitt-enable;
+			bias-pull-up = <MTK_PUPD_SET_R1R0_10>;
+			drive-strength = <14>;
+			mediatek,tdsel = <12>;
+			mediatek,rdsel = <3>;
+		};
+
+		pins-dat {
+			pinmux = <MT6797_GPIO130__FUNC_MSDC1_DAT0>,
+				 <MT6797_GPIO131__FUNC_MSDC1_DAT1>,
+				 <MT6797_GPIO132__FUNC_MSDC1_DAT2>,
+				 <MT6797_GPIO133__FUNC_MSDC1_DAT3>;
+			input-enable;
+			input-schmitt-enable;
+			bias-pull-up = <MTK_PUPD_SET_R1R0_10>;
+			drive-strength = <14>;
+			mediatek,tdsel = <12>;
+			mediatek,rdsel = <3>;
+		};
+
+		pins-clk {
+			pinmux = <MT6797_GPIO134__FUNC_MSDC1_CLK>;
+			input-enable;
+			input-schmitt-enable;
+			bias-pull-down = <MTK_PUPD_SET_R1R0_10>;
+			drive-strength = <14>;
+			mediatek,tdsel = <12>;
+			mediatek,rdsel = <0>;
+		};
+
+		pins-cd {
+			pinmux = <MT6797_GPIO67__FUNC_EINT6>;
+			input-enable;
+			input-schmitt-enable;
+			bias-pull-up;
+		};
+	};
+
+	mmc1_pins_uhs: mmc1-uhs-pins {
+		pins-cmd {
+			pinmux = <MT6797_GPIO129__FUNC_MSDC1_CMD>;
+			input-enable;
+			input-schmitt-enable;
+			bias-pull-up = <MTK_PUPD_SET_R1R0_10>;
+			drive-strength = <8>;
+			mediatek,tdsel = <12>;
+			mediatek,rdsel = <0>;
+		};
+
+		pins-dat {
+			pinmux = <MT6797_GPIO130__FUNC_MSDC1_DAT0>,
+				 <MT6797_GPIO131__FUNC_MSDC1_DAT1>,
+				 <MT6797_GPIO132__FUNC_MSDC1_DAT2>,
+				 <MT6797_GPIO133__FUNC_MSDC1_DAT3>;
+			input-enable;
+			input-schmitt-enable;
+			bias-pull-up = <MTK_PUPD_SET_R1R0_10>;
+			drive-strength = <8>;
+			mediatek,tdsel = <12>;
+			mediatek,rdsel = <0>;
+		};
+
+		pins-clk {
+			pinmux = <MT6797_GPIO134__FUNC_MSDC1_CLK>;
+			input-enable;
+			input-schmitt-enable;
+			bias-pull-down = <MTK_PUPD_SET_R1R0_10>;
+			drive-strength = <10>;
+			mediatek,tdsel = <12>;
+			mediatek,rdsel = <0>;
+		};
+
+		pins-cd {
+			pinmux = <MT6797_GPIO67__FUNC_EINT6>;
+			input-enable;
+			input-schmitt-enable;
+			bias-pull-up;
+		};
+	};
+};
